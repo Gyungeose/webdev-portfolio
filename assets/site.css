@@ -201,3 +201,11 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .ns-copy .btn{height:46px;padding:0 22px;font-size:14.5px}
 @media(max-width:700px){.ns-tag{font-size:15px}.ns-tag b{display:none}.ns-copy{bottom:20vh;gap:16px}.ns-copy .kick{display:none}.ns-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.grain,.win .lit,.ns-cue i{animation:none}.ns-copy h1 .w>span{transform:none}}
+
+/* scrollbar: thin brass on espresso */
+html{scrollbar-width:thin;scrollbar-color:#c49a5a #14100e}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#14100e}
+::-webkit-scrollbar-thumb{background:linear-gradient(#e2c48e,#c49a5a 40%,#8a6a3c);border-radius:10px;border:3px solid #14100e}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(#f3dcac,#e2c48e)}
+::-webkit-scrollbar-corner{background:#14100e}

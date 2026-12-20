@@ -19,7 +19,7 @@ $("#hdr").outerHTML = `<header class="nav" id="nav"><div class="in">
 const st = document.createElement("style"); st.textContent = "@media(min-width:761px){.only-m{display:none!important}}"; document.head.append(st);
 const nav = $("#nav"), links = $("#links");
 $("#menuBtn").addEventListener("click", () => { const o = links.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", o); });
-let lastY = 0; const onS = () => { const y = scrollY; nav.classList.toggle("solid", y > 30); nav.classList.toggle("hide", y > 500 && y > lastY && !links.classList.contains("open")); lastY = y; };
+let lastY = 0; const hero = document.getElementById("ns"); const onS = () => { const y = scrollY, inHero = hero && y < hero.offsetHeight - innerHeight * .6; nav.classList.toggle("solid", y > 30 && !inHero); nav.classList.toggle("hide", y > 500 && y > lastY && !links.classList.contains("open")); lastY = y; };
 addEventListener("scroll", onS, { passive: true }); onS();
 
 /* footer */
