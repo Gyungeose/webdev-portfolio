@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services & pricing | Maurice Francis</title>
+<meta name="claude:search" content="Services and pricing page of a web designer's portfolio: a flat Core Build price, an interactive estimate builder that tallies add-ons on a paper receipt, care plan and ownership terms, and a how-it-works timeline that lights up as you scroll.">
+<meta name="description" content="One clear price, then only what you need. Core Build $1,200, add-ons, care plan and how it works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:26px}
+.price dt{font-size:13px;color:var(--dim)}.price dd{margin:6px 0 0;font:500 clamp(28px,3vw,40px) "EB Garamond",serif}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 20px;border-radius:16px;border:1px solid #d8ccb8;background:var(--parch2);cursor:pointer;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.opt:hover{border-color:#b9a88c}
+.opt.on{border-color:var(--ox);background:#fff}
+.opt b{font-weight:600;font-size:16px}.opt small{display:block;color:#6b5d50;font-size:14px;margin-top:2px}
+.opt .pr{font:500 22px "EB Garamond",serif;white-space:nowrap}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{width:24px;height:24px;border-radius:7px;border:1.5px solid #b9a88c;display:grid;place-items:center;transition:all .3s var(--ease);flex:none}
+.opt.on .box{background:var(--ox);border-color:var(--ox)}
+.box svg{width:14px;height:14px;stroke:#fff;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ease) .05s}
+.opt.on .box svg{stroke-dashoffset:0}
+.lhs{display:flex;gap:14px;align-items:center}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid #b9a88c;background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+.step output{min-width:28px;text-align:center;font:500 22px "EB Garamond",serif}
+.receipt{position:sticky;top:110px;background:#fffdf7;color:var(--ink);border-radius:6px;padding:30px 30px 26px;box-shadow:0 30px 60px -30px #3b2a1d66;font-size:15px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 10px -2px,transparent 9px,#fffdf7 10px) 0 0/20px 10px repeat-x}
+.receipt h3{font-size:30px}
+.receipt .meta{display:flex;justify-content:space-between;font-size:12.5px;color:#7d6f62;margin:6px 0 18px;padding-bottom:14px;border-bottom:1px dashed #cdbfa8}
+.receipt ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-height:60px}
+.receipt li{display:flex;justify-content:space-between;gap:12px;animation:pin .45s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateX(-12px)}}
+.receipt li.disc{color:var(--ox)}
+.receipt .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px dashed #cdbfa8}
+.receipt .tot b{font:500 46px "EB Garamond",serif;font-variant-numeric:tabular-nums}
+.receipt .mo{font-size:14px;color:#6b5d50;margin-top:4px;min-height:1.4em}
+.receipt .btn{width:100%;justify-content:center;margin-top:20px;background:var(--esp);color:var(--parch);border-color:var(--esp)}
+.receipt .btn::before{background:var(--ox)}
+.receipt .btn:hover{color:#fff}
+.found{display:flex;gap:12px;align-items:center;margin-top:16px;padding:16px 18px;border-radius:14px;background:#efe3cc;cursor:pointer}
+.sw{width:46px;height:28px;border-radius:14px;background:#cdbfa8;position:relative;flex:none;transition:background .3s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
+.found.on .sw{background:var(--ox)}.found.on .sw::after{transform:translateX(18px)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.card{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-content:start}
+.card .big{font:500 clamp(44px,5vw,64px)/1 "EB Garamond",serif}
+.card .big small{font:500 18px "Inter";color:var(--dim)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--soft)}
+.tl{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.tl .fill{position:absolute;left:21px;top:10px;width:1px;background:var(--brass);height:var(--h,0);transition:height .2s linear}
+.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px;padding:22px 0;position:relative}
+.tl .dot{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--esp);display:grid;place-items:center;font:500 13px "Inter";color:var(--dim);transition:all .5s var(--ease);z-index:1}
+.tl li.lit .dot{border-color:var(--brass);color:var(--esp);background:var(--brass)}
+.tl h3{font-size:clamp(26px,2.4vw,34px)}
+.tl p{color:var(--parch);font-size:17px;margin-top:6px}
+@media(max-width:900px){.est,.cols2{grid-template-columns:minmax(0,1fr)}.receipt{position:static}.price{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="services" data-cta="Ready for a <em>straight</em> quote?">
+<div id="hdr"></div>
+<main>
+<section class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="in">
+  <span class="kick">Services & pricing</span>
+  <h1 data-rise>One clear price, <em>then only what you need.</em></h1>
+  <p class="lede">Every project starts at the same base price. From there, the cost grows only with what your site actually needs, so you never pay for features you won't use.</p>
+  <dl class="price"><div><dt>Core Build</dt><dd>$1,200</dd></div><div><dt>Typical turnaround</dt><dd>1–2 weeks</dd></div><div><dt>Payment</dt><dd>50% now, 50% at launch</dd></div></dl>
+</div></section>
+
+<section class="band" style="padding-top:30px"><div class="in">
+  <p class="sec"><b>01</b>What you get</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band parch" id="build"><div class="in">
+  <p class="sec" style="color:var(--ox)"><b>02</b>Build your estimate</p>
+  <div class="est">
+    <div>
+      <h2 data-rv>Pick what <em>your</em> site needs.</h2>
+      <p class="lede" data-rv style="margin:16px 0 28px">The Core Build covers up to 4 pages, a phone-friendly design, a contact form that forwards to your email, basic Google setup and one round of revisions. Add only what applies to you.</p>
+      <div class="opts" id="opts"></div>
+      <label class="found" id="found"><span class="sw"></span><span><b>I'm one of the first three clients</b><br><span style="font-size:14px;color:#6b5d50">Founding rate: the Core Build for $950, in exchange for a short testimonial and permission to show the project as a case study.</span></span></label>
+      <p style="font-size:14px;color:#6b5d50;margin-top:14px">Exceptionally large projects are quoted individually.</p>
+    </div>
+    <aside class="receipt" aria-live="polite"><h3>Your estimate</h3><div class="meta"><span>Maurice Francis · Web design</span><span id="rdate"></span></div><ul id="lines"></ul><div class="tot"><span>Total (USD)</span><b id="total">$0</b></div><p class="mo" id="mo"></p><a class="btn" id="send" href="contact.html">Send me this estimate <span class="ar">→</span></a></aside>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <p class="sec"><b>03</b>After launch, and ownership</p>
+  <div class="cols2">
+    <div class="card" data-rv><h3>Care plan</h3><p class="big">$99 <small>/ month, optional</small></p><p style="color:var(--parch)">Up to an hour of changes every month (new stock, price changes, text and photo swaps), plus regular checks that forms and links still work. Extra time is $75 an hour. Cancel any time.</p><p class="note">A new page, a booking system or a redesign is quoted separately as its own project.</p></div>
+    <div class="card" data-rv data-d="120"><h3>Payment & ownership</h3><ul><li>50% deposit to begin work, 50% due on completion before final handoff.</li><li>Full ownership of the site transfers to you once the balance is paid.</li></ul><p style="color:var(--parch)">Platform and hosting costs go straight to the platform, not through me, so you always own your site.</p><ul><li>Hosting: about $17–30 USD a month, depending on features</li><li>Domain name (yourbusiness.com): about $15–25 USD a year, often free the first year</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <p class="sec"><b>04</b>How it works</p>
+  <ol class="tl" id="tl"><span class="fill" id="fill"></span></ol>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$ } = MF;
+$("#svc").innerHTML = MF_DATA.services.map(MF_svc).join("");
+const tick = `<svg viewBox="0 0 16 16" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>`;
+const OPTS = [
+  { k: "pages", t: "Extra pages", s: "Beyond the four included", p: 100, step: true, max: 12 },
+  { k: "store1", t: "Online store", s: "Up to 15 products", p: 400, grp: "store" },
+  { k: "store2", t: "Larger online store", s: "16–40 products", p: 750, grp: "store" },
+  { k: "book", t: "Booking / scheduling", s: "Online appointments or enquiry booking", p: 250 },
+  { k: "gfx", t: "Custom graphic elements", s: "Icons, illustrations, small brand touches", p: 250 },
+  { k: "copy", t: "Copywriting", s: "I write your content, per page", p: 100, step: true, max: 12 },
+  { k: "photo", t: "Photo curation", s: "Choosing and preparing photos, from", p: 100 }
+];
+const st = { pages: 1, store1: 1, store2: 0, book: 0, gfx: 0, copy: 0, photo: 0, found: 0, care: 0 };
+$("#opts").innerHTML = OPTS.map(o => o.step
+  ? `<div class="opt${st[o.k] ? " on" : ""}" data-k="${o.k}"><div><b>${o.t}</b><small>${o.s} · $${o.p} each</small></div><div class="step"><button type="button" data-d="-1" aria-label="Fewer">−</button><output id="o-${o.k}">${st[o.k]}</output><button type="button" data-d="1" aria-label="More">+</button></div></div>`
+  : `<label class="opt${st[o.k] ? " on" : ""}" data-k="${o.k}"><div class="lhs"><input type="checkbox" ${st[o.k] ? "checked" : ""}><span class="box">${tick}</span><div><b>${o.t}</b><small>${o.s}</small></div></div><span class="pr">$${o.p}</span></label>`).join("")
+  + `<label class="opt" data-k="care"><div class="lhs"><input type="checkbox"><span class="box">${tick}</span><div><b>Care plan after launch</b><small>Up to an hour of changes a month</small></div></div><span class="pr">$99/mo</span></label>`;
+let shown = 0;
+const money = n => "$" + n.toLocaleString("en-US");
+const roll = to => { if (MF.reduce) { $("#total").textContent = money(to); shown = to; return; } const from = shown, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); $("#total").textContent = money(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f); else shown = to; }; requestAnimationFrame(f); };
+const calc = () => {
+  const L = [["Core Build (up to 4 pages)", 1200]];
+  if (st.found) L.push(["Founding client rate", -250, 1]);
+  OPTS.forEach(o => { const n = st[o.k]; if (!n) return; L.push([o.step ? `${o.t} × ${n}` : o.t + (o.k === "photo" ? " (from)" : ""), o.p * n]); });
+  $("#lines").innerHTML = L.map(([t, v, d]) => `<li class="${d ? "disc" : ""}"><span>${t}</span><span>${v < 0 ? "−" + money(-v) : money(v)}</span></li>`).join("");
+  const tot = L.reduce((a, [, v]) => a + v, 0); roll(tot);
+  $("#mo").textContent = st.care ? "+ $99 a month after launch for the care plan" : "";
+  $$(".opt").forEach(el => el.classList.toggle("on", !!st[el.dataset.k]));
+  $("#found").classList.toggle("on", !!st.found);
+  try { sessionStorage.setItem("mf-estimate", JSON.stringify({ lines: L.map(([t, v, d]) => `${t}: ${v < 0 ? "−" + money(-v) : money(v)}`), total: money(tot), care: !!st.care })); } catch {}
+};
+$("#opts").addEventListener("click", e => {
+  const b = e.target.closest("[data-d]"); if (b) { const o = b.closest("[data-k]").dataset.k, m = OPTS.find(x => x.k === o).max; st[o] = Math.max(0, Math.min(m, st[o] + +b.dataset.d)); $("#o-" + o).textContent = st[o]; calc(); return; }
+  const l = e.target.closest("label.opt"); if (!l || e.target.tagName === "INPUT") return; e.preventDefault(); const k = l.dataset.k; st[k] = st[k] ? 0 : 1;
+  const g = OPTS.find(x => x.k === k)?.grp; if (g && st[k]) OPTS.filter(x => x.grp === g && x.k !== k).forEach(x => st[x.k] = 0);
+  $$("label.opt input").forEach(i => i.checked = !!st[i.closest("[data-k]").dataset.k]); calc();
+});
+$("#found").addEventListener("click", e => { e.preventDefault(); st.found = st.found ? 0 : 1; calc(); });
+$("#rdate").textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+calc();
+
+const steps = [["We talk", "A quick chat about what you sell, who your customers are and what they ask you most."], ["First draft in about a week", "You see the layout and structure before anything is final."], ["Build and revise", "I build the full site, you give feedback, I make the changes."], ["Launch", "Your site goes live on your own domain."], ["Updates, if you want them", "New stock, price changes and photo swaps on the $99/month care plan. New pages or redesigns are quoted separately."]];
+$("#tl").insertAdjacentHTML("beforeend", steps.map((s, i) => `<li><span class="dot">0${i + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join(""));
+const tl = $("#tl"); const prog = () => { const r = tl.getBoundingClientRect(), mid = innerHeight * .6, h = Math.max(0, Math.min(r.height - 20, mid - r.top)); tl.style.setProperty("--h", h + "px"); $("#fill").style.height = h + "px"; $$("li", tl).forEach(li => li.classList.toggle("lit", li.getBoundingClientRect().top + 22 < mid)); };
+addEventListener("scroll", prog, { passive: true }); prog();
+MF.watch();
+}
+</script>
+</body>
+</html>

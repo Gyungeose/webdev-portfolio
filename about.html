@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Maurice Francis</title>
+<meta name="claude:search" content="About page of a web designer's portfolio: his story, an interactive Morse code toy explaining the STAY logo with a telegraph key you can tap, working principles, services and a turning globe marking Grenada with the local time.">
+<meta name="description" content="Maurice Francis is a web designer based in Grenada who builds clean, easy-to-use websites for small businesses and stays on to keep them current.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,90px);align-items:start}
+.ab .big{font:400 clamp(24px,2.4vw,32px)/1.4 "EB Garamond",serif;color:var(--parch)}
+.morse{background:var(--esp2);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,36px);display:grid;gap:22px;position:sticky;top:110px}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lt{border:1px solid var(--line);border-radius:16px;padding:16px 8px;display:grid;gap:12px;justify-items:center;background:none;color:var(--parch);cursor:pointer;transition:border-color .3s,transform .3s var(--ease)}
+.lt:hover{border-color:var(--brass);transform:translateY(-3px)}
+.lt b{font:500 40px/1 "EB Garamond",serif}
+.sig{display:flex;gap:5px;align-items:center;height:12px}
+.sig i{height:8px;border-radius:4px;background:var(--dim);transition:background .08s,box-shadow .08s}
+.sig i.dot{width:8px}.sig i.dash{width:24px}
+.sig i.on{background:var(--brass2);box-shadow:0 0 12px 2px var(--brass)}
+.key{display:grid;gap:12px}
+.key button{height:76px;border-radius:18px;border:1px solid var(--brass);background:linear-gradient(#2e2520,#241d19);color:var(--brass2);font:500 15px "Inter";cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .08s,box-shadow .08s}
+.key button.down{transform:translateY(2px);box-shadow:inset 0 0 30px rgba(196,154,90,.35)}
+.tape{min-height:52px;border-radius:12px;background:var(--esp);border:1px dashed var(--line);padding:12px 14px;font:500 22px "EB Garamond",serif;letter-spacing:.12em;display:flex;align-items:center;gap:12px;overflow:hidden}
+.tape .cur{font:500 15px "Inter";color:var(--brass);letter-spacing:.2em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);font-size:16px;transition:border-color .3s,background .3s}
+.chips span:hover{border-color:var(--brass);background:rgba(196,154,90,.08)}
+.chips svg{width:12px;height:12px;color:var(--brass)}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.val{border-top:1px solid var(--brass);padding-top:20px;display:grid;gap:10px}
+.val h3{font-size:clamp(28px,2.6vw,36px)}
+.val p{color:var(--parch)}
+.where{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.globe{width:min(260px,60vw);aspect-ratio:1}
+.where dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.where dt{font-size:13px;color:var(--dim)}.where dd{margin:4px 0 0;font:500 clamp(24px,2.4vw,32px) "EB Garamond",serif}
+@media(max-width:900px){.ab,.where{grid-template-columns:minmax(0,1fr)}.morse{position:static}.vals{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="about">
+<div id="hdr"></div>
+<main>
+<section class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="in">
+  <span class="kick">About</span>
+  <h1 data-rise>I make websites that are <em>simple to use</em> and <em>easy to keep current.</em></h1>
+</div></section>
+
+<section class="band" style="padding-top:30px"><div class="in ab">
+  <div style="display:grid;gap:28px">
+    <p class="big" data-rv>I'm Maurice, a web designer based in Grenada. I build clean, easy-to-use websites for small businesses, then stay on to keep them current as prices, products and hours change.</p>
+    <p class="lede" data-rv>No jargon and no surprise invoices, just a site that does its job.</p>
+    <p class="lede" data-rv>The dots and dashes in my logo spell <b style="color:var(--parch)">STAY</b> in Morse code, a nod to <em>Interstellar</em>. It's also the promise: I don't hand over a site and disappear.</p>
+  </div>
+  <aside class="morse" data-rv data-d="150" aria-label="Morse code toy">
+    <p style="font-size:14px;color:var(--dim)">Tap a letter to hear it blink.</p>
+    <div class="letters" id="letters"></div>
+    <div class="key"><p style="font-size:14px;color:var(--dim)">Or send your own: tap for a dot, hold for a dash.</p><button type="button" id="key">Press and hold</button><div class="tape" id="tape" aria-live="polite"><span id="out"></span><span class="cur" id="cur"></span></div></div>
+  </aside>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <p class="sec"><b>01</b>How I work</p>
+  <div class="vals">
+    <div class="val" data-rv><h3>Plain words</h3><p>No jargon. You'll always know what's being built, why, and what it costs.</p></div>
+    <div class="val" data-rv data-d="120"><h3>No surprise invoices</h3><p>One clear price up front, and only what your site actually needs on top of it.</p></div>
+    <div class="val" data-rv data-d="240"><h3>I stay</h3><p>After launch I keep your site current as prices, products and hours change.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <p class="sec"><b>02</b>What I do</p>
+  <div class="chips" id="chips" data-rv></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in where">
+  <svg class="globe" viewBox="-110 -110 220 220" aria-hidden="true" id="globe"></svg>
+  <dl data-rv><div><dt>Based in</dt><dd>Grenada, working anywhere</dd></div><div><dt>Coordinates</dt><dd>12.05° N, 61.75° W</dd></div><div><dt>Time here now</dt><dd id="now"></dd></div><div><dt>Typical turnaround</dt><dd>1–2 weeks</dd></div></dl>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, MORSE, STAR } = MF;
+const sig = c => MORSE[c].split("").map(s => `<i class="${s === "." ? "dot" : "dash"}"></i>`).join("");
+$("#letters").innerHTML = "STAY".split("").map(c => `<button class="lt" type="button" data-c="${c}" aria-label="Play ${c}"><b>${c}</b><span class="sig">${sig(c)}</span></button>`).join("");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+$("#letters").addEventListener("click", async e => { const b = e.target.closest("[data-c]"); if (!b || b.dataset.busy) return; b.dataset.busy = 1; for (const i of $$("i", b)) { i.classList.add("on"); await wait(i.classList.contains("dot") ? 160 : 480); i.classList.remove("on"); await wait(140); } delete b.dataset.busy; });
+const REV = { ".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E", "..-.": "F", "--.": "G", "....": "H", "..": "I", ".---": "J", "-.-": "K", ".-..": "L", "--": "M", "-.": "N", "---": "O", ".--.": "P", "--.-": "Q", ".-.": "R", "...": "S", "-": "T", "..-": "U", "...-": "V", ".--": "W", "-..-": "X", "-.--": "Y", "--..": "Z" };
+let t0 = 0, cur = "", out = "", gap;
+const commit = () => { if (!cur) return; out = (out + (REV[cur] || "?")).slice(-14); cur = ""; $("#out").textContent = out; $("#cur").textContent = ""; if (out.endsWith("STAY")) MF.toast("STAY received. I will."); if (out.endsWith("SOS")) MF.toast("Help is a message away: tap Get in touch."); };
+const down = e => { e.preventDefault(); clearTimeout(gap); t0 = performance.now(); $("#key").classList.add("down"); };
+const up = () => { if (!t0) return; const d = performance.now() - t0; t0 = 0; $("#key").classList.remove("down"); cur += d < 220 ? "." : "-"; $("#cur").textContent = cur.replace(/\./g, "•").replace(/-/g, "—"); gap = setTimeout(commit, 700); };
+$("#key").addEventListener("pointerdown", down); addEventListener("pointerup", up); $("#key").addEventListener("pointercancel", up);
+$("#key").addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) down(e); }); $("#key").addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") up(); });
+$("#chips").innerHTML = ["Website design", "Copywriting", "Online stores", "Google basics (SEO)", "Bookings & enquiries", "Ongoing updates"].map(t => `<span>${STAR}${t}</span>`).join("");
+const tn = () => $("#now").textContent = new Date().toLocaleTimeString("en-US", { timeZone: "America/Grenada", hour: "numeric", minute: "2-digit" }); tn(); setInterval(tn, 20000);
+/* a slowly turning globe with Grenada marked */
+const G = $("#globe"); let rot = 0;
+const drawG = () => { let s = `<circle r="100" fill="#241d19" stroke="#3a302a"/>`; for (let la = -60; la <= 60; la += 30) { const ry = Math.sin(la * Math.PI / 180) * 100, rx = Math.cos(la * Math.PI / 180) * 100; s += `<ellipse cy="${ry.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx * .12).toFixed(1)}" fill="none" stroke="#3a302a"/>`; } for (let lo = 0; lo < 180; lo += 30) { const a = ((lo + rot) % 180) * Math.PI / 180; s += `<ellipse rx="${Math.abs(Math.cos(a) * 100).toFixed(1)}" ry="100" fill="none" stroke="#3a302a"/>`; } const lon = (-61.75 + rot) * Math.PI / 180, lat = 12.05 * Math.PI / 180, x = Math.sin(lon) * Math.cos(lat) * 100, y = -Math.sin(lat) * 100, vis = Math.cos(lon) > 0; if (vis) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="#c49a5a" opacity=".25"><animate attributeName="r" values="5;14;5" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#e2c48e"/>`; G.innerHTML = s; };
+const spinG = () => { rot = (rot + .25) % 360; drawG(); if (!MF.reduce) requestAnimationFrame(spinG); }; rot = 60; drawG(); if (!MF.reduce) requestAnimationFrame(spinG);
+MF.watch();
+}
+</script>
+</body>
+</html>

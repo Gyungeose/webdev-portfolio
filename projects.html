@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Maurice Francis</title>
+<meta name="claude:search" content="Projects page of a web designer's portfolio: two client case studies, a clinic online store and a sail repair workshop site, each with a desktop and phone view toggle, scope, platform and result.">
+<meta name="description" content="Websites Maurice Francis has designed and built for businesses in Grenada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.case{display:grid;gap:40px;padding:70px 0;border-top:1px solid var(--line)}
+.case .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.case .num{font:500 15px "Inter";color:var(--brass)}
+.case h2{margin-top:10px}
+.case .sub{font:italic 500 clamp(24px,2.4vw,32px)/1.2 "EB Garamond",serif;color:var(--brass2);margin-top:12px}
+.flip{display:flex;gap:6px}
+.flip button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:500 14px "Inter";cursor:pointer;transition:all .35s var(--ease)}
+.flip button[aria-pressed=true]{background:var(--parch);color:var(--esp);border-color:var(--parch)}
+.view{position:relative;display:grid;place-items:center;background:var(--esp2);border-radius:22px;padding:clamp(18px,4vw,48px);overflow:hidden;min-height:300px}
+.view img{border-radius:14px;box-shadow:0 40px 80px -40px #000;transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.view .d{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.view .m{position:absolute;width:min(300px,60%);height:auto;aspect-ratio:585/995;object-fit:cover;object-position:top;border-radius:30px;border:8px solid #0d0b0a;opacity:0;transform:translateY(40px) scale(.96)}
+.view.phone .d{opacity:0;transform:scale(.96)}
+.view.phone .m{opacity:1;transform:none;position:relative}
+.view.phone .d{position:absolute;inset:clamp(18px,4vw,48px);width:auto}
+.info{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.info>div{display:grid;gap:22px;align-content:start}
+.info dl{margin:0;display:grid;gap:16px}
+.info dt{font-size:13px;color:var(--dim)}
+.info dd{margin:4px 0 0;font-size:17px}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:60px 0;border-block:1px solid var(--line);text-decoration:none;position:relative;overflow:hidden}
+.next .num{font:500 15px "Inter";color:var(--brass)}
+.next h2{transition:transform .7s var(--ease)}
+.next .go{width:84px;height:84px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:28px;transition:all .6s var(--ease)}
+.next:hover h2{transform:translateX(16px)}
+.next:hover .go{background:var(--brass);border-color:var(--brass);color:var(--esp);transform:rotate(-45deg)}
+@media(max-width:800px){.info{grid-template-columns:minmax(0,1fr)}.case .top{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr) auto}.next .num{display:none}}
+</style>
+</head>
+<body data-page="projects">
+<div id="hdr"></div>
+<main>
+<section class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="in">
+  <span class="kick">Projects</span>
+  <h1 data-rise>Selected <em>work</em></h1>
+  <p class="lede">Websites I've designed and built for businesses in Grenada, from online stores to galleries and everything in between.</p>
+</div></section>
+<section class="band" style="padding-top:20px"><div class="in" id="cases"></div>
+<div class="in"><a class="next" href="contact.html" data-rv><span class="num">04</span><h2>Your business <em>could be next.</em></h2><span class="go" aria-hidden="true">→</span></a></div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$ } = MF;
+$("#cases").innerHTML = MF_DATA.projects.map((p, i) => `<article class="case" id="${p.id}">
+<div class="top" data-rv><div><span class="num">0${i + 1}</span><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="flip" role="group" aria-label="Screen size"><button type="button" aria-pressed="true" data-v="d">Desktop</button><button type="button" aria-pressed="false" data-v="m">Phone</button></div></div>
+<a class="view" ${p.url ? `href="${p.url}" data-cursor="Visit site"` : `data-cursor="Coming soon"`} data-rv aria-label="Open ${p.host}"><img class="d" src="assets/${p.id}.jpg" alt="${p.name} homepage on desktop" width="1600" height="1000" loading="lazy"><img class="m" src="assets/${p.id}-m.jpg" alt="${p.name} homepage on a phone" width="585" height="995" loading="lazy"></a>
+<div class="info" data-rv><div><p class="lede" style="color:var(--parch)">${p.long}</p>${p.result ? `<p class="result"><b>Result</b>${p.result}</p>` : ""}<p>${p.url ? `<a class="btn brass" href="${p.url}">Visit ${p.host} <span class="ar">→</span></a>` : `<span class="soon">${p.status}</span>`}</p></div>
+<dl><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Platform</dt><dd>${p.platform}</dd></div><div><dt>Location</dt><dd>${p.place}</dd></div></dl></div>
+</article>`).join("");
+$("#cases").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; const c = b.closest(".case"); $$("[data-v]", c).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".view", c).classList.toggle("phone", b.dataset.v === "m"); });
+MF.watch();
+}
+</script>
+</body>
+</html>

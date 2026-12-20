@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurice Francis | Web design in Grenada</title>
+<meta name="claude:search" content="Home page of web designer Maurice Francis's portfolio: a dark candlelit starfield hero where stars join into constellations around the cursor, selected client projects with desktop and phone screenshots, an interactive café design lab with four moods, and a readable list of services.">
+<meta name="description" content="Websites for small businesses, built to actually work. Web designer based in Grenada, working anywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ctl{display:grid;gap:22px}
+.ctl h4{margin:0 0 10px;font:600 13px "Inter";color:var(--dim)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:500 14px "Inter";cursor:pointer;transition:all .35s var(--ease)}
+.seg button:hover{color:var(--parch);border-color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--parch);color:var(--esp);border-color:var(--parch)}
+.stage{display:grid;place-items:center;min-height:520px}
+.dev{width:100%;max-width:760px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px #000;transition:max-width .8s var(--ease),border-radius .8s var(--ease)}
+.dev.phone{max-width:330px;border-radius:34px;border:8px solid #0d0b0a}
+.bar{height:34px;background:#e9e4dc;display:flex;align-items:center;gap:6px;padding:0 12px;font:12px "Inter";color:#6b6156;transition:height .6s}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cfc6b8}
+.bar span{margin-left:10px;background:#fff;border-radius:6px;padding:2px 10px}
+.dev.phone .bar{height:0;overflow:hidden}
+.cafe{--bg:#1c1714;--fg:#ede4d3;--ac:#c49a5a;--hf:"EB Garamond",serif;background:var(--bg);color:var(--fg);padding:26px 30px 30px;transition:background .7s,color .7s}
+.cafe *{transition:color .7s,background .7s,border-color .7s,font-family 0s}
+.cafe nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.cafe nav b{font:600 20px var(--hf)}
+.cafe nav span{display:flex;gap:16px;opacity:.8}
+.cafe .k{margin-top:40px;font-size:12px;letter-spacing:.04em;color:var(--ac)}
+.cafe h5{margin:10px 0 12px;font:500 clamp(30px,3.4vw,44px)/1.04 var(--hf);letter-spacing:-.01em}
+.cafe p{font-size:14px;opacity:.85;max-width:38ch}
+.cafe .b{display:flex;gap:8px;margin-top:20px}
+.cafe .b span{padding:10px 16px;border-radius:999px;background:var(--ac);color:var(--bg);font-size:13px;font-weight:600}
+.cafe .b span+span{background:none;border:1px solid currentColor;color:var(--fg)}
+.cafe ul{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cafe li{border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);border-radius:12px;padding:12px;font-size:13px;display:flex;justify-content:space-between}
+.dev.phone .cafe{padding:20px}.dev.phone .cafe nav span{display:none}.dev.phone .cafe ul{grid-template-columns:1fr}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}}
+</style>
+</head>
+<body data-page="home">
+<div id="hdr"></div>
+<main>
+<section class="hero">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <div class="in">
+    <span class="kick"><svg width="14" height="14" viewBox="-10 -10 20 20" style="color:var(--brass)"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="currentColor"/></svg>Maurice Francis · Web designer, Grenada</span>
+    <h1 data-rise>Websites for small businesses, built to <span class="uline"><em>actually work.</em><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C80 4 200 4 296 12" pathLength="1" fill="none" stroke="#c49a5a" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+    <p class="lede">I design and build websites for local businesses: clinics, shops and service companies. Every site starts with what your customers need to know, like your hours, your prices and how to reach you, and I stay involved after launch to keep it up to date.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn brass" href="projects.html">See my projects <span class="ar">→</span></a><a class="btn" href="services.html">Services & pricing</a></div>
+    <dl class="facts"><div><dt>Based in</dt><dd>Grenada, working anywhere</dd></div><div><dt>Focus</dt><dd>Small business websites</dd></div><div><dt>Platforms</dt><dd>Squarespace & Wix</dd></div><p class="hint">Move through the stars. Click to add one.</p></dl>
+  </div>
+</section>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band">
+  <div class="in">
+    <p class="sec"><b>01</b>Selected projects</p>
+    <div id="projs"></div>
+    <p style="margin-top:36px"><a class="link" href="projects.html">See every project in detail →</a></p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <p class="sec"><b>02</b>Design lab</p>
+    <div class="lab">
+      <div class="ctl" data-rv>
+        <h2>One business, <em>four directions.</em></h2>
+        <p class="lede">Every project starts like this: finding the look that fits your customers before a single page is built. Try it.</p>
+        <div><h4>Mood</h4><div class="seg" id="moods"></div></div>
+        <div><h4>View</h4><div class="seg" id="views"><button type="button" aria-pressed="true" data-v="desk">Desktop</button><button type="button" aria-pressed="false" data-v="phone">Phone</button></div></div>
+        <p class="note">Mace & Co. is a made-up café, built here in HTML and CSS.</p>
+      </div>
+      <div class="stage" data-rv data-d="150"><div class="dev" id="dev"><div class="bar"><i></i><i></i><i></i><span>maceandco.cafe</span></div>
+        <div class="cafe" id="cafe"><nav><b>Mace & Co.</b><span>Menu · Visit · Order</span></nav><p class="k">Roasted in St. George's</p><h5>Island coffee, roasted down the road.</h5><p>Small-batch beans, nutmeg lattes and fresh bakes, open from 7 every morning.</p><div class="b"><span>See the menu</span><span>Find us</span></div><ul><li>Nutmeg latte<b>$12</b></li><li>Cocoa tea<b>$9</b></li><li>Spice bun<b>$6</b></li></ul></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <p class="sec"><b>03</b>Services</p>
+    <div class="svc" id="svc"></div>
+    <p style="margin-top:36px"><a class="link" href="services.html">See full pricing →</a></p>
+  </div>
+</section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, STAR } = MF, D = MF_DATA;
+const mq = D.marquee.map(t => `<span>${t}${STAR}</span>`).join(""); $("#mq").innerHTML = `<span>${mq}</span><span>${mq}</span>`;
+$("#projs").innerHTML = D.projects.map(MF_card).join("");
+$("#svc").innerHTML = D.services.map(MF_svc).join("");
+const moods = { Candlelit: ["#1c1714", "#ede4d3", "#c49a5a", '"EB Garamond",serif'], Coastal: ["#f7f5ec", "#12403f", "#1c8c8a", '"Inter",sans-serif'], Botanical: ["#2c3828", "#f1ead8", "#a7b77d", '"EB Garamond",serif'], "Bold market": ["#d7261e", "#fff6e5", "#141414", '"Inter",sans-serif'] };
+$("#moods").innerHTML = Object.keys(moods).map((m, i) => `<button type="button" aria-pressed="${!i}" data-m="${m}">${m}</button>`).join("");
+const setM = m => { const [bg, fg, ac, hf] = moods[m], c = $("#cafe").style; c.setProperty("--bg", bg); c.setProperty("--fg", fg); c.setProperty("--ac", ac); c.setProperty("--hf", hf); };
+$("#moods").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; $$("#moods button").forEach(x => x.setAttribute("aria-pressed", x === b)); setM(b.dataset.m); });
+$("#views").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; $$("#views button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#dev").classList.toggle("phone", b.dataset.v === "phone"); });
+MF.watch(); MF_tilt();
+}
+</script>
+</body>
+</html>

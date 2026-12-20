@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Maurice Francis</title>
+<meta name="claude:search" content="Contact page of a web designer's portfolio: a short form that writes your quote request into a WhatsApp or email message, need chips, an estimate carried over from the pricing page, and contact details.">
+<meta name="description" content="Tell Maurice what you do and what you need, and get a straight quote, usually the same day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
+form{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:grid;gap:8px;font-size:14px;font-weight:500;color:var(--soft)}
+.full{grid-column:1/-1}
+input,textarea{font:16px "Inter",sans-serif;color:var(--parch);background:var(--esp2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:54px;width:100%;transition:border-color .3s,box-shadow .3s}
+input:focus,textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 4px rgba(196,154,90,.18)}
+textarea{min-height:140px;resize:vertical}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:500 15px "Inter";cursor:pointer;transition:all .35s var(--ease)}
+.needs button:hover{border-color:var(--dim);color:var(--parch)}
+.needs button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:var(--esp)}
+.est{grid-column:1/-1;border:1px dashed var(--brass);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--soft);display:none}
+.est.on{display:block;animation:vi .5s var(--ease)}
+.sendrow{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.preview{grid-column:1/-1;font-size:13.5px;color:var(--dim)}
+.det{display:grid;gap:0;border-top:1px solid var(--line)}
+.det div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.det dt{font-size:13.5px;color:var(--dim)}
+.det dd{margin:0;font:500 clamp(20px,1.8vw,24px) "EB Garamond",serif}
+.copy{margin-left:10px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:500 12.5px "Inter";cursor:pointer;vertical-align:middle;transition:all .3s}
+.copy:hover{border-color:var(--brass);color:var(--brass2)}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.det div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body data-page="contact" data-cta="Prefer to just <em>talk?</em>">
+<div id="hdr"></div>
+<main>
+<section class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="in">
+  <span class="kick">Contact</span>
+  <h1 data-rise>Let's talk about <em>your business.</em></h1>
+  <p class="lede">Tell me what you do and what you need. I'll reply with a straight quote, usually the same day.</p>
+</div></section>
+
+<section class="band" style="padding-top:20px"><div class="in ct">
+  <form id="f" novalidate data-rv>
+    <label>Your name<input id="c-name" autocomplete="name"></label>
+    <label>Business<input id="c-biz" autocomplete="organization" placeholder="What's it called?"></label>
+    <div class="full"><p style="font-size:14px;font-weight:500;color:var(--soft);margin-bottom:10px">What do you need?</p><div class="needs" id="needs"></div></div>
+    <div class="est" id="est"></div>
+    <label class="full">Tell me a little more<textarea id="c-msg" placeholder="What you sell, who your customers are, and anything you already have (a Facebook page, a logo, an old site)."></textarea></label>
+    <div class="sendrow"><a class="btn brass" id="wa" href="#">Send on WhatsApp <span class="ar">→</span></a><a class="btn" id="em" href="#">Send by email</a></div>
+    <p class="preview">Both open your own app with the message written out, so nothing is sent until you press send.</p>
+  </form>
+  <dl class="det" data-rv data-d="150">
+    <div><dt>Email</dt><dd><a href="mailto:f.maurice.md@gmail.com" style="text-decoration:none;overflow-wrap:anywhere">f.maurice.md@gmail.com</a><button class="copy" type="button" id="copy">Copy</button></dd></div>
+    <div><dt>WhatsApp</dt><dd><a id="wa2" style="text-decoration:none">+1 (473) 416-4415</a></dd></div>
+    <div><dt>Based in</dt><dd>Grenada, working anywhere</dd></div>
+    <div><dt>Typical turnaround</dt><dd>1–2 weeks</dd></div>
+    <div><dt>Pricing</dt><dd><a class="link" href="services.html" style="font:inherit">Core Build from $1,200 →</a></dd></div>
+  </dl>
+</div></section>
+</main>
+<div id="ftr"></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const { $, $$, C } = MF;
+const N = ["Website", "Online store", "Bookings", "Updates to my site", "Not sure yet"]; const sel = new Set();
+$("#needs").innerHTML = N.map(n => `<button type="button" aria-pressed="false" data-n="${n}">${n}</button>`).join("");
+let est = null; try { est = JSON.parse(sessionStorage.getItem("mf-estimate") || "null"); } catch {}
+if (est) { $("#est").classList.add("on"); $("#est").innerHTML = `<b style="color:var(--parch)">Your estimate: ${est.total}</b>${est.care ? " + $99/month care plan" : ""} <button class="copy" type="button" id="dropEst">Remove</button>`; }
+const msg = () => { const v = id => $("#" + id).value.trim(); const L = [`Hi Maurice, I'd like a quote for a website${v("c-biz") ? " for " + v("c-biz") : ""}.`]; if (sel.size) L.push(`I need: ${[...sel].join(", ")}.`); if (v("c-msg")) L.push(v("c-msg")); if (est) L.push(`Estimate from your site: ${est.lines.join("; ")}. Total ${est.total}${est.care ? " + $99/month care plan" : ""}.`); if (v("c-name")) L.push(`- ${v("c-name")}`); return L.join("\n\n"); };
+const upd = () => { const m = msg(); $("#wa").href = C.wa + "?text=" + encodeURIComponent(m); $("#em").href = `mailto:${C.email}?subject=${encodeURIComponent("Website quote" + ($("#c-biz").value.trim() ? " for " + $("#c-biz").value.trim() : ""))}&body=${encodeURIComponent(m)}`; };
+$("#f").addEventListener("input", upd);
+$("#needs").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); on ? sel.add(b.dataset.n) : sel.delete(b.dataset.n); upd(); });
+$("#est").addEventListener("click", e => { if (e.target.id !== "dropEst") return; est = null; try { sessionStorage.removeItem("mf-estimate"); } catch {} $("#est").classList.remove("on"); upd(); });
+$("#wa2").href = C.waQ;
+$("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(C.email); MF.toast("Email address copied"); } catch { MF.toast(C.email); } });
+upd(); MF.watch();
+}
+</script>
+</body>
+</html>
