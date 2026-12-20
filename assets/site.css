@@ -183,10 +183,10 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .horizon .win{pointer-events:auto}
 .win .lit{animation:lamp 5s ease-in-out infinite}
 @keyframes lamp{40%{opacity:.8}55%{opacity:1}70%{opacity:.9}}
-.ns-copy{position:absolute;left:max(5vw,20px);bottom:22vh;max-width:min(820px,90vw);display:grid;gap:22px;z-index:2}
-.ns-copy h1{font-size:clamp(42px,5.4vw,80px)}
+.ns-copy{position:absolute;left:max(6vw,22px);bottom:28vh;max-width:min(720px,88vw);display:grid;gap:18px;z-index:2}
+.ns .ns-copy h1{font-size:clamp(40px,5vw,76px)}
 .ns-copy .lede{max-width:52ch}
-.ns-copy .kick{font-size:15px;color:var(--soft);display:flex;gap:10px;align-items:center}
+.ns-copy .kick{font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:center}
 .ns-copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em}
 .ns-copy h1 .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);animation:rise 1s var(--ease) forwards}
 .ns-tag{position:absolute;font:italic 500 17px "EB Garamond",serif;color:var(--brass2);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(14px,-50%);transition:opacity .4s;z-index:1}
@@ -198,5 +198,6 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .ns-end h2{font-size:clamp(36px,5vw,72px)}
 .ns-end p{color:var(--soft);max-width:46ch}
 .sky-head{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;pointer-events:none;z-index:0}
-@media(max-width:700px){.ns-tag{font-size:15px}.ns-tag b{display:none}.ns-copy{bottom:18vh;gap:16px}.ns-copy .kick,.ns-copy .nm{display:none}.ns-cue{display:none}}
+.ns-copy .btn{height:46px;padding:0 22px;font-size:14.5px}
+@media(max-width:700px){.ns-tag{font-size:15px}.ns-tag b{display:none}.ns-copy{bottom:20vh;gap:16px}.ns-copy .kick{display:none}.ns-cue{display:none}}
 @media(prefers-reduced-motion:reduce){.grain,.win .lit,.ns-cue i{animation:none}.ns-copy h1 .w>span{transform:none}}

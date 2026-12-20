@@ -9,9 +9,9 @@ const build = () => {
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
   P = W < 700 ? { x: W * .76, y: H * .17 } : { x: W * .72, y: H * .2 };
   const R = Math.hypot(Math.max(P.x, W - P.x), H) * 1.05, n = Math.min(900, Math.round(W * H / 1700));
-  S = Array.from({ length: n }, () => { const t = Math.random(); return { r: Math.sqrt(Math.random()) * R, a: rnd(0, 6.283), s: t > .985 ? rnd(1.4, 2.1) : t > .9 ? rnd(.9, 1.4) : rnd(.3, .9), b: rnd(.25, 1), tw: rnd(0, 6.28), c: t > .96 ? "#f3dcac" : t > .93 ? "#e8d2c8" : "#ede4d3" }; });
+  S = Array.from({ length: n }, () => { const t = Math.random(); return { r: Math.sqrt(Math.random()) * R, a: rnd(0, 6.283), s: t > .985 ? rnd(1.4, 2.1) : t > .9 ? rnd(.9, 1.4) : rnd(.3, .9), b: rnd(.25, 1), tw: rnd(0, 6.28), c: t > .97 ? "#ffd9a8" : t > .93 ? "#cfdcff" : "#f2ecdf" }; });
   neb = document.createElement("canvas"); neb.width = neb.height = R * 2; const n2 = neb.getContext("2d"); n2.translate(R, R); n2.rotate(-.6);
-  for (let i = 0; i < 240; i++) { const x = rnd(-R, R), y = rnd(-1, 1) * rnd(0, R * .16), rr = rnd(30, 140), g = n2.createRadialGradient(x, y, 0, x, y, rr), hue = Math.random() < .5 ? "196,154,90" : "150,110,100"; g.addColorStop(0, `rgba(${hue},.035)`); g.addColorStop(1, `rgba(${hue},0)`); n2.fillStyle = g; n2.beginPath(); n2.arc(x, y, rr, 0, 6.283); n2.fill(); }
+  for (let i = 0; i < 240; i++) { const x = rnd(-R, R), y = rnd(-1, 1) * rnd(0, R * .16), rr = rnd(30, 140), g = n2.createRadialGradient(x, y, 0, x, y, rr), hue = Math.random() < .5 ? "120,110,170" : "90,120,170"; g.addColorStop(0, `rgba(${hue},.035)`); g.addColorStop(1, `rgba(${hue},0)`); n2.fillStyle = g; n2.beginPath(); n2.arc(x, y, rr, 0, 6.283); n2.fill(); }
   for (let i = 0; i < 700; i++) { n2.fillStyle = `rgba(237,228,211,${rnd(.08, .32)})`; n2.fillRect(rnd(-R, R), (Math.random() - .5) * rnd(0, R * .22), .8, .8); }
   neb.R = R;
 };
@@ -30,7 +30,7 @@ const frame = now => {
   requestAnimationFrame(frame); if (!W || !on) return;
   const t = (now - t0) / 1000; sp += (prog - sp) * .08;
   const rot = (reduce ? 0 : t * .006) + sp * .75, trail = sp * .5;
-  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#0d0a09"); sky.addColorStop(.55, "#171210"); sky.addColorStop(.85, "#221a16"); sky.addColorStop(1, "#2c221c"); ctx.fillStyle = sky; ctx.globalAlpha = 1; ctx.fillRect(0, 0, W, H);
+  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#04060d"); sky.addColorStop(.6, "#0a1020"); sky.addColorStop(.86, "#15182a"); sky.addColorStop(1, "#1d1a26"); ctx.fillStyle = sky; ctx.globalAlpha = 1; ctx.fillRect(0, 0, W, H);
   if (neb) { ctx.save(); ctx.translate(P.x, P.y); ctx.rotate(rot); ctx.drawImage(neb, -neb.R, -neb.R); ctx.restore(); }
   ctx.lineCap = "round"; const near = [];
   for (const s of S) {
