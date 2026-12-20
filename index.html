@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maurice Francis | Web design in Grenada</title>
-<meta name="claude:search" content="Home page of web designer Maurice Francis's portfolio: a dark candlelit starfield hero where stars join into constellations around the cursor, selected client projects with desktop and phone screenshots, an interactive café design lab with four moods, and a readable list of services.">
+<meta name="claude:search" content="Home page of web designer Maurice Francis's portfolio: a quiet night sky that turns around his North Star logo as you scroll, with client projects as a constellation above Grenada's hills and one lit window, then selected client projects with desktop and phone screenshots, an interactive café design lab with four moods, and a readable list of services.">
 <meta name="description" content="Websites for small businesses, built to actually work. Web designer based in Grenada, working anywhere.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,14 +44,28 @@
 <body data-page="home">
 <div id="hdr"></div>
 <main>
-<section class="hero">
-  <canvas class="sky" aria-hidden="true"></canvas>
-  <div class="in">
-    <span class="kick"><svg width="14" height="14" viewBox="-10 -10 20 20" style="color:var(--brass)"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="currentColor"/></svg>Maurice Francis · Web designer, Grenada</span>
-    <h1 data-rise>Websites for small businesses, built to <span class="uline"><em>actually work.</em><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C80 4 200 4 296 12" pathLength="1" fill="none" stroke="#c49a5a" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-    <p class="lede">I design and build websites for local businesses: clinics, shops and service companies. Every site starts with what your customers need to know, like your hours, your prices and how to reach you, and I stay involved after launch to keep it up to date.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn brass" href="projects.html">See my projects <span class="ar">→</span></a><a class="btn" href="services.html">Services & pricing</a></div>
-    <dl class="facts"><div><dt>Based in</dt><dd>Grenada, working anywhere</dd></div><div><dt>Focus</dt><dd>Small business websites</dd></div><div><dt>Platforms</dt><dd>Squarespace & Wix</dd></div><p class="hint">Move through the stars. Click to add one.</p></dl>
+<section class="ns" id="ns">
+  <div class="ns-stage">
+    <canvas id="ns-sky" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ns-tag" id="ns-polaris">Some stars you steer by.<b>STAY · ... - .- -.--</b></div>
+    <div id="ns-tags"></div>
+    <svg class="horizon" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Silhouette of Grenada's hills by the sea, with one small lit window">
+      <defs><linearGradient id="ns-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1411"/><stop offset="1" stop-color="#0d0a09"/></linearGradient><radialGradient id="ns-wg"><stop offset="0" stop-color="#f3c879" stop-opacity=".55"/><stop offset="1" stop-color="#f3c879" stop-opacity="0"/></radialGradient></defs>
+      <path d="M0 210C90 190 150 170 230 178S360 150 430 120S540 96 600 118S700 160 780 150S880 98 960 70S1060 40 1120 72S1210 140 1290 140S1400 110 1470 128S1560 170 1600 168V300H0Z" fill="#191310"/>
+      <path d="M0 250C110 236 200 214 300 222S470 206 560 196S700 214 820 206S960 180 1060 188S1220 218 1340 210S1500 196 1600 212V300H0Z" fill="#110d0b"/>
+      <g fill="none" stroke="#110d0b" stroke-linecap="round"><path d="M1180 205c-2-20 4-36 0-50M1180 155c-14-4-26 2-34 10M1180 155c12-8 26-8 34 0M1180 155c-6-12-18-16-28-14M1180 155c8-12 20-14 30-10" stroke-width="4"/><path d="M1232 210c-1-16 3-28 0-40M1232 170c-11-3-20 2-26 8M1232 170c9-6 20-6 26 0M1232 170c6-10 16-11 24-8" stroke-width="3.4"/></g>
+      <g class="win" data-cursor="Open late"><title>Open late</title><circle cx="1020" cy="196" r="46" fill="url(#ns-wg)"/><path d="M996 210V188L1020 172L1044 188V210Z" fill="#110d0b"/><rect class="lit" x="1012" y="190" width="11" height="12" rx="1" fill="#f3c879"/></g>
+      <rect y="296" width="1600" height="84" fill="url(#ns-sea)"/><g id="ns-glints" fill="#ede4d3"></g><rect x="1016" y="300" width="3" height="60" fill="#f3c879" opacity=".22"/>
+    </svg>
+    <div class="ns-copy">
+      <span class="kick"><svg width="14" height="14" viewBox="-10 -10 20 20" style="color:var(--brass)"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="currentColor"/></svg>Maurice Francis · Web designer, Grenada</span>
+      <h1 data-rise>Websites for small businesses, built to <span class="uline"><em>actually work.</em><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C80 4 200 4 296 12" pathLength="1" fill="none" stroke="#c49a5a" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+      <p class="lede">I design and build websites for local businesses: clinics, shops and service companies. <span class="nm">Every site starts with what your customers need to know, and </span>I stay involved after launch to keep it up to date.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn brass" href="projects.html">See my projects <span class="ar">→</span></a><a class="btn" href="services.html">Services & pricing</a></div>
+    </div>
+    <div class="ns-cue"><i></i>Scroll slowly</div>
+    <div class="ns-end"><h2>Every client, a star <em>I keep in sight.</em></h2><p>The sky turns. The North Star stays. I build your site, then I stay on to keep it current as your prices, products and hours change.</p></div>
   </div>
 </section>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -93,6 +107,7 @@
 <div id="ftr"></div>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/northstar.js"></script>
 <script>
 {
 const { $, $$, STAR } = MF, D = MF_DATA;
