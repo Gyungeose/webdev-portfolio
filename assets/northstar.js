@@ -9,11 +9,9 @@ const build = () => {
   P = W < 700 ? { x: W * .76, y: H * .17 } : { x: W * .72, y: H * .2 };
   const R = Math.hypot(Math.max(P.x, W - P.x), H) * 1.05;
   S = Array.from({ length: Math.min(1400, Math.round(W * H / 1100)) }, () => SKY.star(R));
-  neb = mwImg ? SKY.photo(mwImg, R) : SKY.milky(R);
+  neb = SKY.milky(R);
 };
-/* load the Milky Way photo after the page is up; until then the drawn band stands in */
-let mwImg = null; const mw = new Image(); mw.decoding = "async"; mw.onload = () => { mwImg = mw; if (W) { const R = Math.hypot(Math.max(P.x, W - P.x), H) * 1.05; neb = SKY.photo(mw, R); } };
-addEventListener("load", () => { mw.src = "assets/milkyway-eso.jpg"; });
+
 new ResizeObserver(build).observe(cv);
 const rnd = (a, b) => a + Math.random() * (b - a);
 $("#ns-glints").innerHTML = Array.from({ length: 40 }, () => `<rect x="${rnd(0, 1600).toFixed(0)}" y="${rnd(304, 372).toFixed(0)}" width="${rnd(4, 18).toFixed(0)}" height="1" opacity="0"><animate attributeName="opacity" values="0;${rnd(.08, .25).toFixed(2)};0" dur="${rnd(2, 6).toFixed(1)}s" begin="-${rnd(0, 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`).join("");
