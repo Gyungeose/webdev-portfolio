@@ -107,14 +107,14 @@ if (fine && !reduce) {
   const ring = document.createElement("i"); ring.className = "cur-ring"; document.body.append(ring);
   addEventListener("pointerdown", e => { ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; ring.classList.remove("go"); void ring.offsetWidth; ring.classList.add("go"); });
   addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; const t = e.target, v = t.closest?.("[data-cursor]"), l = t.closest?.("a,button,label,input,textarea,[role=tab]"), txt = t.closest?.("input,textarea");
-    c.classList.toggle("view", !!v); c.classList.toggle("link", !v && !!l && !txt); c.classList.toggle("hide", !!txt); c.classList.toggle("on-parch", !!t.closest?.(".parch,.receipt")); $("span", c).textContent = v ? v.dataset.cursor : ""; });
+    c.classList.toggle("view", !!v); c.classList.toggle("link", !v && !!l && !txt); c.classList.toggle("text", !!txt); c.classList.toggle("on-parch", !!t.closest?.(".parch,.receipt")); $("span", c).textContent = v ? v.dataset.cursor : ""; });
   document.addEventListener("pointerleave", () => c.classList.add("hide")); document.addEventListener("pointerenter", () => c.classList.remove("hide"));
   addEventListener("pointerdown", () => { tk = .7; }); addEventListener("pointerup", () => { tk = 1; });
   /* a spring, not a lerp: it lags, overshoots a touch and settles. Speed stretches it along its path and squeezes it across. */
   const loop = now => {
     vx = (vx + (tx - x) * .24) * .58; vy = (vy + (ty - y) * .24) * .58; x += vx; y += vy;
-    const sp = Math.hypot(vx, vy), big = c.classList.contains("view") || c.classList.contains("link");
-    sq += (Math.min(.55, sp / 60) * (big ? .35 : 1) - sq) * .25; if (sp > .4) ang = Math.atan2(vy, vx) * 57.2958;
+    const sp = Math.hypot(vx, vy), txtc = c.classList.contains("text"), big = txtc || c.classList.contains("view") || c.classList.contains("link");
+    sq += (Math.min(.55, sp / 60) * (txtc ? 0 : big ? .35 : 1) - sq) * .25; if (sp > .4) ang = Math.atan2(vy, vx) * 57.2958;
     k += (tk - k) * .3;
     c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(1)}deg) scale(${(k * (1 + sq)).toFixed(3)},${(k * (1 - sq * .55)).toFixed(3)}) rotate(${(-ang).toFixed(1)}deg)`;
     if (sp > 9 && !big && now - lastSpark > 22) { lastSpark = now; spark(x, y, vx, vy); }

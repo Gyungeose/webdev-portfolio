@@ -176,7 +176,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 @media(max-width:760px){.mark img{height:36px}}
 
 /* cursor: a small brass dot that trails the pointer and changes with what it's over */
-.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--brass);display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s,opacity .3s;will-change:transform}
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--brass);display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),border-radius .35s var(--ease),background .3s,border-color .3s,opacity .3s;will-change:transform}
 .cur span{font:600 12px "Inter";color:var(--esp);opacity:0;transition:opacity .2s;white-space:nowrap}
 .cur.link{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(196,154,90,.16);border:1px solid var(--brass)}
 .cur.view{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--brass)}
@@ -184,7 +184,11 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .cur.press{transform-origin:center}
 .cur.hide{opacity:0}
 html.cur-on,html.cur-on *{cursor:none!important}
-html.cur-on input,html.cur-on textarea,html.cur-on [contenteditable]{cursor:text!important}
+/* over text fields the brass dot narrows into a brass text bar, and the typing caret matches it */
+.cur.text{width:2px;height:26px;margin:-13px 0 0 -1px;border-radius:2px;background:var(--brass2)}
+.cur.text.on-parch{background:var(--ox)}
+input,textarea{caret-color:var(--brass2)}
+.parch input,.parch textarea,.receipt input,.receipt textarea{caret-color:var(--ox)}
 .cur-spark{position:fixed;left:0;top:0;z-index:99;pointer-events:none;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--brass2);box-shadow:0 0 6px rgba(226,196,142,.7);opacity:0;will-change:transform}
 .cur-ring{position:fixed;z-index:99;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--brass2);opacity:0}
 .cur-ring.go{animation:curring .55s cubic-bezier(.2,.7,.3,1)}
