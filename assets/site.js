@@ -32,9 +32,46 @@ $("#ftr").outerHTML = `<footer class="foot"><div class="in">
 <div><h4>Talk to me</h4><ul><li><a href="mailto:${C.email}" style="overflow-wrap:anywhere">${C.email}</a></li><li><a href="${C.waQ}">WhatsApp me</a></li><li><a href="${C.li}">LinkedIn</a></li><li><a href="${C.gh}">GitHub</a></li></ul></div>
 <div><h4>Here</h4><ul><li><a href="https://www.google.com/maps/@12.05,-61.75,11z">12.05° N, 61.75° W</a></li><li>Grenada, <span class="clock" id="clock"></span></li><li><button class="beacon" type="button" id="beacon" aria-label="Play STAY in Morse code"><i></i><span id="beaconT">STAY</span></button></li></ul></div>
 </div>
+<figure class="tonight" aria-label="The bright stars over Grenada right now, along the whole horizon"><canvas id="tonight"></canvas><figcaption><span>The sky over Grenada, right now</span><span id="tonightT"></span></figcaption></figure>
 <div class="base"><span>© ${new Date().getFullYear()} Maurice Francis</span><span>Web design · Based in Grenada, working anywhere</span></div>
 </div></footer><div class="toast" id="toast" role="status"></div>`;
 let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3000); };
+
+/* the real sky over Grenada right now: bright stars placed by their actual altitude and bearing */
+(() => {
+  const cv = $("#tonight"); if (!cv) return; const g = cv.getContext("2d"), LAT = 12.05, LON = -61.75, d2r = Math.PI / 180;
+  const CAT = [["Sirius",6.752,-16.72,-1.46],["Canopus",6.399,-52.70,-.74],["Arcturus",14.261,19.18,-.05],["Vega",18.616,38.78,.03],["Capella",5.278,46.00,.08],["Rigel",5.242,-8.20,.13],["Procyon",7.655,5.22,.34],["Betelgeuse",5.919,7.41,.5],["Achernar",1.629,-57.24,.46],["Altair",19.846,8.87,.76],["Aldebaran",4.599,16.51,.86],["Antares",16.490,-26.43,.96],["Spica",13.420,-11.16,.97],["Pollux",7.755,28.03,1.14],["Fomalhaut",22.961,-29.62,1.16],["Deneb",20.690,45.28,1.25],["Regulus",10.140,11.97,1.35],["Acrux",12.443,-63.10,.76],["Rigil Kentaurus",14.660,-60.83,-.27],["Hadar",14.064,-60.37,.61],["Bellatrix",5.419,6.35,1.64],["Castor",7.577,31.89,1.58],["Mintaka",5.533,-.30,2.2],["Alnilam",5.604,-1.20,1.69],["Alnitak",5.679,-1.94,1.77],["Saiph",5.796,-9.67,2.07],["Shaula",17.560,-37.10,1.62],["Dubhe",11.062,61.75,1.79],["Alkaid",13.792,49.31,1.86],["Mirfak",3.405,49.86,1.79],["Polaris",2.530,89.26,1.98]];
+  let W = 0, H = 0, D = Math.min(devicePixelRatio || 1, 2), pts = [], hover = -1;
+  const place = () => { const now = Date.now(), days = now / 864e5 - 10957.5, lst = ((18.697374558 + 24.06570982441908 * days + LON / 15) % 24 + 24) % 24;
+    pts = CAT.map(([n, ra, de, m]) => { const ha = (lst - ra) * 15 * d2r, dec = de * d2r, la = LAT * d2r, sa = Math.sin(dec) * Math.sin(la) + Math.cos(dec) * Math.cos(la) * Math.cos(ha), alt = Math.asin(sa), az = Math.atan2(-Math.sin(ha) * Math.cos(dec), Math.cos(la) * Math.sin(dec) - Math.sin(la) * Math.cos(dec) * Math.cos(ha));
+      return { n, m, alt: alt / d2r, az: ((az / d2r) + 360) % 360 }; });
+    const t = $("#tonightT"); if (t) t.textContent = new Date().toLocaleTimeString("en-US", { timeZone: "America/Grenada", hour: "numeric", minute: "2-digit" }) + " · " + pts.filter(p => p.alt > 0).length + " of these bright stars are up"; };
+  const X = az => ((az + 180) % 360) / 360 * W; /* north (and Polaris) in the middle, south at both ends */
+  const draw = () => { const r = cv.getBoundingClientRect(); if (r.width !== W) { W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; } g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+    const hy = H - 22, k = (hy - 8) / 60; /* degrees of altitude to pixels; 0–60° shown */
+    g.strokeStyle = "rgba(196,154,90,.35)"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, hy + .5); g.lineTo(W, hy + .5); g.stroke();
+    g.font = '500 10.5px Inter'; g.textAlign = "center"; g.fillStyle = "rgba(237,228,211,.38)";
+    [["S", 0], ["W", .25], ["N", .5], ["E", .75], ["S", 1]].forEach(([l, f]) => { g.textAlign = f === 0 ? "left" : f === 1 ? "right" : "center"; g.fillText(l, f * W, hy + 16); }); g.textAlign = "center";
+    for (let a = 0; a < 360; a += 15) { const x = X(a); g.fillStyle = "rgba(196,154,90,.3)"; g.fillRect(x, hy - (a % 45 ? 2 : 4), 1, a % 45 ? 2 : 4); }
+    pts.forEach((p, i) => { if (p.alt < -1 || p.alt > 62) return; const x = X(p.az), y = hy - Math.max(0, p.alt) * k, rr = Math.max(.7, 2.6 - p.m * .75), pol = p.n === "Polaris";
+      g.globalAlpha = p.alt < 0 ? .15 : 1; g.fillStyle = pol ? "#fff8e7" : "rgba(237,228,211,.85)"; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill();
+      if (pol || i === hover) { g.globalAlpha = 1; g.fillStyle = pol ? "#e2c48e" : "#ede4d3"; g.textAlign = x > W - 160 ? "right" : "left"; g.font = 'italic 14px "EB Garamond"'; const lab = pol ? (W < 600 ? `Polaris ${p.alt.toFixed(0)}°` : `Polaris, ${p.alt.toFixed(0)}° up, always north`) : `${p.n}, ${p.alt.toFixed(0)}° up`; g.fillText(lab, x + (x > W - 160 ? -8 : 8), y - 6); }
+      if (pol) { g.strokeStyle = "rgba(226,196,142,.5)"; g.beginPath(); g.moveTo(x - 6, y); g.lineTo(x + 6, y); g.moveTo(x, y - 6); g.lineTo(x, y + 6); g.stroke(); } });
+    g.globalAlpha = 1; };
+  cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, hy = H - 22, k = (hy - 8) / 60; let b = -1, bd = 18; pts.forEach((p, i) => { if (p.alt < 0) return; const dd = Math.hypot(X(p.az) - mx, hy - p.alt * k - my); if (dd < bd) { bd = dd; b = i; } }); if (b !== hover) { hover = b; draw(); } });
+  cv.addEventListener("pointerleave", () => { hover = -1; draw(); });
+  place(); new ResizeObserver(draw).observe(cv); setInterval(() => { place(); draw(); }, 60000);
+})();
+
+/* the outer edges: a navigator's scale on the left that tracks your place on the page, coordinates on the right */
+(() => {
+  if (matchMedia("(max-width: 900px)").matches) return;
+  const L = document.createElement("div"); L.className = "rail rail-l"; L.setAttribute("aria-hidden", "true"); L.innerHTML = `<i class="mk"><b></b><span>0°</span></i>`;
+  const R = document.createElement("div"); R.className = "rail rail-r"; R.setAttribute("aria-hidden", "true"); R.innerHTML = `<span>12.05° N · 61.75° W · Grenada</span>`;
+  document.body.append(L, R); const mk = L.querySelector(".mk"), lab = mk.querySelector("span");
+  const upd = () => { const max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? Math.min(1, scrollY / max) : 0; mk.style.top = (8 + k * 84) + "%"; lab.textContent = Math.round(k * 90) + "°"; };
+  addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+})();
 
 /* local time in Grenada */
 const tick = () => { const el = $("#clock"); if (el) el.textContent = new Date().toLocaleTimeString("en-US", { timeZone: "America/Grenada", hour: "numeric", minute: "2-digit" }) + " here"; };

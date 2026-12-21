@@ -127,6 +127,19 @@ main,footer{position:relative;z-index:2}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .foot a{text-decoration:none;color:var(--soft);transition:color .3s}
 .foot a:hover{color:var(--brass2)}
+.tonight{margin:70px 0 0;position:relative}
+.tonight canvas{display:block;width:100%;height:190px;cursor:crosshair}
+.tonight figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+.tonight figcaption span:first-child{font:italic 15px "EB Garamond";color:var(--soft)}
+.rail{position:fixed;top:0;bottom:0;width:22px;z-index:30;pointer-events:none}
+.rail-l{left:14px;background:repeating-linear-gradient(to bottom,rgba(196,154,90,.22) 0 1px,transparent 1px 2.5vh) right/5px 84% no-repeat,repeating-linear-gradient(to bottom,rgba(196,154,90,.34) 0 1px,transparent 1px 12.5vh) right/10px 84% no-repeat;background-position:right 8%}
+.rail-l::after{content:"";position:absolute;right:0;top:8%;bottom:8%;width:1px;background:rgba(196,154,90,.18)}
+.rail-l .mk{position:absolute;right:0;width:22px;height:1px;transition:top .25s var(--ease)}
+.rail-l .mk b{position:absolute;right:-3px;top:-3px;width:0;height:0;border:3.5px solid transparent;border-left:6px solid var(--brass2)}
+.rail-l .mk span{position:absolute;left:30px;top:-7px;font:500 10px Inter;color:var(--brass);letter-spacing:.06em;opacity:.8}
+.rail-r{right:14px;display:flex;align-items:center;justify-content:center}
+.rail-r span{writing-mode:vertical-rl;font:500 10px Inter;letter-spacing:.24em;text-transform:uppercase;color:rgba(237,228,211,.28)}
+@media(max-width:900px){.rail{display:none}.tonight canvas{height:150px}}
 .foot .base{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--dim)}
 .beacon{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;color:var(--soft);font:500 13px "Inter";cursor:pointer;transition:border-color .3s}
 .beacon:hover{border-color:var(--brass)}
