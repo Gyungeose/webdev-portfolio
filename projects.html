@@ -6,6 +6,18 @@
 <title>Projects | Maurice Francis</title>
 <meta name="claude:search" content="Projects page of a web designer's portfolio: two client case studies, a clinic online store and a sail repair workshop site, each with a desktop and phone view toggle, scope, platform and result.">
 <meta name="description" content="Websites Maurice Francis has designed and built for businesses in Grenada.">
+<link rel="canonical" href="https://mauricefrancis.com/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maurice Francis">
+<meta property="og:title" content="Projects | Maurice Francis">
+<meta property="og:description" content="Websites Maurice Francis has designed and built for businesses in Grenada.">
+<meta property="og:url" content="https://mauricefrancis.com/projects.html">
+<meta property="og:image" content="https://mauricefrancis.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A night sky over Grenada's hills with the North Star, and the words: Websites for small businesses, built to actually work.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1714">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -60,7 +72,7 @@ const { $, $$ } = MF;
 $("#cases").innerHTML = MF_DATA.projects.map((p, i) => `<article class="case" id="${p.id}">
 <div class="top" data-rv><div><span class="num">0${i + 1}</span><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="flip" role="group" aria-label="Screen size"><button type="button" aria-pressed="true" data-v="d">Desktop</button><button type="button" aria-pressed="false" data-v="m">Phone</button></div></div>
 <a class="view" ${p.url ? `href="${p.url}" data-cursor="Visit site"` : `data-cursor="Coming soon"`} data-rv aria-label="Open ${p.host}"><img class="d" src="assets/${p.id}.jpg" alt="${p.name} homepage on desktop" width="1600" height="1000" loading="lazy"><img class="m" src="assets/${p.id}-m.jpg" alt="${p.name} homepage on a phone" width="585" height="995" loading="lazy"></a>
-<div class="info" data-rv><div><p class="lede" style="color:var(--parch)">${p.long}</p>${p.result ? `<p class="result"><b>Result</b>${p.result}</p>` : ""}<p>${p.url ? `<a class="btn brass" href="${p.url}">Visit ${p.host} <span class="ar">→</span></a>` : `<span class="soon">${p.status}</span>`}</p></div>
+<div class="info" data-rv><div><p class="lede" style="color:var(--parch)">${p.long}</p>${p.result ? `<p class="result"><b>Result</b>${p.result}</p>` : ""}${p.quote ? `<blockquote class="pquote"><p>“${p.quote.text}”</p><footer>${p.quote.by}${p.quote.role ? `, ${p.quote.role}` : ""}</footer></blockquote>` : ""}<p>${p.url ? `<a class="btn brass" href="${p.url}">Visit ${p.host} <span class="ar">→</span></a>` : `<span class="soon">${p.status}</span>`}</p></div>
 <dl><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Platform</dt><dd>${p.platform}</dd></div><div><dt>Location</dt><dd>${p.place}</dd></div></dl></div>
 </article>`).join("");
 $("#cases").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; const c = b.closest(".case"); $$("[data-v]", c).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".view", c).classList.toggle("phone", b.dataset.v === "m"); });
