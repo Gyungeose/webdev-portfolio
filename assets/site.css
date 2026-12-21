@@ -183,6 +183,10 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .cur.view span{opacity:1}
 .cur.press{transform-origin:center}
 .cur.hide{opacity:0}
+.cur-spark{position:fixed;left:0;top:0;z-index:99;pointer-events:none;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--brass2);box-shadow:0 0 6px rgba(226,196,142,.7);opacity:0;will-change:transform}
+.cur-ring{position:fixed;z-index:99;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--brass2);opacity:0}
+.cur-ring.go{animation:curring .55s cubic-bezier(.2,.7,.3,1)}
+@keyframes curring{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(4.5)}}
 .cur.on-parch{background:var(--ox)}
 .cur.on-parch.link{background:rgba(122,35,40,.12);border-color:var(--ox)}
 .soon{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--brass2);padding:8px 14px;border:1px dashed var(--brass);border-radius:999px}.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass);animation:ping 2.4s infinite;box-shadow:0 0 0 0 rgba(196,154,90,.6)}

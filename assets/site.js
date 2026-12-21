@@ -100,12 +100,26 @@ if (fine && !reduce) { const g = document.createElement("div"); g.className = "g
 /* custom cursor */
 if (fine && !reduce) {
   const c = document.createElement("div"); c.className = "cur"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<span></span>"; document.body.append(c);
-  let x = -100, y = -100, tx = x, ty = y, k = 1, tk = 1;
+  let x = -100, y = -100, tx = x, ty = y, k = 1, tk = 1, vx = 0, vy = 0, sq = 0, ang = 0, lastSpark = 0;
+  /* a few pooled specks it sheds when moving fast, and a ring on click */
+  const pool = Array.from({ length: 18 }, () => { const d = document.createElement("i"); d.className = "cur-spark"; document.body.append(d); return { d, life: 0 }; });
+  const spark = (px, py, dx, dy) => { const p = pool.find(q => q.life <= 0); if (!p) return; p.life = 1; p.x = px; p.y = py; p.vx = -dx * .04 + (Math.random() - .5) * 1.2; p.vy = -dy * .04 + (Math.random() - .5) * 1.2; p.s = .5 + Math.random() * .8; };
+  const ring = document.createElement("i"); ring.className = "cur-ring"; document.body.append(ring);
+  addEventListener("pointerdown", e => { ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; ring.classList.remove("go"); void ring.offsetWidth; ring.classList.add("go"); });
   addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; const t = e.target, v = t.closest?.("[data-cursor]"), l = t.closest?.("a,button,label,input,textarea,[role=tab]"), txt = t.closest?.("input,textarea");
     c.classList.toggle("view", !!v); c.classList.toggle("link", !v && !!l && !txt); c.classList.toggle("hide", !!txt); c.classList.toggle("on-parch", !!t.closest?.(".parch,.receipt")); $("span", c).textContent = v ? v.dataset.cursor : ""; });
   document.addEventListener("pointerleave", () => c.classList.add("hide")); document.addEventListener("pointerenter", () => c.classList.remove("hide"));
   addEventListener("pointerdown", () => { tk = .7; }); addEventListener("pointerup", () => { tk = 1; });
-  const loop = () => { x += (tx - x) * .2; y += (ty - y) * .2; k += (tk - k) * .3; c.style.transform = `translate(${x}px,${y}px) scale(${k.toFixed(3)})`; requestAnimationFrame(loop); }; loop();
+  /* a spring, not a lerp: it lags, overshoots a touch and settles. Speed stretches it along its path and squeezes it across. */
+  const loop = now => {
+    vx = (vx + (tx - x) * .24) * .58; vy = (vy + (ty - y) * .24) * .58; x += vx; y += vy;
+    const sp = Math.hypot(vx, vy), big = c.classList.contains("view") || c.classList.contains("link");
+    sq += (Math.min(.55, sp / 60) * (big ? .35 : 1) - sq) * .25; if (sp > .4) ang = Math.atan2(vy, vx) * 57.2958;
+    k += (tk - k) * .3;
+    c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(1)}deg) scale(${(k * (1 + sq)).toFixed(3)},${(k * (1 - sq * .55)).toFixed(3)}) rotate(${(-ang).toFixed(1)}deg)`;
+    if (sp > 9 && !big && now - lastSpark > 22) { lastSpark = now; spark(x, y, vx, vy); }
+    for (const p of pool) { if (p.life <= 0) continue; p.life -= .035; p.x += p.vx; p.y += p.vy; p.vx *= .94; p.vy *= .94; p.d.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${(p.s * p.life).toFixed(2)})`; p.d.style.opacity = Math.max(0, p.life).toFixed(2); }
+    requestAnimationFrame(loop); }; requestAnimationFrame(loop);
 }
 
 /* starfield: stars join into constellations around the cursor; click to place a star */
