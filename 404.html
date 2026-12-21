@@ -4,39 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lost in space | Maurice Francis</title>
-<meta name="claude:search" content="Not-found page of a web designer's portfolio: a starfield with an SOS signal blinking in Morse code and links back home.">
-<meta name="description" content="Page not found.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Draft 404 page for a web designer's portfolio: a black hole with a glowing accretion disk bends the starlight around it while the words on the page slowly drift and stretch toward it, until you pull them back out of orbit.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-.lost{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 60px;position:relative;overflow:hidden}
-.lost canvas{position:absolute;inset:0;width:100%;height:100%}
-.lost .in{display:grid;gap:22px;justify-items:center;z-index:1}
-.sos{display:flex;gap:6px;align-items:center;height:14px}
-.sos i{height:9px;border-radius:5px;background:var(--dim)}.sos i.d{width:9px}.sos i.l{width:28px}
-.sos i.on{background:var(--brass2);box-shadow:0 0 14px 3px var(--brass)}
+:root{--night:#060912;--parch:#ede4d3;--soft:#b9b4c2;--brass:#c49a5a;--brass2:#e2c48e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--night);color:var(--parch);font:17px/1.6 "Inter",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.txt{position:fixed;left:0;right:0;bottom:9vh;display:grid;gap:16px;justify-items:center;text-align:center;padding:0 22px}
+.k{font-size:13px;color:var(--brass);letter-spacing:.04em}
+h1{margin:0;font:500 clamp(46px,7vw,100px)/1 "EB Garamond",serif;letter-spacing:-.02em}
+h1 em{color:var(--brass2)}
+p{margin:0;color:var(--soft);max-width:44ch}
+.w{display:inline-block;will-change:transform;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.drift .w{transition:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:none;color:var(--parch);font:500 15px "Inter";text-decoration:none;cursor:pointer}
+.btn.b{background:var(--brass);border-color:var(--brass);color:#1c1714}
+.sos{display:flex;gap:6px;align-items:center;height:12px}
+.sos i{height:8px;border-radius:4px;background:#5a5566}.sos i.d{width:8px}.sos i.l{width:24px}
+.sos i.on{background:var(--brass2);box-shadow:0 0 12px 3px var(--brass)}
+@media(prefers-reduced-motion:reduce){.w{transition:none}}
 </style>
 </head>
-<body data-page="lost">
-<div id="hdr"></div>
-<main><section class="lost"><canvas class="sky" aria-hidden="true"></canvas><div class="in">
-<span style="color:var(--brass);font-size:15px">Error 404</span>
-<h1 data-rise>Lost in <em>space.</em></h1>
-<p class="lede">This page drifted out of orbit, or never existed. Let's get you back to somewhere useful.</p>
-<div class="sos" id="sos" aria-label="SOS in Morse code"></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn brass" href="index.html">Back to home <span class="ar">→</span></a><a class="btn" href="projects.html">See my work</a><a class="btn" href="contact.html">Get in touch</a></div>
-</div></section></main>
-<div id="ftr"></div>
-<script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<a href="/" aria-label="Maurice Francis, home" style="position:fixed;top:26px;left:max(5vw,20px);z-index:2"><img src="/assets/logo.png" alt="Maurice Francis" height="40" style="height:40px;width:auto"></a>
+<script src="/assets/sky.js"></script>
+<div class="txt" id="txt">
+  <span class="k">Error 404</span>
+  <h1 class="sp">You drifted <em>too close.</em></h1>
+  <p class="sp">This page crossed the event horizon, or never existed. Nothing escapes a black hole, except you, if you're quick.</p>
+  <div class="sos" id="sos" aria-label="SOS in Morse code"></div>
+  <div class="row"><a class="btn b" id="home" href="/">Pull me out →</a><a class="btn" href="/">See the sky again</a></div>
+</div>
 <script>
 {
-const { $, $$ } = MF; const seq = "...---...".split("");
-$("#sos").innerHTML = seq.map(s => `<i class="${s === "." ? "d" : "l"}"></i>`).join("");
+const $ = s => document.querySelector(s), cv = $("#c"), ctx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, D = Math.min(devicePixelRatio || 1, 2), C = { x: 0, y: 0 }, R = 40, S = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+let neb;
+const fit = () => { W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0); C = { x: W / 2, y: H * .34 }; R = Math.min(W, H) * .075; const M = Math.hypot(W, H); S = Array.from({ length: Math.min(1500, Math.round(W * H / 1000)) }, () => SKY.star(M)); neb = SKY.milky(M); };
+addEventListener("resize", fit); fit();
+/* words that drift toward the hole */
+document.querySelectorAll(".sp").forEach(el => { const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(" "); else { const s = document.createElement("span"); s.className = "w"; s.textContent = t; f.append(s); } }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); }); walk(el); });
+const words = [...document.querySelectorAll(".w")];
+let pull = 0, pulling = true, t0 = performance.now();
+$("#home").addEventListener("click", e => { e.preventDefault(); pulling = false; document.body.classList.remove("drift"); words.forEach(w => w.style.transform = ""); setTimeout(() => location.href = "/", 900); });
+const frame = now => {
+  const t = (now - t0) / 1000;
+  ctx.globalAlpha = 1; ctx.fillStyle = "#03050b"; ctx.fillRect(0, 0, W, H);
+  const rot = reduce ? 0 : t * .004;
+  if (neb) { ctx.save(); ctx.translate(C.x, C.y); ctx.rotate(rot); ctx.globalAlpha = .8; ctx.drawImage(neb, -neb.R, -neb.R); ctx.restore(); }
+  const TE = R * 1.9;
+  for (const s of S) { const a = s.a + rot, x0 = C.x + Math.cos(a) * s.r, y0 = C.y + Math.sin(a) * s.r; const tw = 1 + Math.sin(t * s.tr + s.tw) * .18; for (const [x, y, mu, st, ang] of SKY.lens(C.x, C.y, TE, R, x0, y0)) { if (x < -10 || x > W + 10 || y < -10 || y > H + 10 || Math.hypot(x - C.x, y - C.y) < R) continue; SKY.draw(ctx, x, y, s.f * mu, s.c, tw, st, ang); } }
+  SKY.hole(ctx, C.x, C.y, R, t, 1);
+  /* words stretch toward the hole, very slowly */
+  if (pulling && !reduce) {
+    document.body.classList.add("drift"); pull = Math.min(.42, pull + .00012);
+    words.forEach((w, i) => { const r = w.getBoundingClientRect(), wx = r.left + r.width / 2 - parseFloat(w.dataset.ox || 0), wy = r.top + r.height / 2 - parseFloat(w.dataset.oy || 0); const dx = C.x - wx, dy = C.y - wy, k = pull * (.6 + (i % 5) * .1), ang = Math.atan2(dy, dx) * 180 / Math.PI; w.dataset.ox = dx * k * .5; w.dataset.oy = dy * k * .5; w.style.transform = `translate(${(dx * k * .5).toFixed(1)}px,${(dy * k * .5).toFixed(1)}px) rotate(${(Math.sin(i) * k * 12).toFixed(1)}deg) scale(${(1 - k * .35).toFixed(3)},${(1 + k * .5).toFixed(3)})`; });
+  }
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+/* SOS */
+const seq = "...---...".split(""); $("#sos").innerHTML = seq.map(s => `<i class="${s === "." ? "d" : "l"}"></i>`).join("");
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const loop = async () => { while (true) { for (const i of $$("#sos i")) { i.classList.add("on"); await wait(i.classList.contains("d") ? 150 : 450); i.classList.remove("on"); await wait(150); } await wait(1400); } };
-if (!MF.reduce) loop();
+(async () => { if (reduce) return; while (true) { for (const i of document.querySelectorAll("#sos i")) { i.classList.add("on"); await wait(i.classList.contains("d") ? 150 : 450); i.classList.remove("on"); await wait(150); } await wait(1400); } })();
 }
 </script>
 </body>

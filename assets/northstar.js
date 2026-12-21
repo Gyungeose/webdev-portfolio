@@ -1,68 +1,81 @@
-/* North Star hero: the sky turns around a fixed star as you scroll; client projects form a constellation */
+/* North Star hero: realistic sky turning around a fixed star; hold still 3s to form a black hole */
 (() => {
 const root = document.getElementById("ns"); if (!root) return;
 const $ = s => root.querySelector(s), cv = $("#ns-sky"), ctx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let W = 0, H = 0, D = Math.min(devicePixelRatio || 1, 2), P = { x: 0, y: 0 }, S = [], neb;
-const clients = (window.MF_DATA?.projects || []).map((p, i) => [p.name, p.place, [.26, .44, .2][i] || .3, [1.75, 2.2, 2.6][i] || 2]);
-const rnd = (a, b) => a + Math.random() * (b - a);
+let W = 0, H = 0, D = Math.min(devicePixelRatio || 1, 1.5), P = { x: 0, y: 0 }, S = [], neb;
+const COL = ["#cad7ff", "#fff4ea", "#ffd2a1"], clients = (window.MF_DATA?.projects || []).map((p, i) => [p.name, p.place, [.26, .44, .2][i] || .3, [1.75, 2.2, 2.6][i] || 2, COL[i % 3]]);
 const build = () => {
   const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
   P = W < 700 ? { x: W * .76, y: H * .17 } : { x: W * .72, y: H * .2 };
-  const R = Math.hypot(Math.max(P.x, W - P.x), H) * 1.05, n = Math.min(900, Math.round(W * H / 1700));
-  S = Array.from({ length: n }, () => { const t = Math.random(); return { r: Math.sqrt(Math.random()) * R, a: rnd(0, 6.283), s: t > .985 ? rnd(1.4, 2.1) : t > .9 ? rnd(.9, 1.4) : rnd(.3, .9), b: rnd(.25, 1), tw: rnd(0, 6.28), c: t > .97 ? "#ffd9a8" : t > .93 ? "#cfdcff" : "#f2ecdf" }; });
-  neb = document.createElement("canvas"); neb.width = neb.height = R * 2; const n2 = neb.getContext("2d"); n2.translate(R, R); n2.rotate(-.6);
-  for (let i = 0; i < 240; i++) { const x = rnd(-R, R), y = rnd(-1, 1) * rnd(0, R * .16), rr = rnd(30, 140), g = n2.createRadialGradient(x, y, 0, x, y, rr), hue = Math.random() < .5 ? "120,110,170" : "90,120,170"; g.addColorStop(0, `rgba(${hue},.035)`); g.addColorStop(1, `rgba(${hue},0)`); n2.fillStyle = g; n2.beginPath(); n2.arc(x, y, rr, 0, 6.283); n2.fill(); }
-  for (let i = 0; i < 700; i++) { n2.fillStyle = `rgba(237,228,211,${rnd(.08, .32)})`; n2.fillRect(rnd(-R, R), (Math.random() - .5) * rnd(0, R * .22), .8, .8); }
-  neb.R = R;
+  const R = Math.hypot(Math.max(P.x, W - P.x), H) * 1.05;
+  S = Array.from({ length: Math.min(1400, Math.round(W * H / 1100)) }, () => SKY.star(R));
+  neb = SKY.milky(R);
 };
 new ResizeObserver(build).observe(cv);
-$("#ns-glints").innerHTML = Array.from({ length: 40 }, () => `<rect x="${rnd(0, 1600).toFixed(0)}" y="${rnd(304, 372).toFixed(0)}" width="${rnd(4, 18).toFixed(0)}" height="1" opacity="0"><animate attributeName="opacity" values="0;${rnd(.1, .3).toFixed(2)};0" dur="${rnd(2, 6).toFixed(1)}s" begin="-${rnd(0, 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`).join("");
+const rnd = (a, b) => a + Math.random() * (b - a);
+$("#ns-glints").innerHTML = Array.from({ length: 40 }, () => `<rect x="${rnd(0, 1600).toFixed(0)}" y="${rnd(304, 372).toFixed(0)}" width="${rnd(4, 18).toFixed(0)}" height="1" opacity="0"><animate attributeName="opacity" values="0;${rnd(.08, .25).toFixed(2)};0" dur="${rnd(2, 6).toFixed(1)}s" begin="-${rnd(0, 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`).join("");
 $("#ns-tags").innerHTML = clients.map((c, i) => `<div class="ns-tag" id="ns-t${i}">${c[0]}<b>${c[1]}</b></div>`).join("");
-let prog = 0, sp = 0, t0 = performance.now(), mx = -1e3, my = -1e3, shoot = null;
+
+let prog = 0, sp = 0, t0 = performance.now(), mx = -1e3, my = -1e3, meteor = null;
 const onScroll = () => { const r = root.getBoundingClientRect(); prog = Math.min(1, Math.max(0, -r.top / (root.offsetHeight - innerHeight))); };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 root.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
 root.addEventListener("pointerleave", () => { mx = my = -1e3; });
-const star4 = (x, y, s) => { ctx.beginPath(); ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x + s * .12, y - s * .12, x + s, y); ctx.quadraticCurveTo(x + s * .12, y + s * .12, x, y + s); ctx.quadraticCurveTo(x - s * .12, y + s * .12, x - s, y); ctx.quadraticCurveTo(x - s * .12, y - s * .12, x, y - s); ctx.fill(); };
-const copy = $(".ns-copy"), end = $(".ns-end"), cue = $(".ns-cue"), tp = $("#ns-polaris");
-let on = true; new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(cv);
+let onScreen = true; new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(cv);
+
+/* black hole: hold still for three seconds. First the starlight starts to bend around nothing; then it collapses. */
+let holdAt = 0, pre = 0, form = 0, bx = 0, by = 0, hx = 0, hy = 0, sx0 = 0, sy0 = 0;
+const stage = $(".ns-stage"); stage.style.touchAction = "pan-y";
+stage.addEventListener("pointerdown", e => { if (e.target.closest("a,button,.win")) return; const r0 = cv.getBoundingClientRect(); hx = sx0 = e.clientX - r0.left; hy = sy0 = e.clientY - r0.top; if (form < .02 && pre < .01) { bx = hx; by = hy; } holdAt = performance.now(); });
+stage.addEventListener("pointermove", e => { const r0 = cv.getBoundingClientRect(); hx = e.clientX - r0.left; hy = e.clientY - r0.top; if (holdAt && form < .05 && Math.hypot(hx - sx0, hy - sy0) > 14) holdAt = 0; });
+const letGo = () => { holdAt = 0; };
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => stage.addEventListener(ev, letGo));
+stage.addEventListener("contextmenu", e => { if (holdAt) e.preventDefault(); });
+
 const frame = now => {
-  requestAnimationFrame(frame); if (!W || !on) return;
+  requestAnimationFrame(frame); if (!W || document.hidden || !onScreen) return;
   const t = (now - t0) / 1000; sp += (prog - sp) * .08;
   const rot = (reduce ? 0 : t * .006) + sp * .75, trail = sp * .5;
-  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#04060d"); sky.addColorStop(.6, "#0a1020"); sky.addColorStop(.86, "#15182a"); sky.addColorStop(1, "#1d1a26"); ctx.fillStyle = sky; ctx.globalAlpha = 1; ctx.fillRect(0, 0, W, H);
+  const held = holdAt ? (now - holdAt) / 1000 : 0, tPre = held ? Math.min(1, held / 3) : 0, tForm = held >= 3 ? 1 : 0;
+  pre += (tPre - pre) * (tPre > pre ? .08 : .05); form += (tForm - form) * (tForm > form ? .035 : .025);
+  if (holdAt) { bx += (hx - bx) * .06; by += (hy - by) * .06; }
+  const Sh = 34 * form, TE = pre * 28 + form * 56;
+  const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#03050b"); sky.addColorStop(.6, "#080d1a"); sky.addColorStop(.86, "#121626"); sky.addColorStop(1, "#1b1924"); ctx.globalAlpha = 1; ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   if (neb) { ctx.save(); ctx.translate(P.x, P.y); ctx.rotate(rot); ctx.drawImage(neb, -neb.R, -neb.R); ctx.restore(); }
-  ctx.lineCap = "round"; const near = [];
+  ctx.lineCap = "round";
   for (const s of S) {
-    const a = s.a + rot, x = P.x + Math.cos(a) * s.r, y = P.y + Math.sin(a) * s.r;
-    if (x < -20 || x > W + 20 || y < -20 || y > H) continue;
-    const al = s.b * (trail > .02 ? .75 : .6 + Math.sin(t * 1.3 + s.tw) * .4);
-    if (trail > .02) { ctx.strokeStyle = s.c; ctx.globalAlpha = al * .45; ctx.lineWidth = s.s * 1.1; ctx.beginPath(); ctx.arc(P.x, P.y, s.r, a - trail, a); ctx.stroke(); }
-    ctx.globalAlpha = al; ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(x, y, s.s, 0, 6.283); ctx.fill();
-    if (s.s > .8) { const d = Math.hypot(x - mx, y - my); if (d < 150) near.push([x, y, d]); }
+    const a = s.a + rot, x0 = P.x + Math.cos(a) * s.r, y0 = P.y + Math.sin(a) * s.r;
+    if (x0 < -30 || x0 > W + 30 || y0 < -30 || y0 > H) continue;
+    /* scintillation: real stars twinkle more near the horizon, where we look through more air */
+    const tw = 1 + Math.sin(t * s.tr + s.tw) * .22 * (.3 + .7 * y0 / H);
+    if (trail > .02 && s.f > 4 && TE < 1) { ctx.strokeStyle = s.c; ctx.globalAlpha = Math.min(.5, s.f / 60) * .9; ctx.lineWidth = Math.min(1.6, .5 + Math.log2(s.f) * .14); ctx.beginPath(); ctx.arc(P.x, P.y, s.r, a - trail, a); ctx.stroke(); }
+    if (TE > .5) { for (const [x, y, mu, st, ang] of SKY.lens(bx, by, TE, Sh, x0, y0)) { if (Sh && Math.hypot(x - bx, y - by) < Sh) continue; SKY.draw(ctx, x, y, s.f * mu, s.c, tw, st, ang); } }
+    else SKY.draw(ctx, x0, y0, s.f, s.c, tw);
   }
-  /* the old constellation-to-cursor, now a faint trace around the pointer */
-  near.sort((a, b) => a[2] - b[2]); const nb = near.slice(0, 5); ctx.lineWidth = .6;
-  nb.forEach(([x, y, d], i) => { ctx.strokeStyle = "#c49a5a"; ctx.globalAlpha = (1 - d / 150) * .45; ctx.beginPath(); ctx.moveTo(i ? nb[i - 1][0] : mx, i ? nb[i - 1][1] : my); ctx.lineTo(x, y); ctx.stroke(); });
-  const eF = Math.max(0, Math.min(1, (sp - .72) / .2));
-  const cs = clients.map(([, , rr, aa]) => { const R = (W < 700 ? H * .62 : Math.min(W, H) * 1.5) * rr, a = aa + rot; return [P.x + Math.cos(a) * R, P.y + Math.sin(a) * R]; });
-  const lines = Math.max(0, Math.min(1, (sp - .25) / .45)), pts = [[P.x, P.y], ...cs];
-  ctx.strokeStyle = "#c49a5a"; ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
-  for (let i = 0; i < pts.length - 1; i++) { const k = Math.max(0, Math.min(1, lines * 3 - i)); if (!k) break; const [x1, y1] = pts[i], [x2, y2] = pts[i + 1]; ctx.globalAlpha = .55; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k); ctx.stroke(); }
+  /* client stars and the constellation */
+  const cs = clients.map(([, , rr, aa]) => { const R = (W < 700 ? H * .62 : Math.min(W, H) * 1.5) * rr, a = aa + rot; const im = SKY.lens(bx, by, TE, Sh, P.x + Math.cos(a) * R, P.y + Math.sin(a) * R)[0]; return [im[0], im[1]]; });
+  const lines = Math.max(0, Math.min(1, (sp - .25) / .45)), eF = Math.max(0, Math.min(1, (sp - .72) / .2));
+  const [LX, LY] = SKY.lens(bx, by, TE, Sh, P.x, P.y)[0];
+  const pts = [[LX, LY], ...cs]; ctx.strokeStyle = "#c49a5a"; ctx.lineWidth = .9; ctx.setLineDash([2, 6]);
+  for (let i = 0; i < pts.length - 1; i++) { const k = Math.max(0, Math.min(1, lines * 3 - i)); if (!k) break; const [x1, y1] = pts[i], [x2, y2] = pts[i + 1]; ctx.globalAlpha = .45 * (1 - form); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k); ctx.stroke(); }
   ctx.setLineDash([]);
-  cs.forEach(([x, y], i) => { const nr = Math.hypot(mx - x, my - y) < 60, k = Math.max(0, Math.min(1, lines * 3 - i)), g = ctx.createRadialGradient(x, y, 0, x, y, 18); g.addColorStop(0, "rgba(255,236,205,.9)"); g.addColorStop(1, "rgba(255,236,205,0)"); ctx.globalAlpha = .55 + .45 * Math.sin(t * 1.7 + i); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 18, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = "#fff1dc"; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.283); ctx.fill();
-    const tg = $("#ns-t" + i); tg.style.left = x + "px"; tg.style.top = y + "px"; tg.style.opacity = (nr ? 1 : k * .9) * (1 - eF); const clash = x < P.x && x + tg.offsetWidth + 30 > P.x - 20 && Math.abs(y - P.y) < 40; tg.style.transform = clash ? "translate(calc(-100% - 14px),-50%)" : ""; });
-  const nearP = Math.hypot(mx - P.x, my - P.y) < 70, pulse = 1 + Math.sin(t * 1.4) * .08, pg = ctx.createRadialGradient(P.x, P.y, 0, P.x, P.y, 70);
-  pg.addColorStop(0, "rgba(226,196,142,.45)"); pg.addColorStop(1, "rgba(226,196,142,0)"); ctx.globalAlpha = 1; ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(P.x, P.y, 70 * pulse, 0, 6.283); ctx.fill();
-  ctx.fillStyle = "#f3dcac"; star4(P.x, P.y, (nearP ? 17 : 13) * pulse); ctx.fillStyle = "#fff"; star4(P.x, P.y, 5);
-  if (W < 700) { tp.style.left = Math.min(P.x - 60, W - 190) + "px"; tp.style.top = P.y + 46 + "px"; } else { tp.style.left = P.x + 20 + "px"; tp.style.top = P.y + "px"; }
-  tp.style.opacity = nearP || (sp > .15 && sp < .72) ? 1 : 0;
-  if (!reduce && !shoot && Math.random() < .002) shoot = { x: rnd(W * .2, W * .9), y: rnd(0, H * .4), l: 1 };
-  if (shoot) { const s = shoot, gr = ctx.createLinearGradient(s.x, s.y, s.x + 140, s.y - 60); gr.addColorStop(0, `rgba(237,228,211,${s.l})`); gr.addColorStop(1, "rgba(237,228,211,0)"); ctx.strokeStyle = gr; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + 140, s.y - 60); ctx.stroke(); s.x -= 10; s.y += 4.2; s.l -= .018; if (s.l <= 0) shoot = null; }
+  cs.forEach(([x, y], i) => { SKY.draw(ctx, x, y, 260, clients[i][4], .9 + Math.sin(t * 1.3 + i) * .1); const near = Math.hypot(mx - x, my - y) < 50, k = Math.max(0, Math.min(1, lines * 3 - i)), tg = $("#ns-t" + i); tg.style.left = x + "px"; tg.style.top = y + "px"; const clash = x < P.x && x + tg.offsetWidth + 30 > P.x - 20 && Math.abs(y - P.y) < 40; tg.style.transform = clash ? "translate(calc(-100% - 14px),-50%)" : ""; tg.style.opacity = (near ? 1 : k * .9) * (1 - eF) * (1 - form); });
+  /* the North Star: a bright point, with four diffraction spikes like a telescope sees */
+  const nearP = Math.hypot(mx - LX, my - LY) < 60, sl = (nearP ? 34 : 24) * (1 + Math.sin(t * 1.1) * .06);
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 4; i++) { const ang = i * Math.PI / 2, gx = LX + Math.cos(ang) * sl, gy = LY + Math.sin(ang) * sl, gr = ctx.createLinearGradient(LX, LY, gx, gy); gr.addColorStop(0, "rgba(255,246,228,.9)"); gr.addColorStop(1, "rgba(255,246,228,0)"); ctx.strokeStyle = gr; ctx.globalAlpha = 1; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(LX, LY); ctx.lineTo(gx, gy); ctx.stroke(); }
+  ctx.restore(); SKY.draw(ctx, LX, LY, 900, "#fff8e7", 1);
+  const tp = $("#ns-polaris"); if (W < 700) { tp.style.left = Math.min(P.x - 60, W - 190) + "px"; tp.style.top = P.y + 46 + "px"; } else { tp.style.left = P.x + 26 + "px"; tp.style.top = P.y + "px"; } tp.style.opacity = (nearP || (sp > .15 && sp < .72) ? 1 : 0) * (1 - form);
+  /* a meteor: brief, thin, brightening then gone */
+  if (!reduce && !meteor && Math.random() < .0015) meteor = { x: rnd(W * .25, W * .95), y: rnd(0, H * .35), l: 0, d: rnd(.4, .8) };
+  if (meteor) { const m = meteor; m.l += .016 / m.d; const k = Math.sin(Math.min(1, m.l) * Math.PI), hx2 = m.x - m.l * 220, hy2 = m.y + m.l * 90, gr = ctx.createLinearGradient(hx2, hy2, hx2 + 90, hy2 - 37); gr.addColorStop(0, `rgba(235,255,240,${k})`); gr.addColorStop(1, "rgba(235,255,240,0)"); ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx2, hy2); ctx.lineTo(hx2 + 90, hy2 - 37); ctx.stroke(); if (m.l >= 1) meteor = null; }
+  /* before it forms: a faint dimming where the light is starting to bend */
+  if (pre > .05 && form < .5) { const g = ctx.createRadialGradient(bx, by, 0, bx, by, TE * 1.4); g.addColorStop(0, `rgba(0,0,0,${pre * .5 * (1 - form * 2)})`); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, TE * 1.4, 0, 6.283); ctx.fill(); }
+  SKY.hole(ctx, bx, by, Sh, t, form);
   ctx.globalAlpha = 1;
-  copy.style.opacity = Math.max(0, 1 - sp * 2.4); copy.style.transform = `translateY(${-sp * 60}px)`; copy.style.pointerEvents = sp > .3 ? "none" : "";
-  cue.style.opacity = Math.max(0, 1 - sp * 6);
-  const e = Math.max(0, Math.min(1, (sp - .72) / .2)); end.style.opacity = e; end.style.transform = `translateY(${(1 - e) * 24}px)`;
+  const c = $(".ns-copy"); c.style.opacity = Math.max(0, 1 - sp * 2.4); c.style.transform = `translateY(${-sp * 60}px)`; c.style.pointerEvents = sp > .3 ? "none" : "";
+  $(".ns-cue").style.opacity = Math.max(0, 1 - sp * 6);
+  const e = $(".ns-end"); e.style.opacity = eF; e.style.transform = `translateY(${(1 - eF) * 24}px)`;
 };
 requestAnimationFrame(frame);
 })();
