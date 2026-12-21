@@ -14,9 +14,13 @@ const build = () => {
 
 new ResizeObserver(build).observe(cv);
 const rnd = (a, b) => a + Math.random() * (b - a);
-$("#ns-glints").innerHTML = Array.from({ length: 40 }, () => `<rect x="${rnd(0, 1600).toFixed(0)}" y="${rnd(304, 372).toFixed(0)}" width="${rnd(4, 18).toFixed(0)}" height="1" opacity="0"><animate attributeName="opacity" values="0;${rnd(.08, .25).toFixed(2)};0" dur="${rnd(2, 6).toFixed(1)}s" begin="-${rnd(0, 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`).join("");
+$("#ns-glints").innerHTML = Array.from({ length: 22 }, () => `<rect x="${rnd(0, 1600).toFixed(0)}" y="${rnd(304, 372).toFixed(0)}" width="${rnd(4, 18).toFixed(0)}" height="1" opacity="0"><animate attributeName="opacity" values="0;${rnd(.05, .15).toFixed(2)};0" dur="${rnd(2, 6).toFixed(1)}s" begin="-${rnd(0, 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`).join("");
 $("#ns-tags").innerHTML = clients.map((c, i) => `<div class="ns-tag" id="ns-t${i}">${c[0]}<b>${c[1]}</b></div>`).join("");
 
+let lastPar = -1; const par = [...document.querySelectorAll(".horizon [data-par]")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* now and then someone walks past the lit window */
+const lit = document.querySelector(".horizon .lit"), pass = () => { if (lit && !calm && !document.hidden) { lit.style.opacity = ".45"; setTimeout(() => lit.style.opacity = "", 160); if (Math.random() < .4) setTimeout(() => { lit.style.opacity = ".6"; setTimeout(() => lit.style.opacity = "", 120); }, 380); } setTimeout(pass, 9000 + Math.random() * 14000); };
+setTimeout(pass, 6000);
 let prog = 0, sp = 0, t0 = performance.now(), mx = -1e3, my = -1e3, meteor = null;
 const onScroll = () => { const r = root.getBoundingClientRect(); prog = Math.min(1, Math.max(0, -r.top / (root.offsetHeight - innerHeight))); };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -36,6 +40,7 @@ stage.addEventListener("contextmenu", e => { if (holdAt) e.preventDefault(); });
 const frame = now => {
   requestAnimationFrame(frame); if (!W || document.hidden || !onScreen) return;
   const t = (now - t0) / 1000; sp += (prog - sp) * .08;
+  if (!calm) { const k = Math.round(sp * 400); if (k !== lastPar) { lastPar = k; for (const g of par) g.setAttribute("transform", `translate(${(-k / 400 * g.dataset.par * 2.2).toFixed(2)} 0)`); } }
   const rot = (reduce ? 0 : t * .006) + sp * .75, trail = sp * .5;
   const held = holdAt ? (now - holdAt) / 1000 : 0, tPre = held ? Math.min(1, held / 3) : 0, tForm = held >= 3 ? 1 : 0;
   pre += (tPre - pre) * (tPre > pre ? .08 : .05); form += (tForm - form) * (tForm > form ? .035 : .025);
