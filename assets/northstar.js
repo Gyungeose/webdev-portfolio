@@ -28,7 +28,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 $("#ns-glints").innerHTML = Array.from({ length: 22 }, () => `<rect x="${rnd(0, 1600).toFixed(0)}" y="${rnd(304, 372).toFixed(0)}" width="${rnd(4, 18).toFixed(0)}" height="1" opacity="0"><animate attributeName="opacity" values="0;${rnd(.05, .15).toFixed(2)};0" dur="${rnd(2, 6).toFixed(1)}s" begin="-${rnd(0, 6).toFixed(1)}s" repeatCount="indefinite"/></rect>`).join("");
 $("#ns-tags").innerHTML = clients.map((c, i) => `<div class="ns-tag" id="ns-t${i}">${c[0]}<b>${c[1]}</b></div>`).join("");
 
-let lastPar = -1; const par = [...document.querySelectorAll(".horizon [data-par]")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastPar = "", buzzed = false; const par = [...document.querySelectorAll(".horizon [data-par]")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* now and then someone walks past the lit window */
 const lit = document.querySelector(".horizon .lit"), pass = () => { if (lit && !calm && !document.hidden) { lit.style.opacity = ".45"; setTimeout(() => lit.style.opacity = "", 160); if (Math.random() < .4) setTimeout(() => { lit.style.opacity = ".6"; setTimeout(() => lit.style.opacity = "", 120); }, 380); } setTimeout(pass, 9000 + Math.random() * 14000); };
 setTimeout(pass, 6000);
@@ -51,10 +51,14 @@ stage.addEventListener("contextmenu", e => { if (holdAt) e.preventDefault(); });
 const frame = now => {
   requestAnimationFrame(frame); if (!W || document.hidden || !onScreen) return;
   const t = (now - t0) / 1000; sp += (prog - sp) * .08;
-  if (!calm) { const k = Math.round(sp * 400); if (k !== lastPar) { lastPar = k; for (const g of par) g.setAttribute("transform", `translate(${(-k / 400 * g.dataset.par * 2.2).toFixed(2)} 0)`); } }
+  /* scroll pans the hills; on a phone, tilting does too, near hills more than far ones, and the sky drifts the other way */
+  const tl = window.MF_tilt || { x: 0, y: 0 };
+  if (!calm) { const kx = Math.round(sp * 400), ttx = Math.round(tl.x * 60) * 200 / 60, tty = Math.round(tl.y * 60) * 200 / 60, key = kx + ":" + ttx + ":" + tty; if (key !== lastPar) { lastPar = key; for (const g of par) { const f = +g.dataset.par; const tw = g.closest("[filter]") ? 0 : 1; /* the rippled reflections only follow scroll: re-filtering them on every tilt would cost phones too much */ g.setAttribute("transform", `translate(${(-kx / 400 * f * 2.2 + tw * ttx / 200 * f * 1.2).toFixed(2)} ${(tw * tty / 200 * f * .4).toFixed(2)})`); } }
+    if (tl.x || tl.y) cv.style.transform = `translate(${(-tl.x * 10).toFixed(1)}px,${(-tl.y * 8).toFixed(1)}px) scale(1.04)`; }
   const rot = (reduce ? 0 : t * .006) + sp * .75, trail = sp * .5;
   const held = holdAt ? (now - holdAt) / 1000 : 0, tPre = held ? Math.min(1, held / 3) : 0, tForm = held >= 3 ? 1 : 0;
   pre += (tPre - pre) * (tPre > pre ? .08 : .05); form += (tForm - form) * (tForm > form ? .035 : .025);
+  if (tForm && !buzzed) { buzzed = true; try { navigator.vibrate && navigator.vibrate([18, 60, 30]); } catch (e) {} } if (!holdAt) buzzed = false;
   if (holdAt) { bx += (hx - bx) * .06; by += (hy - by) * .06; }
   const Sh0 = 34 * form, TE0 = pre * 28 + form * 56, useGL = GL.ok && GL.alive && !glSlow && landOK && TE0 > .5;
   /* if this device can't bend the light smoothly, fall back to the lighter star-only lensing */

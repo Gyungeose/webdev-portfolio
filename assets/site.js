@@ -122,6 +122,25 @@ if (fine && !reduce) {
     requestAnimationFrame(loop); }; requestAnimationFrame(loop);
 }
 
+/* touchscreens: the finger gets what the mouse gets. Sparks trail a moving finger, a ring answers every tap,
+   and tilting the phone moves the sky and the hills at different depths. */
+const tilt = { x: 0, y: 0 }; window.MF_tilt = tilt;
+if (!fine && !reduce) {
+  const pool = Array.from({ length: 22 }, () => { const d = document.createElement("i"); d.className = "cur-spark"; document.body.append(d); return { d, life: 0 }; });
+  const ring = document.createElement("i"); ring.className = "cur-ring"; document.body.append(ring);
+  let lx = 0, ly = 0, lt = 0, run = false;
+  const step = () => { run = false; for (const p of pool) { if (p.life <= 0) continue; run = true; p.life -= .03; p.x += p.vx; p.y += p.vy; p.vx *= .94; p.vy *= .94; p.d.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${(p.s * p.life).toFixed(2)})`; p.d.style.opacity = Math.max(0, p.life).toFixed(2); } if (run) requestAnimationFrame(step); };
+  addEventListener("touchstart", e => { const t = e.touches[0]; lx = t.clientX; ly = t.clientY; lt = performance.now(); ring.style.left = lx + "px"; ring.style.top = ly + "px"; ring.classList.remove("go"); void ring.offsetWidth; ring.classList.add("go"); }, { passive: true });
+  addEventListener("touchmove", e => { const t = e.touches[0], now = performance.now(), dx = t.clientX - lx, dy = t.clientY - ly; if (now - lt < 30 || Math.hypot(dx, dy) < 14) return;
+    const p = pool.find(q => q.life <= 0); if (p) { p.life = 1; p.x = t.clientX; p.y = t.clientY; p.vx = -dx * .05 + (Math.random() - .5) * 1.4; p.vy = -dy * .05 + (Math.random() - .5) * 1.4; p.s = .6 + Math.random() * .9; if (!run) { run = true; requestAnimationFrame(step); } }
+    lx = t.clientX; ly = t.clientY; lt = now; }, { passive: true });
+  /* tilt: Android gives it freely; iPhone asks once, on the first tap */
+  let base = null; const onTilt = e => { if (e.gamma == null) return; if (!base) base = { g: e.gamma, b: e.beta }; const gx = Math.max(-1, Math.min(1, (e.gamma - base.g) / 25)), gy = Math.max(-1, Math.min(1, (e.beta - base.b) / 25)); tilt.x += (gx - tilt.x) * .15; tilt.y += (gy - tilt.y) * .15; };
+  const startTilt = () => addEventListener("deviceorientation", onTilt);
+  if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") addEventListener("touchend", function ask() { removeEventListener("touchend", ask); DeviceOrientationEvent.requestPermission().then(r => { if (r === "granted") startTilt(); }).catch(() => {}); }, { passive: true });
+  else startTilt();
+}
+
 /* starfield: stars join into constellations around the cursor; click to place a star */
 const sky = cv => {
   const ctx = cv.getContext("2d"), host = cv.parentElement; let W, H, D = Math.min(devicePixelRatio || 1, 2), mx = -1e3, my = -1e3, on = true, S = [], shoot = null;
@@ -131,14 +150,17 @@ const sky = cv => {
   new ResizeObserver(fit).observe(cv);
   host.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
   host.addEventListener("pointerleave", () => { mx = my = -1e3; });
+  const tch = e => { const r = cv.getBoundingClientRect(), t = e.touches[0]; if (t) { mx = t.clientX - r.left; my = t.clientY - r.top; } };
+  host.addEventListener("touchstart", tch, { passive: true }); host.addEventListener("touchmove", tch, { passive: true }); host.addEventListener("touchend", () => setTimeout(() => { mx = my = -1e3; }, 700), { passive: true });
   host.addEventListener("click", e => { if (e.target.closest("a,button")) return; const r = cv.getBoundingClientRect(); S.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 2.2, f: 240, c: "#ffe2b4", p: 0, v: .02, z: 1, born: 1 }); if (S.length > 600) S.splice(S.findIndex(q => !q.born && q.z !== 1), 1); });
   new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(cv);
   const draw = () => {
     if (on && W) {
       ctx.clearRect(0, 0, W, H);
+      const tl = window.MF_tilt || { x: 0, y: 0 }, tx0 = tl.x * 14, ty0 = tl.y * 10;
       const px = (mx - W / 2) * .01, py = (my - H / 2) * .01, near = [];
       for (const s of S) {
-        s.p += s.v; const tw = .45 + Math.sin(s.p) * .35, x = s.x - (mx > -1e3 ? px * s.z * 3 : 0), y = s.y - (my > -1e3 ? py * s.z * 3 : 0);
+        s.p += s.v; const tw = .45 + Math.sin(s.p) * .35, x = s.x - (mx > -1e3 ? px * s.z * 3 : 0) + tx0 * s.z, y = s.y - (my > -1e3 ? py * s.z * 3 : 0) + ty0 * s.z;
         if (s.born) { s.born = Math.max(0, s.born - .02); ctx.fillStyle = `rgba(226,196,142,${s.born * .5})`; ctx.beginPath(); ctx.arc(x, y, 14 * s.born, 0, 6.28); ctx.fill(); }
         if (R) R.draw(ctx, x, y, s.f, s.c, s.f > 30 ? .82 + Math.sin(s.p) * .18 : 1);
         else { ctx.fillStyle = s.z === 1 ? `rgba(226,196,142,${.6 + tw * .4})` : `rgba(237,228,211,${tw * s.z + .1})`; ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.28); ctx.fill(); }
