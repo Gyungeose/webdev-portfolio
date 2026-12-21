@@ -203,8 +203,8 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .horizon .sway{transform-box:view-box;animation:sway 7s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(1.6deg)}}
 @keyframes lamp{40%{opacity:.8}55%{opacity:1}70%{opacity:.9}}
-.ns-copy{position:absolute;left:max(6vw,22px);bottom:28vh;max-width:min(720px,88vw);display:grid;gap:18px;z-index:2}
-.ns .ns-copy h1{font-size:clamp(40px,5vw,76px)}
+.ns-copy{position:absolute;left:max(6vw,22px);bottom:max(24vh,120px);max-width:min(1000px,88vw);display:grid;gap:18px;z-index:2}
+.ns .ns-copy h1{font-size:clamp(40px,min(5vw,9.5vh),76px);max-width:11.6em}
 .ns-copy .lede{max-width:52ch}
 .ns-copy .kick{font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:center}
 .ns-copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em}
