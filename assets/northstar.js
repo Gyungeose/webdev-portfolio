@@ -2,10 +2,21 @@
 (() => {
 const root = document.getElementById("ns"); if (!root) return;
 const $ = s => root.querySelector(s), cv = $("#ns-sky"), ctx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stage = $(".ns-stage"), hz = $(".horizon"), hcv = document.createElement("canvas"), hctx = hcv.getContext("2d");
+hcv.className = "ns-fx ns-full"; hcv.setAttribute("aria-hidden", "true"); stage.insertBefore(hcv, hz.nextSibling); 
+const GL = !matchMedia("(prefers-reduced-motion: reduce)").matches && window.NSLens ? NSLens.make(stage, hcv) : { ok: false };
+/* the hills, rasterised so the lens can bend them too; redone each time a hold starts */
+let land = null, landOK = false, glSlow = false, glN = 0, glT = 0, glLast = 0;
+const rasterLand = () => { if (!GL.ok) return; landOK = false; const r = hz.getBoundingClientRect(), s0 = stage.getBoundingClientRect(), x = hz.cloneNode(true); x.setAttribute("width", r.width); x.setAttribute("height", r.height); x.querySelectorAll("animate,animateTransform,title").forEach(n => n.remove());
+  const img = new Image(); img.onload = () => { const c = land && land.width === Math.round(W * D) ? land : document.createElement("canvas"); c.width = Math.round(W * D); c.height = Math.round(H * D); const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height); g.drawImage(img, (r.left - s0.left) * D, (r.top - s0.top) * D, r.width * D, r.height * D); land = c; landOK = true; URL.revokeObjectURL(img.src); };
+  img.src = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(x)], { type: "image/svg+xml" })); };
+/* on phones, frame the part of the landscape with the cottage and palms, and make it taller */
+const fitLand = () => { const m = innerWidth < 700; hz.setAttribute("viewBox", m ? "790 60 500 320" : "0 0 1600 380"); };
+fitLand(); addEventListener("resize", fitLand);
 let W = 0, H = 0, D = Math.min(devicePixelRatio || 1, 1.5), P = { x: 0, y: 0 }, S = [], neb;
 const COL = ["#cad7ff", "#fff4ea", "#ffd2a1"], clients = (window.MF_DATA?.projects || []).map((p, i) => [p.name, p.place, [.26, .44, .2][i] || .3, [1.75, 2.2, 2.6][i] || 2, COL[i % 3]]);
 const build = () => {
-  const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0);
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0); hcv.width = W * D; hcv.height = H * D; hctx.setTransform(D, 0, 0, D, 0, 0); landOK = false;
   P = W < 700 ? { x: W * .76, y: H * .17 } : { x: W * .72, y: H * .2 };
   const R = Math.hypot(Math.max(P.x, W - P.x), H) * 1.05;
   S = Array.from({ length: Math.min(1400, Math.round(W * H / 1100)) }, () => SKY.star(R));
@@ -30,8 +41,8 @@ let onScreen = true; new IntersectionObserver(es => { onScreen = es[0].isInterse
 
 /* black hole: hold still for three seconds. First the starlight starts to bend around nothing; then it collapses. */
 let holdAt = 0, pre = 0, form = 0, bx = 0, by = 0, hx = 0, hy = 0, sx0 = 0, sy0 = 0;
-const stage = $(".ns-stage"); stage.style.touchAction = "pan-y";
-stage.addEventListener("pointerdown", e => { if (e.target.closest("a,button,.win")) return; const r0 = cv.getBoundingClientRect(); hx = sx0 = e.clientX - r0.left; hy = sy0 = e.clientY - r0.top; if (form < .02 && pre < .01) { bx = hx; by = hy; } holdAt = performance.now(); });
+stage.style.touchAction = "pan-y";
+stage.addEventListener("pointerdown", e => { if (e.target.closest("a,button,.win")) return; const r0 = cv.getBoundingClientRect(); hx = sx0 = e.clientX - r0.left; hy = sy0 = e.clientY - r0.top; if (form < .02 && pre < .01) { bx = hx; by = hy; } holdAt = performance.now(); if (form < .02 && pre < .01) rasterLand(); });
 stage.addEventListener("pointermove", e => { const r0 = cv.getBoundingClientRect(); hx = e.clientX - r0.left; hy = e.clientY - r0.top; if (holdAt && form < .05 && Math.hypot(hx - sx0, hy - sy0) > 14) holdAt = 0; });
 const letGo = () => { holdAt = 0; };
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => stage.addEventListener(ev, letGo));
@@ -45,7 +56,11 @@ const frame = now => {
   const held = holdAt ? (now - holdAt) / 1000 : 0, tPre = held ? Math.min(1, held / 3) : 0, tForm = held >= 3 ? 1 : 0;
   pre += (tPre - pre) * (tPre > pre ? .08 : .05); form += (tForm - form) * (tForm > form ? .035 : .025);
   if (holdAt) { bx += (hx - bx) * .06; by += (hy - by) * .06; }
-  const Sh = 34 * form, TE = pre * 28 + form * 56;
+  const Sh0 = 34 * form, TE0 = pre * 28 + form * 56, useGL = GL.ok && GL.alive && !glSlow && landOK && TE0 > .5;
+  /* if this device can't bend the light smoothly, fall back to the lighter star-only lensing */
+  if (useGL) { glN++; glT += Math.min(100, now - (glLast || now)); if (glN === 40 && glT / 39 > 26) glSlow = true; } glLast = now;
+  /* with WebGL the bending is done per pixel afterwards, so the sky itself is drawn unbent */
+  const Sh = useGL ? 0 : Sh0, TE = useGL ? 0 : TE0;
   const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#03050b"); sky.addColorStop(.6, "#080d1a"); sky.addColorStop(.86, "#121626"); sky.addColorStop(1, "#1b1924"); ctx.globalAlpha = 1; ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   if (neb) { ctx.save(); ctx.translate(P.x, P.y); ctx.rotate(rot); if (neb.photo) ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 1; ctx.drawImage(neb, -neb.R, -neb.R); ctx.restore(); }
   ctx.lineCap = "round";
@@ -76,8 +91,11 @@ const frame = now => {
   if (!reduce && !meteor && Math.random() < .0015) meteor = { x: rnd(W * .25, W * .95), y: rnd(0, H * .35), l: 0, d: rnd(.4, .8) };
   if (meteor) { const m = meteor; m.l += .016 / m.d; const k = Math.sin(Math.min(1, m.l) * Math.PI), hx2 = m.x - m.l * 220, hy2 = m.y + m.l * 90, gr = ctx.createLinearGradient(hx2, hy2, hx2 + 90, hy2 - 37); gr.addColorStop(0, `rgba(235,255,240,${k})`); gr.addColorStop(1, "rgba(235,255,240,0)"); ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx2, hy2); ctx.lineTo(hx2 + 90, hy2 - 37); ctx.stroke(); if (m.l >= 1) meteor = null; }
   /* before it forms: a faint dimming where the light is starting to bend */
-  if (pre > .05 && form < .5) { const g = ctx.createRadialGradient(bx, by, 0, bx, by, TE * 1.4); g.addColorStop(0, `rgba(0,0,0,${pre * .5 * (1 - form * 2)})`); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, TE * 1.4, 0, 6.283); ctx.fill(); }
-  SKY.hole(ctx, bx, by, Sh, t, form);
+  const hx0 = useGL ? hctx : ctx;
+  if (useGL) { GL.render(cv, land, bx, by, TE0, D); hctx.clearRect(0, 0, W, H); hcv.dirty = true; }
+  else { if (GL.ok) GL.hide(); if (hcv.dirty) { hctx.clearRect(0, 0, W, H); hcv.dirty = false; } }
+  if (pre > .05 && form < .5) { const g = hx0.createRadialGradient(bx, by, 0, bx, by, TE0 * 1.4); g.addColorStop(0, `rgba(0,0,0,${pre * (useGL ? .25 : .5) * (1 - form * 2)})`); g.addColorStop(1, "rgba(0,0,0,0)"); hx0.globalAlpha = 1; hx0.fillStyle = g; hx0.beginPath(); hx0.arc(bx, by, TE0 * 1.4, 0, 6.283); hx0.fill(); }
+  SKY.hole(hx0, bx, by, Sh0, t, form);
   ctx.globalAlpha = 1;
   const c = $(".ns-copy"); c.style.opacity = Math.max(0, 1 - sp * 2.4); c.style.transform = `translateY(${-sp * 60}px)`; c.style.pointerEvents = sp > .3 ? "none" : "";
   $(".ns-cue").style.opacity = Math.max(0, 1 - sp * 6);
