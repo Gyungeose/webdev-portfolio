@@ -99,7 +99,7 @@ if (fine && !reduce) { const g = document.createElement("div"); g.className = "g
 
 /* custom cursor */
 if (fine && !reduce) {
-  const c = document.createElement("div"); c.className = "cur"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<span></span>"; document.body.append(c);
+  document.documentElement.classList.add("cur-on"); const c = document.createElement("div"); c.className = "cur"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<span></span>"; document.body.append(c);
   let x = -100, y = -100, tx = x, ty = y, k = 1, tk = 1, vx = 0, vy = 0, sq = 0, ang = 0, lastSpark = 0;
   /* a few pooled specks it sheds when moving fast, and a ring on click */
   const pool = Array.from({ length: 18 }, () => { const d = document.createElement("i"); d.className = "cur-spark"; document.body.append(d); return { d, life: 0 }; });
