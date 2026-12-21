@@ -200,7 +200,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .horizon .win{pointer-events:auto}
 .ns-fx{position:absolute;left:0;top:0;pointer-events:none}.ns-full{width:100%;height:100%}
 .win .lit{animation:lamp 5s ease-in-out infinite;transition:opacity .12s}
-.horizon .sway{transform-box:view-box;animation:sway 7s ease-in-out infinite alternate}
+.horizon .sway,.sky-head .sway{transform-box:view-box;animation:sway 7s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(1.6deg)}}
 @keyframes lamp{40%{opacity:.8}55%{opacity:1}70%{opacity:.9}}
 .ns-copy{position:absolute;left:max(6vw,22px);bottom:max(24vh,120px);max-width:min(1000px,88vw);display:grid;gap:18px;z-index:2}
@@ -220,7 +220,7 @@ html:not(.js) [data-rv]{opacity:1;transform:none}
 .sky-head{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;pointer-events:none;z-index:0}
 .ns-copy .btn{height:46px;padding:0 22px;font-size:14.5px}
 @media(max-width:700px){.ns-tag{font-size:15px}.ns-tag b{display:none}.ns-copy{bottom:20vh;gap:16px}.ns-copy .kick{display:none}.ns-cue{display:none}}
-@media(prefers-reduced-motion:reduce){.grain,.win .lit,.ns-cue i{animation:none}.ns-copy h1 .w>span{transform:none}.horizon .sway{animation:none}}
+@media(prefers-reduced-motion:reduce){.grain,.win .lit,.ns-cue i{animation:none}.ns-copy h1 .w>span{transform:none}.horizon .sway,.sky-head .sway{animation:none}}
 
 /* scrollbar: thin brass on espresso */
 html{scrollbar-width:thin;scrollbar-color:#c49a5a #14100e}

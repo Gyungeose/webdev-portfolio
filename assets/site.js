@@ -190,3 +190,6 @@ window.MF = { $, $$, C, STAR, MORSE, toast, watch, playMorse, reduce };
 
 /* visitor counter: also count the moments that matter, when someone taps to WhatsApp or email */
 document.addEventListener("click", e => { const a = e.target.closest?.("a[href]"); if (!a || !window.goatcounter?.count) return; const h = a.getAttribute("href"), kind = /wa\.me|whatsapp/i.test(h) ? "whatsapp" : h.startsWith("mailto:") ? "email" : /^https?:/.test(h) && !h.includes("mauricefrancis.com") ? "outbound" : ""; if (!kind) return; window.goatcounter.count({ path: `click-${kind}`, title: `${kind}: ${(a.textContent || "").trim().slice(0, 40)} (${location.pathname})`, event: true }); });
+
+/* contact header: now and then someone walks past the lit window */
+(() => { const lit = document.querySelector(".sky-head .lit"); if (!lit || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const pass = () => { if (!document.hidden) { lit.style.opacity = ".45"; setTimeout(() => lit.style.opacity = "", 160); } setTimeout(pass, 9000 + Math.random() * 14000); }; setTimeout(pass, 5000); })();
