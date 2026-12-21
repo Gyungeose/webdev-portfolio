@@ -64,31 +64,16 @@ const holeDraw = (ctx, x, y, S, t, k) => {
   seg("near");
   ctx.restore(); ctx.globalAlpha = 1;
 };
-/* a generated Milky Way: a soft band with a brighter core, fine fractal structure and thin dark dust filaments, kept quiet */
-const hash = (x, y) => { let h = x * 374761393 + y * 668265263; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
-const vnoise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
-const fbm = (x, y, o = 5) => { let s = 0, a = .5, f = 1; for (let i = 0; i < o; i++) { s += a * vnoise(x * f, y * f); f *= 2.03; a *= .5; } return s; };
-const milky = (R, peak = .13) => {
-  const SW = Math.min(1100, Math.round(R * .75)), SH = Math.round(SW * .24), strip = document.createElement("canvas"); strip.width = SW; strip.height = SH;
-  const sg = strip.getContext("2d"), img = sg.createImageData(SW, SH), d = img.data, seed = Math.random() * 100;
-  for (let j = 0; j < SH; j++) for (let i = 0; i < SW; i++) {
-    const u = i / SW, v = (j / SH) * 2 - 1;
-    const bulge = Math.exp(-(((u - .56) / .11) ** 2)), sig = .3 + .16 * bulge + .05 * Math.sin(u * 9 + seed);
-    const edge = Math.min(1, Math.min(u, 1 - u) / .14);
-    let B = Math.exp(-((v / sig) ** 2)) * edge * edge;
-    if (B < .01) continue;
-    const n = fbm(u * 7 + seed, v * 2.2 + seed), fine = fbm(u * 40 + 40, v * 14 + seed, 3), grain = hash(i, j * 7 + 3);
-    B *= (.4 + .6 * n) * (.55 + .9 * fine * fine) * (.75 + .5 * grain) * (1 + 1.5 * bulge * Math.exp(-((v / .5) ** 2)));
-    const w = fbm(u * 3 + 9, v * 3 + seed, 3) * 1.6, rid = 1 - Math.abs(fbm(u * 10 + w, v * 6 + seed + 7, 4) * 2 - 1), dust = Math.max(0, Math.min(1, (rid - .78) / .12)) * Math.exp(-((v / .38) ** 2));
-    B *= 1 - .8 * dust;
-    const warm = Math.min(1, bulge * 1.3 + .25) * (1 - Math.abs(v) * .6), a = Math.min(1, B * peak * 1.6);
-    const k = (j * SW + i) * 4; d[k] = 190 + 60 * warm - 25 * dust; d[k + 1] = 200 + 28 * warm - 35 * dust; d[k + 2] = 232 - 30 * warm - 40 * dust; d[k + 3] = a * 255;
-  }
-  sg.putImageData(img, 0, 0);
-  for (let q = 0; q < SW * 6; q++) { const i = Math.random() * SW, v = (Math.random() * 2 - 1) * Math.random(), j = (v + 1) / 2 * SH, u = i / SW, dens = Math.exp(-((v / .35) ** 2)) * Math.min(1, Math.min(u, 1 - u) / .14); if (Math.random() > dens) continue; sg.fillStyle = `rgba(240,236,228,${(.15 + Math.random() * .35) * peak * 4})`; sg.fillRect(i, j, .6, .6); }
-  const c = document.createElement("canvas"); c.width = c.height = R * 2; const g = c.getContext("2d"); g.translate(R, R); g.rotate(-.6); g.imageSmoothingQuality = "high";
-  const w = R * 2.3, h = w * SH / SW; g.drawImage(strip, -w / 2, -h / 2 + R * .2, w, h); c.R = R; c.photo = true; return c;
+/* a believable Milky Way: a soft band of unresolved stars with dark dust lanes through it */
+const milky = R => {
+  const c = document.createElement("canvas"); c.width = c.height = R * 2; const g = c.getContext("2d"); g.translate(R, R); g.rotate(-.6);
+  for (let i = 0; i < 320; i++) { const x = (Math.random() * 2 - 1) * R, y = (Math.random() - .5) * Math.random() * R * .3, rr = 30 + Math.random() * 150, gr = g.createRadialGradient(x, y, 0, x, y, rr), w = Math.random() < .7 ? "235,225,210" : "190,200,235"; gr.addColorStop(0, `rgba(${w},.02)`); gr.addColorStop(1, `rgba(${w},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill(); }
+  for (let i = 0; i < 3200; i++) { const x = (Math.random() * 2 - 1) * R, y = (Math.random() - .5) * Math.random() * Math.random() * R * .34; g.fillStyle = `rgba(240,236,228,${.04 + Math.random() * .18})`; g.fillRect(x, y, .7, .7); }
+  g.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < 160; i++) { const x = (Math.random() * 2 - 1) * R, y = (Math.random() - .5) * R * .06 + Math.sin(x / R * 3.3 + 1) * R * .025, rr = 10 + Math.random() * 40, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(0,0,0,${(.12 + Math.random() * .25).toFixed(2)})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rr * (2 + Math.random() * 3), rr * (.3 + Math.random() * .4), (Math.random() - .5) * .3, 0, 6.283); g.fill(); }
+  c.R = R; return c;
 };
+
 /* the real Milky Way (ESO/S. Brunier, CC BY 4.0), laid diagonally across a square the sky can turn */
 const photo = (img, R) => { const c = document.createElement("canvas"); c.width = c.height = R * 2; const g = c.getContext("2d"); g.translate(R, R); g.rotate(-.6); const w = R * 2.3, h = w * img.height / img.width; g.globalAlpha = .5; g.drawImage(img, -w / 2, -h / 2 + R * .2, w, h); c.R = R; c.photo = true; return c; };
 return { star, draw, lens, hole, milky, photo, sprite, rgba };
