@@ -111,11 +111,13 @@ if (fine && !reduce) {
 /* starfield: stars join into constellations around the cursor; click to place a star */
 const sky = cv => {
   const ctx = cv.getContext("2d"), host = cv.parentElement; let W, H, D = Math.min(devicePixelRatio || 1, 2), mx = -1e3, my = -1e3, on = true, S = [], shoot = null;
-  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0); const n = Math.min(150, Math.round(W * H / 9000)); while (S.length < n) S.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, v: .004 + Math.random() * .01, z: Math.random() * .6 + .2 }); };
+  const fit = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0); const n = Math.min(R ? 520 : 150, Math.round(W * H / (R ? 2400 : 9000))); while (S.length < n) S.push(mk(Math.random() * W, Math.random() * H)); };
+  /* same physics as the home sky when the shared engine is loaded: magnitudes, star colours, point-spread images */
+  const R = window.SKY, mk = (x, y) => { const b = R ? R.star(1) : null; return b ? { x, y, f: b.f, c: b.c, p: b.tw, v: .01 + Math.random() * .03, z: Math.random() * .6 + .2 } : { x, y, r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, v: .004 + Math.random() * .01, z: Math.random() * .6 + .2 }; };
   new ResizeObserver(fit).observe(cv);
   host.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
   host.addEventListener("pointerleave", () => { mx = my = -1e3; });
-  host.addEventListener("click", e => { if (e.target.closest("a,button")) return; const r = cv.getBoundingClientRect(); S.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 2.2, p: 0, v: .02, z: 1, born: 1 }); if (S.length > 220) S.shift(); });
+  host.addEventListener("click", e => { if (e.target.closest("a,button")) return; const r = cv.getBoundingClientRect(); S.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 2.2, f: 240, c: "#ffe2b4", p: 0, v: .02, z: 1, born: 1 }); if (S.length > 600) S.splice(S.findIndex(q => !q.born && q.z !== 1), 1); });
   new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(cv);
   const draw = () => {
     if (on && W) {
@@ -124,18 +126,20 @@ const sky = cv => {
       for (const s of S) {
         s.p += s.v; const tw = .45 + Math.sin(s.p) * .35, x = s.x - (mx > -1e3 ? px * s.z * 3 : 0), y = s.y - (my > -1e3 ? py * s.z * 3 : 0);
         if (s.born) { s.born = Math.max(0, s.born - .02); ctx.fillStyle = `rgba(226,196,142,${s.born * .5})`; ctx.beginPath(); ctx.arc(x, y, 14 * s.born, 0, 6.28); ctx.fill(); }
-        ctx.fillStyle = s.z === 1 ? `rgba(226,196,142,${.6 + tw * .4})` : `rgba(237,228,211,${tw * s.z + .1})`; ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.28); ctx.fill();
-        const d = Math.hypot(x - mx, y - my); if (d < 170) near.push([x, y, d]);
+        if (R) R.draw(ctx, x, y, s.f, s.c, s.f > 30 ? .82 + Math.sin(s.p) * .18 : 1);
+        else { ctx.fillStyle = s.z === 1 ? `rgba(226,196,142,${.6 + tw * .4})` : `rgba(237,228,211,${tw * s.z + .1})`; ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.28); ctx.fill(); }
+        const d = Math.hypot(x - mx, y - my); if (d < 170 && (!R || s.f > 8)) near.push([x, y, d]);
       }
       near.sort((a, b) => a[2] - b[2]); const pts = near.slice(0, 7);
-      ctx.lineWidth = .7;
+      ctx.lineWidth = .7; ctx.globalAlpha = 1;
       for (let i = 0; i < pts.length; i++) { const [x, y, d] = pts[i]; ctx.strokeStyle = `rgba(196,154,90,${(1 - d / 170) * .55})`; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(x, y); ctx.stroke(); if (i) { ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(x, y); ctx.stroke(); } }
       if (!shoot && Math.random() < .003) shoot = { x: Math.random() * W * .7 + W * .2, y: Math.random() * H * .35, l: 1 };
-      if (shoot) { const s = shoot; const g = ctx.createLinearGradient(s.x, s.y, s.x + 120, s.y - 50); g.addColorStop(0, `rgba(237,228,211,${s.l})`); g.addColorStop(1, "rgba(237,228,211,0)"); ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + 120, s.y - 50); ctx.stroke(); s.x -= 9; s.y += 3.8; s.l -= .02; if (s.l <= 0) shoot = null; }
+      /* a meteor: thin, brightening then gone, as in the home sky */
+      if (shoot) { const s = shoot, k = Math.sin(Math.min(1, 1 - s.l) * Math.PI); const g = ctx.createLinearGradient(s.x, s.y, s.x + 90, s.y - 37); g.addColorStop(0, `rgba(235,255,240,${k})`); g.addColorStop(1, "rgba(235,255,240,0)"); ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + 90, s.y - 37); ctx.stroke(); s.x -= 6; s.y += 2.5; s.l -= .022; if (s.l <= 0) shoot = null; }
     }
     requestAnimationFrame(draw);
   };
-  if (!reduce) requestAnimationFrame(draw); else { fit(); setTimeout(() => { ctx.fillStyle = "rgba(237,228,211,.5)"; S.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill(); }); }, 100); }
+  if (!reduce) requestAnimationFrame(draw); else { fit(); setTimeout(() => { if (R) { S.forEach(s => R.draw(ctx, s.x, s.y, s.f, s.c, 1)); ctx.globalAlpha = 1; return; } ctx.fillStyle = "rgba(237,228,211,.5)"; S.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill(); }); }, 100); }
   return { shower() { for (let i = 0; i < 6; i++) setTimeout(() => { shoot = { x: Math.random() * W * .6 + W * .35, y: Math.random() * H * .4, l: 1 }; }, i * 260); } };
 };
 const skies = $$("canvas.sky").map(sky);
