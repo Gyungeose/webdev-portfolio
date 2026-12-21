@@ -73,5 +73,7 @@ const milky = R => {
   for (let i = 0; i < 160; i++) { const x = (Math.random() * 2 - 1) * R, y = (Math.random() - .5) * R * .06 + Math.sin(x / R * 3.3 + 1) * R * .025, rr = 10 + Math.random() * 40, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(0,0,0,${(.12 + Math.random() * .25).toFixed(2)})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rr * (2 + Math.random() * 3), rr * (.3 + Math.random() * .4), (Math.random() - .5) * .3, 0, 6.283); g.fill(); }
   c.R = R; return c;
 };
-return { star, draw, lens, hole, milky, sprite, rgba };
+/* the real Milky Way (ESO/S. Brunier, CC BY 4.0), laid diagonally across a square the sky can turn */
+const photo = (img, R) => { const c = document.createElement("canvas"); c.width = c.height = R * 2; const g = c.getContext("2d"); g.translate(R, R); g.rotate(-.6); const w = R * 2.3, h = w * img.height / img.width; g.globalAlpha = .5; g.drawImage(img, -w / 2, -h / 2 + R * .2, w, h); c.R = R; c.photo = true; return c; };
+return { star, draw, lens, hole, milky, photo, sprite, rgba };
 })();
