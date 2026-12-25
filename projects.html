@@ -63,7 +63,7 @@
 <div class="in"><a class="next" href="contact.html" data-rv><span class="num">04</span><h2>Your business <em>could be next.</em></h2><span class="go" aria-hidden="true">→</span></a></div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=20261224"></script>
 <script src="assets/sky.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -71,7 +71,7 @@
 const { $, $$ } = MF;
 $("#cases").innerHTML = MF_DATA.projects.map((p, i) => `<article class="case" id="${p.id}">
 <div class="top" data-rv><div><span class="num">0${i + 1}</span><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="flip" role="group" aria-label="Screen size"><button type="button" aria-pressed="true" data-v="d">Desktop</button><button type="button" aria-pressed="false" data-v="m">Phone</button></div></div>
-<a class="view" ${p.url ? `href="${p.url}" data-cursor="Visit site"` : `data-cursor="Coming soon"`} data-rv aria-label="Open ${p.host}"><img class="d" src="assets/${p.id}.jpg" alt="${p.name} homepage on desktop" width="1600" height="1000" loading="lazy"><img class="m" src="assets/${p.id}-m.jpg" alt="${p.name} homepage on a phone" width="585" height="995" loading="lazy"></a>
+<a class="view" ${p.url ? `href="${p.url}" data-cursor="Visit site"` : `data-cursor="Coming soon"`} data-rv aria-label="Open ${p.host}"><img class="d" src="assets/${p.id}.jpg?v=20261224" alt="${p.name} homepage on desktop" width="1600" height="1000" loading="lazy"><img class="m" src="assets/${p.id}-m.jpg?v=20261224" alt="${p.name} homepage on a phone" width="585" height="995" loading="lazy"></a>
 <div class="info" data-rv><div><p class="lede" style="color:var(--parch)">${p.long}</p>${p.result ? `<p class="result"><b>Result</b>${p.result}</p>` : ""}${p.quote ? `<blockquote class="pquote"><p>“${p.quote.text}”</p><footer>${p.quote.by}${p.quote.role ? `, ${p.quote.role}` : ""}</footer></blockquote>` : ""}<p>${p.url ? `<a class="btn brass" href="${p.url}">Visit ${p.host} <span class="ar">→</span></a>` : `<span class="soon">${p.status}</span>`}</p></div>
 <dl><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Platform</dt><dd>${p.platform}</dd></div><div><dt>Location</dt><dd>${p.place}</dd></div></dl></div>
 </article>`).join("");
