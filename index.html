@@ -54,6 +54,7 @@
 .cafe li{border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);border-radius:12px;padding:12px;font-size:13px;display:flex;justify-content:space-between}
 .dev.phone .cafe{padding:20px}.dev.phone .cafe nav span{display:none}.dev.phone .cafe ul{grid-template-columns:1fr}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}}
+.cnote{color:var(--soft);max-width:60ch;margin:0 0 22px}.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cgrid a{text-decoration:none;color:inherit;display:block}.cgrid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid var(--line);transition:transform .3s}.cgrid a:hover img{transform:translateY(-4px)}.cgrid b{display:block;margin-top:12px;font-weight:600}.cgrid span{font-size:14px;color:var(--brass2)}@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-page="home">
@@ -93,7 +94,8 @@
   <div class="in">
     <p class="sec"><b>01</b>Selected projects</p>
     <div id="projs"></div>
-    <p style="margin-top:36px"><a class="link" href="projects.html">See every project in detail →</a></p>
+    <div class="cstrip" data-rv><h3 style="margin:64px 0 8px;font-size:clamp(24px,2.6vw,34px);font-weight:500">Concept sites</h3><p class="cnote">Concepts for fictional businesses, built from scratch to show what I'd make for a dive shop, a boat charter or a villa.</p><div class="cgrid"><a href="concepts/blue-eel/"><img src="assets/c-blue-eel.jpg?v=20261230" alt="Blue Eel Dive Co. concept site" loading="lazy" width="1600" height="1000"><b>Blue Eel Dive Co.</b><span>Concept · dive shop</span></a><a href="concepts/saltline/"><img src="assets/c-saltline.jpg?v=20261230" alt="Saltline Charters concept site" loading="lazy" width="1600" height="1000"><b>Saltline Charters</b><span>Concept · boat charter</span></a><a href="concepts/moonwash/"><img src="assets/c-moonwash.jpg?v=20261230" alt="Villa Moonwash concept site" loading="lazy" width="1600" height="1000"><b>Villa Moonwash</b><span>Concept · villa rental</span></a></div></div>
+    <p style="margin-top:36px"><a class="link" href="projects.html">See every project and concept in detail →</a></p>
   </div>
 </section>
 
@@ -124,7 +126,7 @@
 </section>
 </main>
 <div id="ftr"></div>
-<script src="assets/data.js?v=20261224"></script>
+<script src="assets/data.js?v=20261230"></script>
 <script src="assets/site.js"></script>
 <script src="assets/sky.js"></script>
 <script src="assets/lens-gl.js"></script><script src="assets/northstar.js"></script>

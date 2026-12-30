@@ -52,6 +52,8 @@
 .next:hover h2{transform:translateX(16px)}
 .next:hover .go{background:var(--brass);border-color:var(--brass);color:var(--esp);transform:rotate(-45deg)}
 @media(max-width:800px){.info{grid-template-columns:minmax(0,1fr)}.case .top{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr) auto}.next .num{display:none}}
+.chead{max-width:760px;margin-bottom:10px}.chead h2{font-size:clamp(36px,5vw,64px);margin:10px 0 16px}
+.ctag{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;font-style:normal;color:var(--brass2);padding:6px 12px;border:1px dashed var(--brass);border-radius:999px;margin-left:12px;vertical-align:middle}
 </style>
 </head>
 <body data-page="projects">
@@ -60,13 +62,17 @@
 <section class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="in">
   <span class="kick">Projects</span>
   <h1 data-rise>Selected <em>work</em></h1>
-  <p class="lede">Websites I've designed and built for businesses in Grenada, from online stores to galleries and everything in between.</p>
+  <p class="lede">Websites I've designed and built for businesses in Grenada, plus concept sites that show what I'd build for yours.</p>
 </div></section>
-<section class="band" style="padding-top:20px"><div class="in" id="cases"></div>
+<section class="band" style="padding-top:20px"><div class="in" id="cases"></div></section>
+<section class="band" id="concepts" style="padding-top:0"><div class="in">
+  <div class="chead" data-rv><span class="kick" style="color:var(--brass)">Concepts</span><h2>Built to show <em>what's possible.</em></h2><p class="lede">These are concept sites for fictional businesses: a dive shop, a boat charter and a villa. Each one is built from scratch, the same way I'd build yours, and each is clearly labelled as a concept.</p></div>
+  <div id="ccases"></div>
+</div>
 <div class="in"><a class="next" href="contact.html" data-rv><span class="num">04</span><h2>Your business <em>could be next.</em></h2><span class="go" aria-hidden="true">→</span></a></div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/data.js?v=20261224"></script>
+<script src="assets/data.js?v=20261230"></script>
 <script src="assets/sky.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -79,6 +85,13 @@ $("#cases").innerHTML = MF_DATA.projects.map((p, i) => `<article class="case" id
 <dl><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Platform</dt><dd>${p.platform}</dd></div><div><dt>Location</dt><dd>${p.place}</dd></div></dl></div>
 </article>`).join("");
 $("#cases").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; const c = b.closest(".case"); $$("[data-v]", c).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".view", c).classList.toggle("phone", b.dataset.v === "m"); });
+$("#ccases").innerHTML = MF_DATA.concepts.map((p, i) => `<article class="case" id="${p.id}">
+<div class="top" data-rv><div><span class="num">C${i + 1}</span><h2>${p.name}<span class="ctag">Concept · fictional ${p.kind.toLowerCase()}</span></h2><p class="sub">${p.sub}</p></div><div class="flip" role="group" aria-label="Screen size"><button type="button" aria-pressed="true" data-v="d">Desktop</button><button type="button" aria-pressed="false" data-v="m">Phone</button></div></div>
+<a class="view" href="${p.url}" data-cursor="Open concept" data-rv aria-label="Open the ${p.name} concept site"><img class="d" src="assets/${p.id}.jpg?v=20261230" alt="${p.name} concept homepage on desktop" width="1600" height="1000" loading="lazy"><img class="m" src="assets/${p.id}-m.jpg?v=20261230" alt="${p.name} concept homepage on a phone" width="585" height="995" loading="lazy"></a>
+<div class="info" data-rv><div><p class="lede" style="color:var(--parch)">${p.long}</p><p><a class="btn brass" href="${p.url}">Open the concept <span class="ar">→</span></a></p></div>
+<dl><div><dt>Type</dt><dd>Concept, fictional ${p.kind.toLowerCase()}</dd></div><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Built with</dt><dd>${p.platform}</dd></div></dl></div>
+</article>`).join("");
+$("#ccases").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; const c = b.closest(".case"); $$("[data-v]", c).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".view", c).classList.toggle("phone", b.dataset.v === "m"); });
 MF.watch();
 }
 </script>

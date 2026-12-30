@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Eel Dive Co. · Concept site by Maurice Francis</title>
+<meta name="description" content="A concept website for a fictional dive shop, designed and built by Maurice Francis.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23062a47'/%3E%3Cpath d='M12 40c8-14 18-18 26-14s10 12 16 6' fill='none' stroke='%2333e0d0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--surf:#5fe3dc;--teal:#13b5b9;--mid:#0a6f93;--deep:#06345c;--abyss:#031629;--coral:#ff7a59;--sand:#f7e7c6;--ink:#04213a;--white:#f4fbff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 "Instrument Sans",system-ui,sans-serif;color:var(--white);background:var(--abyss);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{width:min(1180px,90vw);margin-inline:auto}
+/* water column that darkens as you descend */
+#water{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--surf),var(--teal) 18%,var(--mid) 42%,var(--deep) 68%,var(--abyss));background-size:100% 400%;background-position:0 var(--wp,0%)}
+#bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+/* concept ribbon */
+.cribbon{position:relative;z-index:30;background:#031629;color:#bfe9ff;font:500 12.5px/1.4 "Instrument Sans";text-align:center;padding:8px 14px;letter-spacing:.02em}
+.cribbon b{color:#fff}.cribbon a{color:var(--surf)}
+/* header */
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 5vw;transition:background .4s,backdrop-filter .4s}
+.hd.solid{background:#031629cc;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 16px Unbounded;letter-spacing:.01em}
+.brand svg{width:38px;height:38px}
+.hd nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.hd nav a{text-decoration:none;opacity:.9}.hd nav a:hover{opacity:1;color:var(--sand)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 15px "Instrument Sans";padding:14px 22px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.coral{background:var(--coral);color:#2a0b02;box-shadow:0 10px 30px -10px #ff7a59aa}
+.btn.ghost{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
+/* depth gauge */
+.gauge{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;align-items:center;gap:10px;font:600 11px Unbounded;letter-spacing:.08em}
+.gauge .rail{position:relative;width:3px;height:46vh;background:#ffffff33;border-radius:3px}
+.gauge .fill{position:absolute;left:0;top:0;width:100%;background:var(--sand);border-radius:3px;height:var(--gp,0%)}
+.gauge .tick{position:absolute;right:12px;transform:translateY(-50%);white-space:nowrap;opacity:.55;font-weight:400}
+.gauge .read{background:var(--sand);color:var(--ink);padding:6px 9px;border-radius:8px;min-width:56px;text-align:center;font-weight:800}
+/* sections */
+section{position:relative;padding:120px 0}
+.depth{display:inline-flex;align-items:center;gap:10px;font:600 12px Unbounded;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.depth::before{content:"";width:28px;height:1.5px;background:currentColor}
+/* hero */
+.hero{min-height:calc(100svh - 110px);display:grid;align-items:end;padding:60px 0 90px;color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:5vw;align-items:end}
+.hero h1{font-size:clamp(46px,7.4vw,112px);font-weight:800;line-height:.92}
+.hero h1 span{display:block;color:#fff;-webkit-text-stroke:0;text-shadow:0 2px 0 #04213a22}
+.hero p.lede{font-size:20px;max-width:34ch;margin:24px 0 30px;color:#06345c}
+.hero .depth{color:var(--deep)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:var(--ink);background:#ffffff59;box-shadow:inset 0 0 0 1.5px #04213a55}
+.porthole{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 12px #ffffff40,0 0 0 13px #ffffff88,0 40px 80px -30px #04213a}
+.porthole img{width:100%;height:100%;object-fit:cover;transform:scale(1.12) translateY(var(--py,0px))}
+.porthole .badge{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#031629cc;backdrop-filter:blur(6px);color:#fff;padding:8px 14px;border-radius:999px;font:600 12px "Instrument Sans";white-space:nowrap}
+.today{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap;color:var(--deep);font-size:14px}
+.today b{display:block;font:800 22px Unbounded;color:var(--ink)}
+/* try diving */
+.try .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
+.try h2,.sites h2,.menu h2,.book h2,.crew h2{font-size:clamp(34px,4.4vw,60px);margin:16px 0 20px}
+.try .pic{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px #000}
+.try .pic img{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;background:#ffffff14;border:1px solid #ffffff22;border-radius:18px;padding:16px 18px}
+.steps b{font:800 22px Unbounded;color:var(--sand)}
+.steps strong{display:block;font-size:18px}
+/* dive sites: depth profile */
+.profile{position:relative;margin-top:40px;height:420px;border-radius:24px;background:linear-gradient(180deg,#ffffff10,#ffffff04);border:1px solid #ffffff1f;overflow:hidden}
+.profile svg{position:absolute;inset:0;width:100%;height:100%}
+.site{position:absolute;transform:translate(-50%,-50%);cursor:pointer;border:0;background:none;color:#fff;padding:0;text-align:left}
+.site .dot{width:18px;height:18px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 6px #ff7a5944;display:block;transition:transform .2s}
+.site:hover .dot,.site.on .dot{transform:scale(1.35)}
+.site .lab{position:absolute;left:26px;top:-6px;white-space:nowrap;font:600 14px "Instrument Sans"}
+.site.l .lab{left:auto;right:26px;text-align:right}
+.site .lab small{display:block;opacity:.7;font-weight:400}
+.sites .wrap{position:relative}.sitecard{position:absolute;right:24px;top:calc(var(--ct,190px) + 24px);width:min(340px,80%);background:#031629e6;border:1px solid #ffffff22;border-radius:18px;padding:20px 22px;backdrop-filter:blur(6px)}
+.sitecard h3{font-size:20px;margin-bottom:6px}
+.sitecard .meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.chip{font:600 12px "Instrument Sans";padding:5px 10px;border-radius:999px;background:#ffffff1a}
+.chip.c{background:var(--coral);color:#2a0b02}
+/* dive menu */
+.menu .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{background:#f7e7c6;color:var(--ink);border-radius:24px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#13b5b933,transparent 70%)}
+.card .k{font:600 11px Unbounded;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.card h3{font-size:22px}
+.card .price{font:800 40px Unbounded;letter-spacing:-.02em}
+.card .price small{font:500 14px "Instrument Sans";letter-spacing:0;color:#06345caa}
+.card ul{margin:6px 0 12px;padding-left:18px;color:#06345c}
+.card .btn{margin-top:auto;justify-content:center}
+.card.dark{background:#062a47;color:#fff}.card.dark .k{color:var(--surf)}.card.dark ul,.card.dark .price small{color:#bfe9ff}
+.note{margin-top:22px;font-size:15px;opacity:.8}
+/* booking */
+.book .panel{margin-top:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid #ffffff26;background:#031629b3;backdrop-filter:blur(8px)}
+.book .left{padding:30px}
+.book .right{padding:30px;background:#062a47;display:flex;flex-direction:column;gap:14px}
+.lbl{font:600 12px Unbounded;letter-spacing:.12em;text-transform:uppercase;color:var(--surf);margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:1px solid #ffffff2a;background:#ffffff0d;color:#fff;border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;font:500 13px "Instrument Sans"}
+.day b{display:block;font:800 18px Unbounded}
+.day small{display:block;font-size:11px;opacity:.75}
+.day.full{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.day.on{background:var(--coral);border-color:var(--coral);color:#2a0b02}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.opt{border:1px solid #ffffff33;background:none;color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font:600 14px "Instrument Sans"}
+.opt.on{background:#fff;color:var(--ink)}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:22px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff44;background:none;color:#fff;font-size:20px;cursor:pointer}
+.stepper b{font:800 26px Unbounded;min-width:30px;text-align:center}
+.sum{display:flex;justify-content:space-between;font-size:15px;border-bottom:1px dashed #ffffff26;padding-bottom:10px}
+.total{font:800 44px Unbounded;letter-spacing:-.02em}
+/* crew & faq */
+.crew .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.facts div{background:#ffffff10;border:1px solid #ffffff1f;border-radius:18px;padding:18px}
+.facts b{display:block;font:800 30px Unbounded;color:var(--sand)}
+details{border-top:1px solid #ffffff26;padding:18px 0}
+details:last-child{border-bottom:1px solid #ffffff26}
+summary{cursor:pointer;list-style:none;font:600 18px "Instrument Sans";display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:600 22px Unbounded;color:var(--surf)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;opacity:.85}
+/* footer */
+footer{padding:90px 0 40px;background:#020d1a}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:22px}
+footer .small{font-size:14px;opacity:.7}
+.cfoot{margin-top:60px;padding-top:24px;border-top:1px solid #ffffff1a;font-size:13px;opacity:.75;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* demo modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#020d1acc;padding:20px}
+.modal.open{display:grid}
+.modal .box{width:min(460px,100%);background:#f4fbff;color:var(--ink);border-radius:24px;padding:28px}
+.modal h3{font-size:22px;margin-bottom:10px}
+.bubble{background:#dcf8c6;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin:16px 0;white-space:pre-line}
+.modal .btn{width:100%;justify-content:center}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .hd nav{display:none}
+  .hero .wrap,.try .wrap,.crew .wrap,.book .panel,footer .wrap{grid-template-columns:1fr}
+  .porthole{max-width:360px;justify-self:center;order:-1}
+  .menu .grid{grid-template-columns:1fr}
+  .gauge{right:auto;left:12px;top:auto;bottom:14px;transform:none}.gauge .rail{display:none}.gauge .read{font-size:10px;padding:5px 8px;min-width:0;box-shadow:0 6px 18px -6px #0008}
+  section{padding:84px 0}
+  .profile{height:520px}
+  .profile{height:440px;overflow:visible;margin-bottom:0}.sitecard{position:relative;right:auto;top:auto;width:auto;margin-top:16px}
+  .site .lab{font-size:12.5px}
+  .days{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="water"></div><canvas id="bubbles" aria-hidden="true"></canvas>
+<div class="cribbon"><b>Concept site</b> · Blue Eel Dive Co. is a fictional dive shop, designed and built by <a href="https://www.mauricefrancis.com">Maurice Francis</a> to show what a custom site can do.</div>
+
+<header class="hd" id="hd">
+  <a class="brand" href="#top" aria-label="Blue Eel Dive Co., home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#062a47"/><path d="M12 40c8-14 18-18 26-14s10 12 16 6" fill="none" stroke="#5fe3dc" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="22" r="3" fill="#ff7a59"/></svg>
+    Blue Eel
+  </a>
+  <nav aria-label="Main"><a href="#try">First dive</a><a href="#sites">Dive sites</a><a href="#menu">Prices</a><a href="#crew">The shop</a></nav>
+  <a class="btn coral" href="#book">Book a dive</a>
+</header>
+
+<aside class="gauge" aria-hidden="true"><span class="read" id="read">0 m</span><div class="rail"><div class="fill" id="gfill"></div><span class="tick" style="top:0">Surface</span><span class="tick" style="top:25%">5 m</span><span class="tick" style="top:50%">12 m</span><span class="tick" style="top:75%">18 m</span><span class="tick" style="top:100%">30 m</span></div></aside>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="depth">Surface · East End reefs</span>
+      <h1>Small boat. <span>Big reef.</span></h1>
+      <p class="lede">Two-tank dives for six divers at a time, first dives for total beginners, and prices you can see before you message us.</p>
+      <div class="btns"><a class="btn coral" href="#book">Pick a dive day</a><a class="btn ghost" href="#menu">See prices</a></div>
+      <div class="today"><span><b>28°C</b>water today</span><span><b>25 m+</b>visibility</span><span><b>3 seats</b>left tomorrow</span></div>
+    </div>
+    <div class="porthole reveal"><img src="img/hero.jpg" alt="Sunlight shining down through clear water onto a coral reef" id="ph"><span class="badge">Scroll down to dive in</span></div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div class="pic reveal"><img src="img/coral.jpg" alt="Coral reef in clear turquoise water" loading="lazy"></div>
+    <div class="reveal">
+      <span class="depth">5 m · Never dived before?</span>
+      <h2>Your first breath underwater, at your pace.</h2>
+      <p>The Discover Dive is a half day with an instructor, no certification needed. Most people are swimming over the reef within the hour.</p>
+      <ol class="steps">
+        <li><b>01</b><div><strong>Learn on the beach</strong>Twenty minutes on the gear and three simple skills.</div></li>
+        <li><b>02</b><div><strong>Practise in the shallows</strong>Standing depth first, until you're comfortable.</div></li>
+        <li><b>03</b><div><strong>Swim the reef</strong>Down to about 10 m with your instructor beside you.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sites" id="sites">
+  <div class="wrap">
+    <div class="reveal"><span class="depth">12 m · Where we dive</span><h2>Six sites, ten minutes from the dock.</h2><p>Tap a site on the profile to see its depth, level and what lives there.</p></div>
+    <div class="profile reveal" id="profile">
+      <svg viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e7c6" stop-opacity=".35"/><stop offset="1" stop-color="#f7e7c6" stop-opacity=".05"/></linearGradient></defs><path d="M0 70 C80 80 120 130 190 150 S300 120 360 190 S470 260 540 230 S650 300 720 330 S860 300 1000 380 L1000 420 L0 420Z" fill="url(#sb)"/><path d="M0 70 C80 80 120 130 190 150 S300 120 360 190 S470 260 540 230 S650 300 720 330 S860 300 1000 380" fill="none" stroke="#f7e7c6" stroke-width="2" stroke-dasharray="4 6"/></svg>
+    </div>
+    <div class="sitecard" id="sitecard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="reveal"><span class="depth">18 m · Prices</span><h2>The dive menu.</h2><p>Every price includes tanks, weights and a guide. Gear rental is $15 a day if you need it.</p></div>
+    <div class="grid">
+      <article class="card reveal"><span class="k">Beginners</span><h3>Discover Dive</h3><div class="price">$145 <small>per person</small></div><ul><li>Half day with an instructor</li><li>All gear included</li><li>One reef dive to 10 m</li></ul><a class="btn coral" href="#book" data-pick="discover">Choose this</a></article>
+      <article class="card dark reveal"><span class="k">Certified divers</span><h3>Two-tank morning</h3><div class="price">$125 <small>per diver</small></div><ul><li>Leaves 8:30, back by 12:30</li><li>Two different sites</li><li>Max six divers on board</li></ul><a class="btn coral" href="#book" data-pick="twotank">Choose this</a></article>
+      <article class="card reveal"><span class="k">After dark</span><h3>Night dive</h3><div class="price">$95 <small>per diver</small></div><ul><li>Tuesdays and Fridays</li><li>Torch included</li><li>Octopus and lobster time</li></ul><a class="btn coral" href="#book" data-pick="night">Choose this</a></article>
+    </div>
+    <p class="note reveal">Doing five days or more? Ask about the dive package. It works out cheaper than paying per morning.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="reveal"><span class="depth">30 m · Book</span><h2>Pick your day. We'll hold your seat.</h2><p>Choose a dive, a day and how many of you. We confirm by WhatsApp, usually within the hour.</p></div>
+    <div class="panel reveal">
+      <div class="left">
+        <p class="lbl">1 · Which dive?</p>
+        <div class="opts" id="dives" style="margin-top:0"></div>
+        <p class="lbl" style="margin-top:28px">2 · Which day?</p>
+        <div class="days" id="days"></div>
+        <p class="lbl" style="margin-top:28px">3 · How many divers?</p>
+        <div class="stepper"><button type="button" id="minus" aria-label="One fewer diver">−</button><b id="count">2</b><button type="button" id="plus" aria-label="One more diver">+</button></div>
+      </div>
+      <div class="right">
+        <p class="lbl">Your dive</p>
+        <div class="sum"><span>Dive</span><b id="sDive">–</b></div>
+        <div class="sum"><span>Day</span><b id="sDay">Pick a day</b></div>
+        <div class="sum"><span>Divers</span><b id="sCount">2</b></div>
+        <div class="total" id="total">$0</div>
+        <button class="btn coral" type="button" id="send">Send to WhatsApp</button>
+        <span style="font-size:13px;opacity:.75">No payment now. We'll confirm the seat first.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="crew" id="crew">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="depth">Back on the boat</span><h2>A dive shop, not a dive factory.</h2>
+      <p>One boat, a small crew and a six-diver limit. You get time on the reef instead of time in a queue, and a guide who knows your name by the second dive.</p>
+      <div class="facts"><div><b>6</b>divers max per boat</div><div><b>10 min</b>dock to first site</div><div><b>2</b>dives every morning</div><div><b>7 days</b>a week, weather allowing</div></div>
+    </div>
+    <div class="reveal">
+      <details open><summary>Do I need to be certified?</summary><p>Not for the Discover Dive. For the two-tank morning and night dives, bring your certification card or the app version.</p></details>
+      <details><summary>What if the weather turns?</summary><p>If we cancel, you get a full refund or a new day, your choice.</p></details>
+      <details><summary>Can non-divers come along?</summary><p>Yes. Snorkellers ride for $45 and swim the shallow end of the same sites.</p></details>
+      <details><summary>Where do we meet?</summary><p>At the dock behind the shop, 15 minutes before the boat leaves.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>See you at 30 metres.</h2><a class="btn coral" href="#book">Book a dive</a></div>
+    <div class="small"><b style="opacity:1">Shop</b><br>East End dock<br>Open daily 7:30 am – 5 pm</div>
+    <div class="small"><b style="opacity:1">Talk to us</b><br>WhatsApp is fastest<br>Replies within the hour</div>
+  </div>
+  <div class="wrap cfoot"><span>Concept site · Blue Eel Dive Co. is fictional. Prices, sites and details are for demonstration only.</span><span>Designed and built by <a href="https://www.mauricefrancis.com">Maurice Francis</a> · Photos: Pexels</span></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><h3 id="mt">This is a concept site</h3><p>On a real build, this button opens WhatsApp with the booking already written, ready to send to the shop:</p><div class="bubble" id="msg"></div><button class="btn coral" type="button" id="close">Got it</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* descent */
+const water=$('#water'),gfill=$('#gfill'),read=$('#read'),hd=$('#hd'),ph=$('#ph');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  water.style.setProperty('--wp',(p*100)+'%');gfill.style.setProperty('--gp',(p*100)+'%');read.textContent=Math.round(p*30)+' m';
+  hd.classList.toggle('solid',scrollY>40);if(ph)ph.style.setProperty('--py',(scrollY*.08)+'px')}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* bubbles */
+const cv=$('#bubbles'),cx=cv.getContext('2d');let B=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+for(let i=0;i<38;i++)B.push({x:Math.random(),y:Math.random(),r:1+Math.random()*4,s:.2+Math.random()*.6,w:Math.random()*6});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function f(t){cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;
+  for(const b of B){b.y-=b.s/innerHeight*2;if(b.y<-.02){b.y=1.02;b.x=Math.random()}const x=(b.x*innerWidth+Math.sin(t/900+b.w)*6)*d,y=b.y*innerHeight*d;
+  cx.beginPath();cx.arc(x,y,b.r*d,0,7);cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=d;cx.stroke()}requestAnimationFrame(f)})(0);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el));
+/* dive sites */
+const S=[{n:'The Shallows',d:6,lvl:'Beginner',x:12,y:22,t:'Sandy patches and soft coral where most first dives happen. Rays like to rest here.'},
+{n:'Parrotfish Garden',d:9,lvl:'Beginner',x:26,y:36,t:'Busy, colourful and shallow enough for long dives. Bring a camera.'},
+{n:'Turtle Ledge',d:12,lvl:'Open Water',x:41,y:46,t:'A coral ledge where green turtles come to feed most mornings.'},
+{n:'Eel Canyon',d:15,lvl:'Open Water',x:56,y:57,t:'Swim-throughs and cracks full of moray eels. The site we are named after.'},
+{n:'The Wreck',d:18,lvl:'Advanced',x:72,y:76,t:'A sunk cargo boat, now covered in sponges and home to big groupers.'},
+{n:'Blue Wall',d:30,lvl:'Advanced',x:90,y:88,t:'The reef drops into deep blue. Eagle rays pass along the edge.'}];
+const prof=$('#profile'),card=$('#sitecard');const place=()=>card.style.setProperty('--ct',prof.offsetTop+'px');place();addEventListener('resize',place);addEventListener('load',place);
+function show(i){const s=S[i];$$('.site').forEach((b,j)=>b.classList.toggle('on',j===i));card.innerHTML=`<h3>${s.n}</h3><div class="meta"><span class="chip c">${s.d} m</span><span class="chip">${s.lvl}</span></div><p style="margin:0">${s.t}</p>`}
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='site'+(s.x>80?' l':'');b.style.left=s.x+'%';b.style.top=s.y+'%';b.innerHTML=`<span class="dot"></span><span class="lab">${s.n}<small>${s.d} m</small></span>`;b.addEventListener('click',()=>show(i));b.addEventListener('mouseenter',()=>show(i));prof.appendChild(b)});show(2);
+/* booking */
+const D={discover:{n:'Discover Dive',p:145},twotank:{n:'Two-tank morning',p:125},night:{n:'Night dive',p:95}};
+let pick='twotank',day=null,count=2;
+const dv=$('#dives');Object.entries(D).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=k;b.textContent=`${v.n} · $${v.p}`;b.onclick=()=>{pick=k;upd()};dv.appendChild(b)});
+const days=$('#days'),now=new Date();const full=[2,5];
+for(let i=1;i<=7;i++){const d=new Date(now);d.setDate(now.getDate()+i);const b=document.createElement('button');b.type='button';b.className='day'+(full.includes(i)?' full':'');
+  const left=full.includes(i)?'Full':(i%3===0?'2 left':'Seats');b.innerHTML=`${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b><small>${left}</small>`;b.dataset.label=d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+  if(!full.includes(i))b.onclick=()=>{day=b.dataset.label;$$('.day').forEach(x=>x.classList.remove('on'));b.classList.add('on');upd()};else b.disabled=true;days.appendChild(b)}
+$('#minus').onclick=()=>{count=Math.max(1,count-1);upd()};$('#plus').onclick=()=>{count=Math.min(6,count+1);upd()};
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick=a.dataset.pick;upd()}));
+function upd(){$$('.opt').forEach(o=>o.classList.toggle('on',o.dataset.k===pick));$('#sDive').textContent=D[pick].n;$('#sDay').textContent=day||'Pick a day';$('#sCount').textContent=count;$('#count').textContent=count;$('#total').textContent='$'+(D[pick].p*count)}upd();
+$('#send').onclick=()=>{$('#msg').textContent=`Hi Blue Eel! I'd like to book:\n${D[pick].n} for ${count} ${count>1?'divers':'diver'}\n${day||'(day to confirm)'}\nTotal shown: $${D[pick].p*count}`;$('#modal').classList.add('open')};
+$('#close').onclick=()=>$('#modal').classList.remove('open');$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
+</script>
+</body>
+</html>
