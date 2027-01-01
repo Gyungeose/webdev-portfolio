@@ -54,6 +54,7 @@
 @media(max-width:800px){.info{grid-template-columns:minmax(0,1fr)}.case .top{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr) auto}.next .num{display:none}}
 .chead{max-width:760px;margin-bottom:10px}.chead h2{font-size:clamp(36px,5vw,64px);margin:10px 0 16px}
 .ctag{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;font-style:normal;color:var(--brass2);padding:6px 12px;border:1px dashed var(--brass);border-radius:999px;margin-left:12px;vertical-align:middle}
+.plogo img{display:block;width:120px;height:120px;border-radius:50%;background:#f6f1e7;padding:6px;margin-top:6px}
 </style>
 </head>
 <body data-page="projects">
@@ -72,7 +73,7 @@
 <div class="in"><a class="next" href="contact.html" data-rv><span class="num">04</span><h2>Your business <em>could be next.</em></h2><span class="go" aria-hidden="true">→</span></a></div></section>
 </main>
 <div id="ftr"></div>
-<script src="assets/data.js?v=20261231"></script>
+<script src="assets/data.js?v=20270101"></script>
 <script src="assets/sky.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -82,7 +83,7 @@ $("#cases").innerHTML = MF_DATA.projects.map((p, i) => `<article class="case" id
 <div class="top" data-rv><div><span class="num">0${i + 1}</span><h2>${p.name}</h2><p class="sub">${p.sub}</p></div><div class="flip" role="group" aria-label="Screen size"><button type="button" aria-pressed="true" data-v="d">Desktop</button><button type="button" aria-pressed="false" data-v="m">Phone</button></div></div>
 <a class="view" ${p.url ? `href="${p.url}" data-cursor="Visit site"` : `data-cursor="Coming soon"`} data-rv aria-label="Open ${p.host}"><img class="d" src="assets/${p.id}.jpg?v=20261224" alt="${p.name} homepage on desktop" width="1600" height="1000" loading="lazy"><img class="m" src="assets/${p.id}-m.jpg?v=20261224" alt="${p.name} homepage on a phone" width="585" height="995" loading="lazy"></a>
 <div class="info" data-rv><div><p class="lede" style="color:var(--parch)">${p.long}</p>${p.result ? `<p class="result"><b>Result</b>${p.result}</p>` : ""}${p.quote ? `<blockquote class="pquote"><p>“${p.quote.text}”</p><footer>${p.quote.by}${p.quote.role ? `, ${p.quote.role}` : ""}</footer></blockquote>` : ""}<p>${p.url ? `<a class="btn brass" href="${p.url}">Visit ${p.host} <span class="ar">→</span></a>` : `<span class="soon">${p.status}</span>`}</p></div>
-<dl><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Platform</dt><dd>${p.platform}</dd></div><div><dt>Location</dt><dd>${p.place}</dd></div></dl></div>
+<dl><div><dt>Scope</dt><dd>${p.scope}</dd></div><div><dt>Platform</dt><dd>${p.platform}</dd></div><div><dt>Location</dt><dd>${p.place}</dd></div>${p.logo ? `<div class="plogo"><dt>Logo</dt><dd><img src="${p.logo}" alt="${p.name} logo, designed by Maurice Francis" width="120" height="120" loading="lazy"></dd></div>` : ""}</dl></div>
 </article>`).join("");
 $("#cases").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; const c = b.closest(".case"); $$("[data-v]", c).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".view", c).classList.toggle("phone", b.dataset.v === "m"); });
 $("#ccases").innerHTML = MF_DATA.concepts.map((p, i) => `<article class="case" id="${p.id}">
