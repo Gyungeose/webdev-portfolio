@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG Signal Processor · Maurice Francis</title>
+<meta name="description" content="A real-time ECG signal-processing and arrhythmia-detection pipeline in Python: Pan-Tompkins QRS detection, HRV, a 7-class beat classifier and AF flagging.">
+<link rel="canonical" href="https://portfolio.mauricefrancis.com/projects/ecg/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ECG Signal Processor · Maurice Francis">
+<meta property="og:description" content="A real-time ECG signal-processing and arrhythmia-detection pipeline in Python: Pan-Tompkins QRS detection, HRV, a 7-class beat classifier and AF flagging.">
+<meta property="og:url" content="https://portfolio.mauricefrancis.com/projects/ecg/">
+<meta property="og:image" content="https://portfolio.mauricefrancis.com/media/ecg-monitor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="Maurice Francis, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#16120e"/><path d="M3 14h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#f4f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maurice Francis</a>
+  <nav class="mono"><a href="/#projects" aria-current="page">Projects</a><a class="opt" href="/#experience">Experience</a><a class="opt" href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <p class="crumbs mono"><a href="/#projects">← All projects</a></p>
+  <div class="ptitle">
+    <span class="pill act mono"><i></i>Active research</span>
+    <h1>ECG Signal Processor</h1>
+    <p class="sub">Real-time ECG filtering, beat detection, beat classification and atrial fibrillation flagging in Python, drawn live like a bedside monitor.</p>
+    <dl class="facts mono"><div><dt>Year</dt><dd>2026 – now</dd></div><div><dt>Role</dt><dd>Solo: design, code, validation</dd></div><div><dt>Stack</dt><dd>Python, NumPy, SciPy, scikit-learn, PyQt6</dd></div><div><dt>Data</dt><dd>MIT-BIH, INCART, QT Database</dd></div></dl>
+  </div>
+
+  <figure class="figure rv"><video src="/media/ecg-monitor.mp4" poster="/media/ecg-monitor.jpg" muted loop playsinline preload="metadata" data-autoplay></video></figure>
+  <p class="figcap">The live display: filtered ECG sweeping at 25 mm/s, with each detected R-peak marked.</p>
+
+  <div class="block">
+    <p class="mono kicker">Abstract</p>
+    <h2>A bedside-style ECG monitor, built from the signal up</h2>
+    <p>The goal is a system that takes a raw ECG stream, finds every heartbeat in real time, measures how the rhythm varies, classifies each beat and flags possible atrial fibrillation, then shows it all the way a clinical monitor would. It's written in Python as single-purpose modules so each stage can be tested, swapped or validated on its own.</p>
+    <p>It's also the first piece of a longer research plan. Public ECG datasets barely include Caribbean patients, so the pipeline is built from the start to be tested on new populations, and eventually on recordings from a low-cost single-lead device of my own.</p>
+    <div class="stats">
+      <div><b>279,461</b><span>beats in the classifier dataset</span></div>
+      <div><b>121</b><span>records from MIT-BIH and INCART</span></div>
+      <div><b>7</b><span>beat classes</span></div>
+      <div><b>~3,850</b><span>lines of Python</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Architecture</p>
+    <h2>One stage per module</h2>
+    <div class="chain" aria-label="Pipeline"><span>data_sources</span><em>→</em><span>buffer</span><em>→</em><span>filters</span><em>→</em><span>detection</span><em>→</em><span>metrics</span><em>→</em><span>arrhythmia</span><em>→</em><span>display</span></div>
+    <p>Data arrives from MIT-BIH, CSV files, a serial port, a network stream or a synthetic generator. A streaming buffer cuts it into 3-second chunks with 1 second of overlap so filters don't ring at the chunk edges. From there the signal splits in two: a 5–15 Hz band for detection, where the QRS complex is strongest, and 0.5–40 Hz for display, which keeps the full P-QRS-T shape a clinician needs to see.</p>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Signal conditioning</p>
+    <h2>From noisy to readable</h2>
+    <div class="two">
+      <figure class="figure" style="background:#fff"><img src="/media/raw-ecg.jpg" alt="Raw ECG from MIT-BIH record 100, lead II" loading="lazy" width="1400" height="731"></figure>
+      <figure class="figure" style="background:#fff"><img src="/media/filtered-ecg.jpg" alt="Raw and Butterworth-filtered ECG overlaid" loading="lazy" width="1400" height="731"></figure>
+    </div>
+    <p class="figcap">Early prototype plots: MIT-BIH record 100 raw (left), and overlaid with a Butterworth-filtered version (right). The DC offset is removed and baseline wander flattened before detection.</p>
+    <p>Filters are designed as second-order sections and applied statefully, so each chunk picks up where the last one left off. That matters in streaming: restarting a filter every chunk would put a glitch at every boundary.</p>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Beat detection</p>
+    <h2>Pan-Tompkins, with the fixes real signals need</h2>
+    <div class="two">
+      <div>
+        <p>The detector follows Pan and Tompkins: differentiate to emphasise the steep QRS slopes, square to make everything positive and exaggerate large values, then integrate over a 150 ms window to turn each complex into a single hump.</p>
+        <p>Two adaptive thresholds track signal and noise levels as they drift. A 250 ms refractory period stops one beat being counted twice, searchback goes looking for missed beats when an RR interval runs long, and slope and polarity checks reject T waves that look like beats.</p>
+        <div class="btns"><a class="btn" href="/projects/stepper/">See it stage by stage →</a></div>
+      </div>
+      <figure class="figure" style="background:#fff"><img src="/media/streaming-plot.jpg" alt="Streaming plot: display ECG with detected R-peaks, Pan-Tompkins integrator output and chunk boundaries" loading="lazy" width="1350" height="1400"></figure>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Classification &amp; measurement</p>
+    <h2>What each beat is, and where its waves are</h2>
+    <table class="t">
+      <thead><tr><th>Component</th><th>Approach</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Beat classifier</td><td>15 features per beat, Random Forest with class weights. Normal, PVC, PAC, left and right bundle branch block, paced, escape. Train and test split by record.</td><td>Strong on normal beats and PVCs; BBB recall ~0.28 and PAC precision 0.37 so far</td></tr>
+        <tr><td>Fiducial points</td><td>P, Q, R, S and T, with slope-based QRS onset and offset. Threshold tuned on one half of the QT Database, checked on the other.</td><td>−4 ms QRS-duration bias on held-out records</td></tr>
+        <tr><td>HRV</td><td>RMSSD, coefficient of variation, mean RR and heart rate from the detected beats.</td><td>Working</td></tr>
+        <tr><td>AF detector</td><td>Rule-based: flags irregularity when CV &gt; 15% and RMSSD &gt; 50 ms, with 3-in / 3-out hysteresis so it doesn't flicker.</td><td>Working; not yet scored against annotated AF</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><b>Why split by record?</b> Splitting beats at random puts the same patient in both training and test sets, and the score goes up for the wrong reason. Splitting by record keeps the test patients unseen. Grouped cross-validation showed that dropping absolute-voltage features doesn't fix the bundle branch block results on new patients, which is the next thing to investigate.</div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Next steps</p>
+    <h2>Validation before features</h2>
+    <ol class="steps">
+      <li><div><b>R-peak validation on all 48 MIT-BIH records</b><span>Beat-by-beat sensitivity, positive predictivity and F1 against the reference annotations, following ANSI/AAMI EC57 conventions.</span></div></li>
+      <li><div><b>Score the AF detector at the rhythm level</b><span>Episode sensitivity, episode PPV and duration sensitivity on MIT-BIH and the MIT-BIH Atrial Fibrillation Database.</span></div></li>
+      <li><div><b>Group splits by patient, not just record</b><span>Some databases hold several records from one person, which can still leak across a record-level split.</span></div></li>
+      <li><div><b>A low-cost single-lead ECG prototype</b><span>Battery-powered hardware that runs this pipeline on its own recordings.</span></div></li>
+      <li><div><b>External validation in Grenada</b><span>The long-term question: does an automated classifier detect AF in local primary-care patients as well as clinicians?</span></div></li>
+    </ol>
+    <p class="figcap" style="margin-top:18px">The code is in a private repository while the research is in progress. Happy to walk through it on request.</p>
+  </div>
+
+  <nav class="next" aria-label="More projects"><a href="/projects/websites/"><span class="mono">← Previous</span><b>Production websites</b></a><a class="r" href="/projects/stepper/"><span class="mono">Next →</span><b>Pan-Tompkins Stepper</b></a></nav>
+</div>
+</main>
+<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span><a href="https://mauricefrancis.com/">mauricefrancis.com</a> · <a href="https://github.com/Gyungeose">GitHub</a></span></div></footer>
+<script src="/assets/site.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="IBM Plex Mono, monospace">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#16120e" stroke-opacity=".08"/></pattern></defs>
+<rect width="1280" height="800" fill="#ece6da"/><rect width="1280" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#16120e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M330 620h160l-14-40H344z"/><path d="M352 580c8-60 10-140 4-200h108c-6 60-4 140 4 200"/><path d="M340 380h140v-50h-28v22h-26v-22h-32v22h-26v-22h-28z"/>
+<path d="M720 270l150-86 150 86v172l-150 86-150-86z"/><path d="M720 270l150 86 150-86M870 356v172"/>
+<path d="M800 316l70 40 70-40" stroke-dasharray="8 7" stroke-opacity=".6"/>
+</g>
+<g fill="none" stroke-width="3"><path d="M870 356l-70-40v94l70 40z" fill="#cf3b31" fill-opacity=".14" stroke="#cf3b31"/><path d="M356 400h108v60H356z" fill="#e8a33c" fill-opacity=".25" stroke="#e8a33c"/></g>
+<g stroke="#16120e" stroke-opacity=".55" stroke-width="1.5" fill="none"><path d="M330 660h160M330 652v16M490 652v16"/><path d="M1060 184v344M1052 184h16M1052 528h16"/></g>
+
+<g fill="#cf3b31" font-size="18" letter-spacing="1.5"><text x="60" y="80">SOLIDWORKS · PARTS, DRAWINGS, SIMULATION</text></g>
+<g fill="#16120e" fill-opacity=".7" font-size="16" letter-spacing="2"><text x="60" y="108">STATIC · THERMAL · DROP TEST · SHEET METAL</text></g>
+<g stroke="#16120e" stroke-opacity=".4" fill="none"><rect x="1000" y="700" width="230" height="60"/><path d="M1000 730h230M1115 700v60"/></g>
+<g fill="#16120e" fill-opacity=".75" font-size="13" letter-spacing="1"><text x="1012" y="721">CAD</text><text x="1127" y="721">2024</text><text x="1012" y="751">M. FRANCIS</text><text x="1127" y="751">SELF-TAUGHT</text></g>
+</svg>

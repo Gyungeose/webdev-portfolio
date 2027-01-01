@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Stick Controller · Maurice Francis</title>
+<meta name="description" content="A DIY USB flight stick and throttle: SolidWorks CAD, 3D printing and ATmega32U4 firmware with Hall-effect sensing.">
+<link rel="canonical" href="https://portfolio.mauricefrancis.com/projects/flight-stick/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Flight Stick Controller · Maurice Francis">
+<meta property="og:description" content="A DIY USB flight stick and throttle: SolidWorks CAD, 3D printing and ATmega32U4 firmware with Hall-effect sensing.">
+<meta property="og:url" content="https://portfolio.mauricefrancis.com/projects/flight-stick/">
+<meta property="og:image" content="https://portfolio.mauricefrancis.com/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="Maurice Francis, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#16120e"/><path d="M3 14h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#f4f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maurice Francis</a>
+  <nav class="mono"><a href="/#projects" aria-current="page">Projects</a><a class="opt" href="/#experience">Experience</a><a class="opt" href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <p class="crumbs mono"><a href="/#projects">← All projects</a></p>
+  <div class="ptitle">
+    <span class="pill plan mono"><i></i>Planning</span>
+    <h1>Flight Stick Controller</h1>
+    <p class="sub">A CAD-designed, 3D-printed joystick and throttle with custom firmware that Windows sees as a native game controller.</p>
+    <dl class="facts mono"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Solo</dd></div><div><dt>Stack</dt><dd>Arduino C++, USB HID, SolidWorks</dd></div><div><dt>Fabrication</dt><dd>FDM 3D printing</dd></div></dl>
+  </div>
+
+  <figure class="figure rv"><img src="/media/flight-cover.svg" alt="Concept sketch of the flight stick: gimbal, grip, Hall sensors and microcontroller" width="1280" height="800"></figure>
+  <p class="figcap">Concept sketch. The first photos go here once Phase 0 is on the bench.</p>
+
+  <div class="block">
+    <p class="mono kicker">Abstract</p>
+    <h2>A store-bought-quality controller, from scratch</h2>
+    <p>A two-axis flight stick and a separate throttle, with my own CAD, my own prints and my own firmware. The benchmark is the Thrustmaster T.Flight HOTAS 4/5. The controller enumerates as a native USB game controller, so Windows needs no drivers.</p>
+    <p>The real point is learning how mechanical, electronic and software systems meet, so the build is split into phases that each improve one link in the chain, with every print version logged, failures included.</p>
+    <div class="chain" aria-label="Signal chain"><span>Hand</span><em>→</em><span>Gimbal rotates</span><em>→</em><span>Sensor reads angle</span><em>→</em><span>Board converts</span><em>→</em><span>PC moves the plane</span></div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Requirements</p>
+    <h2>Targets</h2>
+    <table class="t">
+      <thead><tr><th>Spec</th><th>Target</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Axes</td><td>Pitch, roll, throttle</td><td>Matches the benchmark; twist rudder is a stretch goal</td></tr>
+        <tr><td>Sensing</td><td>Hall-effect (AS5600 / SS49E)</td><td>Contactless, so no wear or jitter; potentiometers only for prototyping</td></tr>
+        <tr><td>Resolution</td><td>10-bit or better</td><td>Smooth small corrections</td></tr>
+        <tr><td>Inputs</td><td>8+ buttons, 1 hat switch</td><td>Placed where I want them</td></tr>
+        <tr><td>Interface</td><td>USB HID on an ATmega32U4</td><td>Native USB, no drivers</td></tr>
+        <tr><td>Parts cost</td><td>Under US$80</td><td>Well below a retail HOTAS</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Plan</p>
+    <h2>Five phases, each one link in the chain</h2>
+    <ol class="steps">
+      <li><div><b>Proof of concept</b><span>Board plus one knob that shows up as a joystick in Windows. Teaches ADCs and USB HID, and proves the whole chain before money goes into mechanics.</span></div></li>
+      <li><div><b>Throttle</b><span>A single-axis lever with friction. The simplest mechanism: practice for 3D-printing tolerances, layer orientation and wall thickness.</span></div></li>
+      <li><div><b>Gimbal</b><span>Two axes with bearings and spring centering. The hardest part, so it comes once I know how the printer behaves.</span></div></li>
+      <li><div><b>Grip</b><span>Ergonomic handle with a hat switch and buttons: wiring in tight spaces and button matrices.</span></div></li>
+      <li><div><b>Hall-effect upgrade</b><span>Swap potentiometers for magnetic sensors and measure jitter before and after, with numbers.</span></div></li>
+    </ol>
+    <div class="callout"><b>Status:</b> planned and documented, with a vision, a learning path and the firmware repository set up. The build is paused until parts are in the budget; Phase 0 is first.</div>
+    <div class="btns"><a class="btn" href="https://github.com/Gyungeose/Flight-Stick-Controller">View the repository ↗</a></div>
+  </div>
+
+  <nav class="next" aria-label="More projects"><a href="/projects/stepper/"><span class="mono">← Previous</span><b>Pan-Tompkins Stepper</b></a><a class="r" href="/projects/websites/"><span class="mono">Next →</span><b>Production websites</b></a></nav>
+</div>
+</main>
+<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span><a href="https://mauricefrancis.com/">mauricefrancis.com</a> · <a href="https://github.com/Gyungeose">GitHub</a></span></div></footer>
+<script src="/assets/site.js?v=2"></script>
+</body>
+</html>

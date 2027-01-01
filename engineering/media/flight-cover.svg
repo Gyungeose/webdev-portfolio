@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="IBM Plex Mono, monospace">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8fb3d9" stroke-opacity=".12"/></pattern><pattern id="g2" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#8fb3d9" stroke-opacity=".05"/></pattern></defs>
+<rect width="1280" height="800" fill="#102131"/><rect width="1280" height="800" fill="url(#g2)"/><rect width="1280" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#e8f0f7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M450 640h380l40 60H410z"/><path d="M470 640v-90h340v90"/>
+<ellipse cx="640" cy="550" rx="150" ry="34"/><ellipse cx="640" cy="550" rx="105" ry="22" stroke-dasharray="10 8" stroke-opacity=".7"/>
+<path d="M625 548 590 300"/><path d="M655 548 620 300"/>
+<path d="M560 300c0-60 20-120 50-150 20-20 60-20 74 6 14 30 10 100 2 144z"/>
+<path d="M596 178h40"/><circle cx="622" cy="205" r="14"/><path d="M574 250h24M574 272h20"/>
+<path d="M880 560h120v70H880z"/><path d="M905 560v-14M935 560v-14M965 560v-14" stroke-width="2"/>
+<path d="M830 595h50" stroke-dasharray="6 6"/>
+</g>
+<g stroke="#ff6b5e" stroke-width="2" fill="none"><path d="M755 552l90-90h120"/><path d="M500 568l-90 60H350"/><path d="M632 205h240"/><path d="M600 420l-110-60H330"/><path d="M1000 596h60v-80h40"/></g>
+<g fill="#ff6b5e" font-size="18" letter-spacing="1.5"><text x="970" y="468">2-AXIS GIMBAL</text><text x="60" y="634">HALL SENSORS · AS5600</text><text x="880" y="210">HAT SWITCH</text><text x="120" y="366">SPRING CENTERING</text><text x="1050" y="508">ATMEGA32U4</text><text x="1050" y="532">USB HID</text></g>
+<g fill="#8fb3d9" font-size="16" letter-spacing="2"><text x="60" y="80">FSC-01 · FLIGHT STICK CONTROLLER</text><text x="60" y="108" fill-opacity=".7">CONCEPT SKETCH · NOT TO SCALE</text></g>
+<g stroke="#8fb3d9" stroke-opacity=".5" fill="none"><rect x="1000" y="700" width="230" height="60"/><path d="M1000 730h230M1115 700v60"/></g>
+<g fill="#8fb3d9" font-size="13" letter-spacing="1"><text x="1012" y="721">REV A</text><text x="1127" y="721">2026</text><text x="1012" y="751">M. FRANCIS</text><text x="1127" y="751">PLANNING</text></g>
+</svg>

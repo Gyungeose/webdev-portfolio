@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pan-Tompkins Stepper · Maurice Francis</title>
+<meta name="description" content="An interactive, stage-by-stage walkthrough of the Pan-Tompkins QRS detector on a real MIT-BIH recording.">
+<link rel="canonical" href="https://portfolio.mauricefrancis.com/projects/stepper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pan-Tompkins Stepper · Maurice Francis">
+<meta property="og:description" content="An interactive, stage-by-stage walkthrough of the Pan-Tompkins QRS detector on a real MIT-BIH recording.">
+<meta property="og:url" content="https://portfolio.mauricefrancis.com/projects/stepper/">
+<meta property="og:image" content="https://portfolio.mauricefrancis.com/media/stepper-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="Maurice Francis, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#16120e"/><path d="M3 14h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#f4f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maurice Francis</a>
+  <nav class="mono"><a href="/#projects" aria-current="page">Projects</a><a class="opt" href="/#experience">Experience</a><a class="opt" href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <p class="crumbs mono"><a href="/#projects">← All projects</a></p>
+  <div class="ptitle">
+    <span class="pill live mono"><i></i>Live demo</span>
+    <h1>Pan-Tompkins Stepper</h1>
+    <p class="sub">An interactive tool that takes the classic QRS detector apart, stage by stage, on a real recording from the MIT-BIH Arrhythmia Database.</p>
+    <dl class="facts mono"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Solo</dd></div><div><dt>Stack</dt><dd>JavaScript, Python (data prep)</dd></div><div><dt>Data</dt><dd>MIT-BIH record 203</dd></div></dl>
+  </div>
+
+  <div class="demo rv"><iframe src="/ecg/stepper/" title="Pan-Tompkins stepper, interactive demo" loading="lazy"></iframe></div>
+  <p class="figcap" style="margin-top:10px"><a href="/ecg/stepper/">Open full screen ↗</a> · ECG data: MIT-BIH Arrhythmia Database, record 203, via PhysioNet.</p>
+
+  <div class="block">
+    <p class="mono kicker">Why I built it</p>
+    <h2>Understanding the detector, not just running it</h2>
+    <p>Pan-Tompkins is a chain of simple steps, but it's easy to use it as a black box. The stepper shows a messy real recording after every stage (notch, high-pass, band-pass, derivative, squaring, moving-window integration, then thresholds and peak picking) and lets you change the settings to see what breaks.</p>
+    <p>Record 203 is a deliberately hard one, with noise and frequent premature ventricular beats. The cardiologists' labels are drawn on top, so you can check each detection against the reference.</p>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Engineering notes</p>
+    <h2>Keeping two implementations honest</h2>
+    <div class="stats">
+      <div><b>9</b><span>stages you can step through</span></div>
+      <div><b>~5×10⁻⁶</b><span>max difference vs. the Python filters</span></div>
+      <div><b>19 / 20</b><span>beats found in the 5–15 s window with classical thresholds</span></div>
+      <div><b>0</b><span>dependencies: one self-contained page</span></div>
+    </div>
+    <p>The filters are reimplemented in JavaScript and checked against the Python pipeline's output, agreeing to within about five millionths. A dashed overlay of the Python result can be switched on at default settings, so the demo and the real detector can't quietly drift apart.</p>
+  </div>
+
+  <nav class="next" aria-label="More projects"><a href="/projects/ecg/"><span class="mono">← Previous</span><b>ECG Signal Processor</b></a><a class="r" href="/projects/flight-stick/"><span class="mono">Next →</span><b>Flight Stick Controller</b></a></nav>
+</div>
+</main>
+<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span><a href="https://mauricefrancis.com/">mauricefrancis.com</a> · <a href="https://github.com/Gyungeose">GitHub</a></span></div></footer>
+<script src="/assets/site.js?v=2"></script>
+</body>
+</html>
