@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurice Francis · Engineering & code</title>
+<meta name="description" content="Engineering and coding projects by Maurice Francis: real-time ECG signal processing and arrhythmia detection, an interactive Pan-Tompkins demo, a DIY flight stick, robotics and hand-coded websites.">
+<link rel="canonical" href="https://portfolio.mauricefrancis.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maurice Francis · Engineering & code">
+<meta property="og:description" content="Signal processing, embedded hardware and CAD, built toward cardiac technology.">
+<meta property="og:url" content="https://portfolio.mauricefrancis.com/">
+<meta property="og:image" content="https://portfolio.mauricefrancis.com/media/og.jpg">
+<meta name="theme-color" content="#f3eee5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Maurice Francis","url":"https://portfolio.mauricefrancis.com/","sameAs":["https://mauricefrancis.com/","https://github.com/Gyungeose"],"affiliation":{"@type":"CollegeOrUniversity","name":"St. George's University"},"knowsAbout":["ECG signal processing","Arrhythmia detection","Python","Embedded systems","SolidWorks"]}</script>
+<style>
+:root{--paper:#f3eee5;--ink:#17130f;--mute:#6b625a;--red:#cf3b31;--grid:rgba(207,59,49,.13);--grid2:rgba(207,59,49,.26);--rule:rgba(23,19,15,.16);--card:#fbf8f2;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Archivo",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.grid-bg{background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px,40px 40px,8px 8px,8px 8px}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
+header{position:sticky;top:0;z-index:20;background:rgba(243,238,229,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15px var(--sans);font-stretch:110%}
+.brand svg{width:26px;height:26px}
+nav{display:flex;gap:22px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+@media(max-width:720px){nav a:not(.keep){display:none}}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--rule);overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(48px,8vw,110px);padding-bottom:clamp(36px,5vw,64px)}
+.eyebrow{color:var(--red);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(207,59,49,.5);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(207,59,49,.45)}70%{box-shadow:0 0 0 9px rgba(207,59,49,0)}100%{box-shadow:0 0 0 0 rgba(207,59,49,0)}}
+h1{font:900 clamp(56px,12.5vw,180px)/.86 var(--sans);font-stretch:72%;letter-spacing:-.02em;margin:22px 0 0;text-transform:uppercase}
+.lead{font-size:clamp(19px,2vw,24px);line-height:1.45;max-width:30em;margin:26px 0 0}
+.monitor{position:relative;margin-top:clamp(30px,4vw,48px);height:clamp(150px,18vw,210px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.monitor canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;right:0;top:12px;text-align:right;z-index:2}
+.readout b{display:block;font:800 44px/1 var(--sans);font-stretch:80%;color:var(--red)}
+.readout span{color:var(--mute)}
+.mlabel{position:absolute;left:0;bottom:8px;color:var(--mute)}
+/* index */
+section{padding:clamp(56px,7vw,100px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:0}
+.sh h2{font:800 clamp(30px,4vw,48px)/1 var(--sans);font-stretch:85%;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.idx{list-style:none;margin:0;padding:0}
+.idx a{display:grid;grid-template-columns:56px 1.4fr 1.3fr 150px 28px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:background .3s var(--ease),padding .3s var(--ease)}
+.idx a:hover{background:rgba(207,59,49,.06);padding-left:10px}
+.idx .n{color:var(--red)}.idx .t{font:700 clamp(19px,2vw,24px)/1.2 var(--sans)}.idx .f{color:var(--mute)}
+.idx .s{justify-self:start}.idx .ar{transition:transform .3s var(--ease)}.idx a:hover .ar{transform:translateX(4px)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--mute)}.pill.live i{background:#2f9e5b}.pill.act i{background:var(--red)}.pill.plan i{background:#c99a2e}
+@media(max-width:820px){.idx a{grid-template-columns:40px 1fr 24px}.idx .f,.idx .s{display:none}}
+/* cases */
+.case{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--rule)}
+.case-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:28px}
+.case-head .mono{color:var(--red)}
+.case h3{font:850 clamp(36px,5.6vw,76px)/.95 var(--sans);font-stretch:78%;text-transform:uppercase;margin:8px 0 0;letter-spacing:-.015em}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,64px)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.case-head{grid-template-columns:1fr}}
+.prose p{margin:0 0 16px;max-width:38em}.prose p.big{font-size:clamp(19px,1.8vw,22px);line-height:1.5}
+.media{margin:0 0 28px;border:1px solid var(--rule);background:#0b0d0f;border-radius:6px;overflow:hidden;position:relative}
+.media video,.media img{display:block;width:100%;height:auto}
+.media figcaption{position:absolute;left:12px;bottom:10px;color:#cfd6dc;font:500 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin:0 0 28px}
+.stats div{padding:16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card)}
+.stats b{display:block;font:800 clamp(26px,3vw,36px)/1.05 var(--sans);font-stretch:85%}
+.stats span{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.35}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;margin-bottom:20px}
+.panel h4{margin:0 0 12px;color:var(--red)}
+.check{list-style:none;margin:0;padding:0}.check li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:7px 0;border-top:1px dashed var(--rule);font-size:15.5px;line-height:1.45}.check li:first-child{border-top:0}
+.check .k{font:600 13px var(--mono);margin-top:2px}.ok{color:#2f9e5b}.todo{color:#c99a2e}.gap{color:var(--red)}
+dl.spec{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15.5px}dl.spec dt{color:var(--mute)}dl.spec dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.tags span{font:500 12px var(--mono);padding:4px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border:1.5px solid var(--ink);border-radius:4px;text-decoration:none;font:600 15px var(--sans);transition:background .25s,color .25s}
+.btn:hover,.btn.solid{background:var(--ink);color:var(--paper)}.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+/* pipeline chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 26px}
+.chain span{font:500 12.5px var(--mono);padding:8px 11px;border:1px solid var(--ink);background:var(--card);border-radius:4px}
+.chain em{font-style:normal;color:var(--red)}
+.phases{width:100%;border-collapse:collapse;font-size:15px}.phases th,.phases td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}.phases th{font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.phases td:first-child{font-family:var(--mono);color:var(--red);white-space:nowrap}
+.demo{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--card);height:560px}
+.demo iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:700px){.demo{height:620px}}
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,80px)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.skills h4{margin:0 0 6px}.skills p{margin:0;color:var(--mute);font-size:15.5px}
+footer{border-top:2px solid var(--ink);padding:28px 0 48px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.eyebrow .dot{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="Maurice Francis, portfolio home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#17130f"/><path d="M3 14h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#f3eee5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maurice Francis</a>
+  <nav class="mono"><a href="#work">Work</a><a href="#ecg">ECG</a><a href="#hotas">Flight stick</a><a href="#about">About</a><a class="keep" href="https://mauricefrancis.com/">Web design ↗</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero grid-bg" style="padding:0">
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>Portfolio · Engineering &amp; code · Grenada</p>
+    <h1>Maurice<br>Francis</h1>
+    <p class="lead">Pre-med student at St. George's University, building toward cardiac technology: signal processing, embedded hardware and CAD, one project at a time.</p>
+    <div class="monitor" aria-hidden="true">
+      <canvas id="ecg"></canvas>
+      <div class="readout mono"><b id="hr">72</b><span>bpm · lead II</span></div>
+      <div class="mlabel mono">Synthetic trace · 25 mm/s · 10 mm/mV</div>
+    </div>
+  </div>
+</section>
+
+<section id="work"><div class="wrap">
+  <div class="sh"><h2>Index</h2><span class="mono" style="color:var(--mute)">05 projects</span></div>
+  <ol class="idx">
+    <li><a href="#ecg"><span class="n mono">01</span><span class="t">ECG Signal Processor</span><span class="f mono">Python · DSP · machine learning</span><span class="s"><span class="pill act mono"><i></i>Active research</span></span><span class="ar">→</span></a></li>
+    <li><a href="#stepper"><span class="n mono">02</span><span class="t">Pan-Tompkins Stepper</span><span class="f mono">JavaScript · interactive</span><span class="s"><span class="pill live mono"><i></i>Live demo</span></span><span class="ar">→</span></a></li>
+    <li><a href="#hotas"><span class="n mono">03</span><span class="t">Flight Stick Controller</span><span class="f mono">Arduino · SolidWorks · 3D printing</span><span class="s"><span class="pill plan mono"><i></i>Planning</span></span><span class="ar">→</span></a></li>
+    <li><a href="#robotics"><span class="n mono">04</span><span class="t">Competition robotics</span><span class="f mono">SolidWorks · FIRST Global</span><span class="s"><span class="pill mono"><i></i>Past</span></span><span class="ar">→</span></a></li>
+    <li><a href="#web"><span class="n mono">05</span><span class="t">Websites</span><span class="f mono">HTML · CSS · JS · Cloudflare</span><span class="s"><span class="pill live mono"><i></i>Live</span></span><span class="ar">→</span></a></li>
+  </ol>
+</div></section>
+
+<article class="case" id="ecg"><div class="wrap">
+  <div class="case-head rv"><div><span class="mono">01 · Active research</span><h3>ECG Signal<br>Processor</h3></div><div class="tags" style="margin:0"><span>Python</span><span>NumPy</span><span>SciPy</span><span>scikit-learn</span><span>PyQt6</span><span>PyQtGraph</span></div></div>
+  <figure class="media rv"><video src="media/ecg-monitor.mp4" poster="media/ecg-monitor.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption>Live sweep display · detected R-peaks marked</figcaption></figure>
+  <div class="cols">
+    <div class="prose rv">
+      <p class="big">A real-time ECG pipeline in Python that filters a raw signal, finds every heartbeat, measures heart-rate variability and flags possible atrial fibrillation, drawn live like a bedside monitor.</p>
+      <p>Two Butterworth filter paths run side by side: 5–15 Hz for finding beats and 0.5–40 Hz for what a clinician sees. R-peaks come from a Pan-Tompkins detector with dual adaptive thresholds and searchback. From the RR intervals it computes RMSSD and variability, and a rule-based detector raises an AF flag when the rhythm stays irregular. P, Q, R, S and T points are located on each beat, and an offline Random Forest classifies beats as normal, PVC, PAC, left or right bundle branch block, paced or escape.</p>
+      <p>It's the first piece of a longer plan: a question I want to answer in medical school is whether an automated classifier can detect atrial fibrillation in Grenadian primary-care patients as well as clinicians can. Caribbean patients are barely represented in public ECG datasets, so the work is built for testing on new populations from the start.</p>
+      <div class="chain" aria-label="Pipeline"><span>Raw ECG</span><em>→</em><span>Streaming buffer</span><em>→</em><span>Band-pass filters</span><em>→</em><span>Pan-Tompkins</span><em>→</em><span>HRV</span><em>→</em><span>AF flag</span><em>→</em><span>Sweep display</span></div>
+    </div>
+    <div class="rv">
+      <div class="stats">
+        <div><b>279,461</b><span>beats in the classifier dataset</span></div>
+        <div><b>121</b><span>records, MIT-BIH + INCART</span></div>
+        <div><b>7</b><span>beat classes</span></div>
+        <div><b>−4 ms</b><span>QRS-duration bias on held-out QT Database records</span></div>
+        <div><b>~3,850</b><span>lines of Python across single-purpose modules</span></div>
+        <div><b>25 mm/s</b><span>clinical sweep, like a paper ECG</span></div>
+      </div>
+      <div class="panel">
+        <h4 class="mono">Where it stands</h4>
+        <ul class="check">
+          <li><span class="k ok">✓</span>Streaming pipeline, live display and beat detection working end to end</li>
+          <li><span class="k ok">✓</span>Fiducial points tuned on one half of the QT Database, checked on the other</li>
+          <li><span class="k ok">✓</span>Beat classifier: strong on normal beats and PVCs, with train and test split by record</li>
+          <li><span class="k todo">→</span>Next: beat-by-beat validation of the R-peak detector on all 48 MIT-BIH records</li>
+          <li><span class="k todo">→</span>Next: scoring the AF detector against annotated AF episodes</li>
+          <li><span class="k gap">!</span>Bundle branch blocks and PACs are still weak spots; investigating why</li>
+        </ul>
+      </div>
+      <p class="note">The code is in a private repository while the research is in progress. Happy to walk through it on request.</p>
+    </div>
+  </div>
+</div></article>
+
+<article class="case" id="stepper"><div class="wrap">
+  <div class="case-head rv"><div><span class="mono">02 · Live demo</span><h3>Pan-Tompkins<br>Stepper</h3></div><div class="tags" style="margin:0"><span>JavaScript</span><span>DSP</span><span>MIT-BIH record 203</span></div></div>
+  <div class="cols">
+    <div class="prose rv">
+      <p class="big">The classic QRS-detection algorithm, taken apart one stage at a time, on a real recording from the MIT-BIH Arrhythmia Database.</p>
+      <p>Step through band-pass filtering, differentiation, squaring and moving-window integration, then watch the adaptive thresholds pick out each beat and compare them with the cardiologists' annotations. The JavaScript filters match the Python pipeline's to within about 0.000005, so what you see here is what the real detector does.</p>
+      <div class="btns"><a class="btn solid" href="ecg/stepper/">Open full screen <span>↗</span></a></div>
+      <p class="note">ECG data: MIT-BIH Arrhythmia Database, PhysioNet (Moody &amp; Mark, 2001).</p>
+    </div>
+    <div class="demo rv"><iframe src="ecg/stepper/" title="Pan-Tompkins stepper, interactive demo" loading="lazy"></iframe></div>
+  </div>
+</div></article>
+
+<article class="case" id="hotas"><div class="wrap">
+  <div class="case-head rv"><div><span class="mono">03 · Planning</span><h3>Flight Stick<br>Controller</h3></div><div class="tags" style="margin:0"><span>Arduino (ATmega32U4)</span><span>USB HID</span><span>SolidWorks</span><span>FDM printing</span></div></div>
+  <div class="cols">
+    <div class="prose rv">
+      <p class="big">A flight stick and throttle built from scratch: my own CAD, my own prints and my own firmware, plugging into a PC like a store-bought controller.</p>
+      <p>The benchmark is the Thrustmaster T.Flight HOTAS 4/5. The point is less the stick than learning how mechanical, electronic and software systems meet, so each phase improves one link in the chain, and every print version gets logged, failures included.</p>
+      <div class="chain" aria-label="How it works"><span>Hand</span><em>→</em><span>Gimbal rotates</span><em>→</em><span>Sensor reads angle</span><em>→</em><span>Board converts</span><em>→</em><span>PC moves the plane</span></div>
+      <table class="phases">
+        <thead><tr><th>Phase</th><th>What gets built</th><th>What it teaches</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Board + one knob that shows up as a joystick</td><td>ADCs, USB HID</td></tr>
+          <tr><td>1</td><td>Throttle lever with friction</td><td>Designing for 3D printing</td></tr>
+          <tr><td>2</td><td>Two-axis gimbal with spring centering</td><td>Mechanisms, loads, iteration</td></tr>
+          <tr><td>3</td><td>Grip with hat switch and buttons</td><td>Ergonomics, button matrices</td></tr>
+          <tr><td>4</td><td>Hall-effect sensor upgrade</td><td>Sensor physics, measured before and after</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rv">
+      <div class="panel">
+        <h4 class="mono">Targets</h4>
+        <dl class="spec">
+          <dt>Axes</dt><dd>Pitch, roll, throttle</dd>
+          <dt>Sensing</dt><dd>Hall-effect (AS5600 / SS49E), pots to prototype</dd>
+          <dt>Resolution</dt><dd>10-bit or better</dd>
+          <dt>Inputs</dt><dd>8+ buttons, 1 hat</dd>
+          <dt>Drivers</dt><dd>None: native Windows game controller</dd>
+          <dt>Parts cost</dt><dd>Under US$80</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h4 class="mono">Status</h4>
+        <p style="margin:0;font-size:15.5px">Planned and documented: vision, design decisions and a learning path are written up, and the firmware repository is set up. The build is paused until parts are in the budget; Phase 0 is first.</p>
+      </div>
+      <div class="btns"><a class="btn" href="https://github.com/Gyungeose/Flight-Stick-Controller">View on GitHub <span>↗</span></a></div>
+    </div>
+  </div>
+</div></article>
+
+<article class="case" id="robotics"><div class="wrap">
+  <div class="case-head rv"><div><span class="mono">04 · Past</span><h3>Competition<br>robotics</h3></div><div class="tags" style="margin:0"><span>SolidWorks</span><span>FIRST Global</span></div></div>
+  <div class="cols">
+    <div class="prose rv"><p class="big">Robot design in SolidWorks for the FIRST Global Challenge, the international robotics competition where every country fields a team.</p><p>It's where I learned to work in CAD: building parts and assemblies to fit a competition brief, then revising them when the real robot disagreed with the model. I kept building through my college robotics club and STEM society.</p></div>
+    <div class="rv"><div class="panel"><h4 class="mono">Tools</h4><dl class="spec"><dt>CAD</dt><dd>SolidWorks (novice to intermediate)</dd><dt>Setting</dt><dd>FIRST Global, college robotics club</dd></dl></div></div>
+  </div>
+</div></article>
+
+<article class="case" id="web"><div class="wrap">
+  <div class="case-head rv"><div><span class="mono">05 · Live</span><h3>Websites</h3></div><div class="tags" style="margin:0"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WebGL</span><span>Cloudflare Workers</span></div></div>
+  <div class="cols">
+    <div class="prose rv"><p class="big">I design and hand-code websites for small businesses in Grenada and the Caribbean, which pays for the rest of this.</p><p>Recent work includes a clinic site that shows whether the doctor is in right now, an event stylist's site with a table styler and WhatsApp quotes, and concept sites such as a dive shop page that sinks to 30 metres as you scroll. Everything is plain HTML, CSS and JavaScript, deployed on Cloudflare.</p><div class="btns"><a class="btn solid" href="https://mauricefrancis.com/projects">See the web work <span>↗</span></a></div></div>
+    <div class="rv"><div class="panel"><h4 class="mono">Live sites</h4><dl class="spec"><dt>Studio</dt><dd><a href="https://mauricefrancis.com/">mauricefrancis.com</a></dd><dt>Clinic</dt><dd><a href="https://valuehealthclinic.biz/">valuehealthclinic.biz</a></dd><dt>Events</dt><dd><a href="https://makeitmemorable.org/">makeitmemorable.org</a></dd></dl></div></div>
+  </div>
+</div></article>
+
+<section id="about" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <div class="sh" style="margin-bottom:32px"><h2>About</h2><span class="mono" style="color:var(--mute)">St. George's, Grenada</span></div>
+  <div class="about">
+    <div class="prose rv"><p class="big">I'm finishing a BS in pre-medicine at St. George's University and aiming for interventional cardiology or cardiac electrophysiology: a physician who can also design and build the technology.</p><p>These projects are how I get there. I write my own code and treat the ECG work as research software: results have to be measurable, reproducible and honest about what hasn't been validated yet.</p><div class="btns"><a class="btn solid" href="mailto:f.maurice.md@gmail.com">Email me</a><a class="btn" href="https://github.com/Gyungeose">GitHub ↗</a></div></div>
+    <div class="skills rv">
+      <div><h4 class="mono">Languages</h4><p>Python, JavaScript, HTML/CSS, Arduino C++</p></div>
+      <div><h4 class="mono">Signal processing</h4><p>Butterworth filtering, QRS detection, HRV metrics, fiducial-point location</p></div>
+      <div><h4 class="mono">Machine learning</h4><p>scikit-learn, Random Forests, record-level and grouped cross-validation</p></div>
+      <div><h4 class="mono">Hardware &amp; CAD</h4><p>SolidWorks, microcontrollers, USB HID, FDM printing</p></div>
+      <div><h4 class="mono">Data</h4><p>PhysioNet databases: MIT-BIH, INCART, QT Database, PTB-XL</p></div>
+      <div><h4 class="mono">Web</h4><p>Hand-coded sites, WebGL, Cloudflare Workers</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span><a href="https://mauricefrancis.com/">mauricefrancis.com</a> · <a href="https://github.com/Gyungeose">GitHub</a></span></div></footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+// pause demo video when off screen
+const vid = document.querySelector("#ecg video");
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vid.play().catch(() => {}) : vid.pause())).observe(vid);
+
+// synthetic ECG sweep (sum of Gaussians: P, Q, R, S, T)
+(() => {
+  const cv = document.getElementById("ecg"), ctx = cv.getContext("2d"), hrEl = document.getElementById("hr");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W = [[-0.20, 0.025, 0.12], [-0.035, 0.010, -0.12], [0, 0.011, 1.0], [0.035, 0.012, -0.22], [0.25, 0.045, 0.28]];
+  let beats = [], t0 = 0;
+  const addBeat = t => { const rr = 60 / (70 + Math.random() * 6); beats.push({ t, rr }); return t + rr; };
+  let next = addBeat(0.5);
+  const v = t => { let y = 0; for (const b of beats) { const x = t - b.t; if (x < -0.4 || x > 0.6) continue; const k = Math.sqrt(b.rr / 0.85); for (const [m, s, a] of W) { const mm = m * (m > 0 ? k : 1); y += a * Math.exp(-((x - mm) ** 2) / (2 * s * s)); } } return y; };
+  let w, h, dpr, pxPerSec, last = null, xPrev = 0, yPrev = 0, tNow = 0;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); pxPerSec = 200; ctx.clearRect(0, 0, w, h); xPrev = 0; };
+  size(); addEventListener("resize", size);
+  const Y = y => h * 0.62 - y * h * 0.5;
+  const style = () => { ctx.strokeStyle = "#cf3b31"; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.lineCap = "round"; };
+  if (calm) { while (next < w / pxPerSec + 1) next = addBeat(next); style(); ctx.beginPath(); for (let x = 0; x <= w; x++) { const y = Y(v(x / pxPerSec)); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); return; }
+  const frame = ts => {
+    if (last === null) last = ts;
+    const dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+    const tStart = tNow; tNow += dt;
+    while (next < tNow + 1) next = addBeat(next);
+    beats = beats.filter(b => b.t > tNow - 2);
+    style(); ctx.beginPath();
+    const steps = Math.max(2, Math.ceil(dt * pxPerSec));
+    for (let i = 0; i <= steps; i++) {
+      const t = tStart + (dt * i) / steps, x = (t * pxPerSec) % w;
+      const y = Y(v(t));
+      if (i === 0 || x < xPrev) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      xPrev = x; yPrev = y;
+    }
+    ctx.stroke();
+    ctx.clearRect((xPrev + 2) % w, 0, 26, h); // erase bar ahead of the pen
+    const cur = beats.filter(b => b.t <= tNow).pop(); if (cur) hrEl.textContent = Math.round(60 / cur.rr);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
