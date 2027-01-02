@@ -55,7 +55,7 @@ LINKEDIN = ""  # set to the profile URL to show it in the footer
 
 
 def HEADER(active):
-    links = [("work", "/", "Work"), ("about", "/about/", "About"), ("resume", "/resume/", "Resume")]
+    links = [("work", "/", "Work"), ("resume", "/resume/", "Resume"), ("about", "/about/", "About")]
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if k == active else ""}>{t}</a>' for k, h, t in links)
     return (f'<header><div class="wrap"><a class="brand" href="/" aria-label="Maurice Francis, home">{STAR}<span>Maurice Francis</span></a>'
@@ -76,7 +76,7 @@ def FOOTER():
             f'<div class="pile" aria-hidden="true">{pile}</div>'
             f'<div class="frow"><div><a class="brand" href="/">{STAR}<span>Maurice Francis</span></a></div>'
             f'<div><h5>Contact</h5><ul>{"".join(contact)}</ul></div>'
-            '<div><h5>Pages</h5><ul><li><a href="/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/resume/">Resume</a></li></ul></div></div>'
+            '<div><h5>Pages</h5><ul><li><a href="/">Work</a></li><li><a href="/resume/">Resume</a></li><li><a href="/about/">About</a></li></ul></div></div>'
             '<div class="fbot"><span>© <span id="yr">2027</span> Maurice Francis</span><span>I also design websites: <a href="https://mauricefrancis.com/">mauricefrancis.com</a></span></div>'
             '</div></footer>')
 
