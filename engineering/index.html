@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maurice Francis · Biomedical signals, embedded systems & CAD</title>
-<meta name="description" content="Projects by Maurice Francis: a real-time ECG signal-processing and arrhythmia-detection pipeline, an interactive Pan-Tompkins tool, a DIY USB flight controller, SolidWorks design and production websites.">
+<title>Maurice Francis · ECG signal processing, CAD & hardware</title>
+<meta name="description" content="Projects by Maurice Francis: a real-time ECG signal-processing and arrhythmia-detection pipeline in Python, self-taught SolidWorks CAD, and a DIY USB flight controller in planning.">
 <link rel="canonical" href="https://portfolio.mauricefrancis.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maurice Francis · Biomedical signals, embedded systems & CAD">
-<meta property="og:description" content="Real-time ECG processing, embedded hardware, CAD and production web work.">
+<meta property="og:title" content="Maurice Francis · ECG signal processing, CAD & hardware">
+<meta property="og:description" content="Real-time ECG processing, beat classification and AF detection research, plus CAD and hardware projects.">
 <meta property="og:url" content="https://portfolio.mauricefrancis.com/">
 <meta property="og:image" content="https://portfolio.mauricefrancis.com/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,39 +16,43 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Maurice Francis","url":"https://portfolio.mauricefrancis.com/","sameAs":["https://mauricefrancis.com/","https://github.com/Gyungeose"],"knowsAbout":["ECG signal processing","Arrhythmia detection","Python","Embedded systems","SolidWorks","Web development"]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Maurice Francis","url":"https://portfolio.mauricefrancis.com/","sameAs":["https://mauricefrancis.com/","https://github.com/Gyungeose"],"knowsAbout":["ECG signal processing","Arrhythmia detection","Python","SolidWorks","Machine learning"]}</script>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="Maurice Francis, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#16120e"/><path d="M3 14h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#f4f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maurice Francis</a>
-  <nav class="mono"><a href="#projects">Projects</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav class="mono"><a href="#projects">Projects</a><a class="opt" href="#about">About</a><a href="/resume/">Resume</a><a class="opt" href="#contact">Contact</a></nav>
 </div></header>
 
 <main>
 <section class="hero grid-bg"><div class="wrap">
   <div>
     <p class="mono kicker">Maurice Francis · Grenada</p>
-    <h1>I build <em>biomedical signal-processing</em> software and design the hardware around it.</h1>
-    <p class="lead">Right now that means a real-time ECG pipeline that finds every heartbeat, classifies it and flags atrial fibrillation, and a USB flight controller in the planning stage. I also ship production websites on Cloudflare.</p>
-    <div class="btns"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="https://github.com/Gyungeose">GitHub ↗</a><a class="btn" href="mailto:f.maurice.md@gmail.com">Email</a></div>
-    <div class="meta mono"><span>Python · DSP · ML</span><span>Arduino · USB HID</span><span>SolidWorks</span><span>HTML · JS · Cloudflare</span></div>
+    <h1>I build <em>ECG signal-processing</em> software, and I'm learning to design the hardware around it.</h1>
+    <p class="lead">My main project is a Python pipeline that finds heartbeats, classifies them and flags possible atrial fibrillation, built so every number can be checked against cardiologist-labelled data. Alongside it: self-taught SolidWorks and a USB flight controller in the planning stage.</p>
+    <div class="btns"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="/resume/">Resume</a><a class="btn" href="https://github.com/Gyungeose">GitHub ↗</a></div>
+    <div class="meta mono"><span>Python · DSP · ML</span><span>PhysioNet data</span><span>SolidWorks</span><span>Arduino (learning)</span></div>
   </div>
-  <div class="device" aria-hidden="true">
-    <div class="top mono"><span>ECG · Lead II · 25 mm/s</span><b>● Live</b></div>
-    <div class="screen"><canvas id="ecg"></canvas></div>
-    <div class="vitals mono"><div class="hr">HR<b id="hr">72</b></div><div>RR<b id="rr">833</b></div><div>Rhythm<b id="rhythm">Sinus</b></div></div>
+  <div class="log rv" aria-label="Where the work is">
+    <div class="bar mono"><span>Lab log</span><b>Jan 2027</b></div>
+    <ol>
+      <li class="done"><span class="mono">Done</span><div><b>Streaming ECG pipeline</b><span>Filters, Pan-Tompkins detection, fiducial points, a 7-class beat classifier.</span></div></li>
+      <li><span class="mono">Now</span><div><b>R-peak validation on all 48 MIT-BIH records</b><span>Beat-by-beat sensitivity and positive predictivity against the reference labels.</span></div></li>
+      <li><span class="mono">Next</span><div><b>Score atrial fibrillation detection</b><span>Episode-level sensitivity and PPV on annotated AF recordings.</span></div></li>
+      <li><span class="mono">2028</span><div><b>Medical school</b><span>MD at St. George's University, with this pipeline as the base for a thesis.</span></div></li>
+    </ol>
   </div>
 </div></section>
 
 <section id="focus"><div class="wrap">
   <div class="sh"><div><p class="mono kicker">What I do</p><h2>Where I spend my build time</h2></div></div>
   <div class="focus rv">
-    <div><span class="mono">01</span><h3>Biomedical signal processing</h3><p>Streaming ECG pipeline: dual Butterworth filter paths, Pan-Tompkins QRS detection, HRV metrics and fiducial points.</p></div>
-    <div><span class="mono">02</span><h3>Machine learning &amp; validation</h3><p>A 7-class beat classifier trained on 279,461 beats, with record-level splits so test patients stay unseen.</p></div>
-    <div><span class="mono">03</span><h3>Embedded hardware</h3><p>A USB HID flight controller on an ATmega32U4, planned around contactless Hall-effect sensing.</p></div>
-    <div><span class="mono">04</span><h3>CAD &amp; simulation</h3><p>SolidWorks parts, drawings and first static, thermal and drop-test studies; FIRST Global robotics.</p></div>
-    <div><span class="mono">05</span><h3>Web engineering</h3><p>Hand-coded sites for clinics and small businesses, deployed on Cloudflare Workers with custom domains.</p></div>
+    <div><span class="mono">01</span><h3>Biomedical signal processing</h3><p>Streaming ECG pipeline: separate filter paths for detection and display, Pan-Tompkins QRS detection, HRV and fiducial points.</p></div>
+    <div><span class="mono">02</span><h3>Machine learning &amp; validation</h3><p>A beat classifier trained on 279,461 beats, split by record rather than by beat, and reported with its weak spots.</p></div>
+    <div><span class="mono">03</span><h3>Embedded hardware</h3><p>A USB flight controller on an ATmega32U4, planned in phases. Next comes a battery-powered single-lead ECG front end.</p></div>
+    <div><span class="mono">04</span><h3>CAD &amp; simulation</h3><p>Self-taught SolidWorks: parts, drawings and first static, thermal and drop-test studies, plus robot design for FIRST Global.</p></div>
+    <div><span class="mono">05</span><h3>The medical pathway</h3><p>Pre-med at SGU after four and a half years at a family practice front desk. MD from 2028, aiming for cardiac electrophysiology.</p></div>
   </div>
 </div></section>
 
@@ -58,113 +62,60 @@
     <a class="pcard wide rv" href="/projects/ecg/">
       <div class="img"><img src="/media/ecg-monitor.jpg" alt="Live ECG sweep display with detected R-peaks marked" loading="lazy" width="1280" height="680"><span class="pill act mono"><i></i>Active research</span></div>
       <div class="cap"><h3>ECG Signal Processor</h3><span class="yr mono">2026 – now</span></div>
-      <p>Real-time ECG filtering, beat detection, beat classification and atrial fibrillation flagging in Python, drawn live like a bedside monitor.</p>
+      <p>Real-time filtering, beat detection, beat classification and atrial fibrillation flagging in Python: the first piece of a research plan that runs into medical school. Includes an interactive walkthrough of the detector.</p>
       <span class="go">Read the write-up <span>→</span></span>
     </a>
-    <a class="pcard rv" href="/projects/stepper/">
-      <div class="img"><img src="/media/stepper-cover.jpg" alt="Pan-Tompkins stepper showing raw and filtered ECG" loading="lazy" width="1280" height="799"><span class="pill live mono"><i></i>Live demo</span></div>
-      <div class="cap"><h3>Pan-Tompkins Stepper</h3><span class="yr mono">2026</span></div>
-      <p>An interactive tool that takes the classic QRS detector apart, stage by stage, on a real MIT-BIH recording.</p>
-      <span class="go">Try it <span>→</span></span>
-    </a>
     <a class="pcard rv" href="/projects/flight-stick/">
-      <div class="img"><img src="/media/flight-cover.svg" alt="Concept sketch of the flight stick: gimbal, grip, Hall sensors and microcontroller" loading="lazy" width="1280" height="800"><span class="pill plan mono"><i></i>Planning</span></div>
+      <div class="img"><img src="/media/flight-placeholder.svg" alt="Placeholder image: photos of the flight stick build are coming" loading="lazy" width="1280" height="800"><span class="pill plan mono"><i></i>Planning</span></div>
       <div class="cap"><h3>Flight Stick Controller</h3><span class="yr mono">2026</span></div>
-      <p>A CAD-designed, 3D-printed joystick and throttle with custom firmware that Windows sees as a native game controller.</p>
+      <p>A 3D-printed joystick and throttle with custom firmware that Windows sees as a native game controller, planned in five phases.</p>
       <span class="go">Read the plan <span>→</span></span>
     </a>
     <div class="pcard rv">
-      <div class="img"><img src="/media/cad-cover.svg" alt="Line drawings of SolidWorks parts" loading="lazy" width="1280" height="800"><span class="pill mono"><i></i>Write-up coming</span></div>
-      <div class="cap"><h3>CAD, simulation &amp; robotics</h3><span class="yr mono">2024</span></div>
-      <p>Self-taught SolidWorks: parts, assemblies and engineering drawings, first static, thermal and drop-test simulations, and robot design for the FIRST Global Challenge.</p>
+      <div class="img"><img src="/media/cad-cover.svg" alt="Line drawings of SolidWorks parts" loading="lazy" width="1280" height="800"><span class="pill mono"><i></i>3D viewer coming</span></div>
+      <div class="cap"><h3>SolidWorks parts &amp; studies</h3><span class="yr mono">2024</span></div>
+      <p>Self-taught CAD: a hammerhead, knob, nozzle and pressure plate with drawings, chess pieces, a thermal study on a motor housing and a drop test, plus robot parts for the FIRST Global Challenge.</p>
     </div>
-    <a class="pcard rv" href="/projects/websites/">
-      <div class="img"><img src="/media/web-vhc.jpg" alt="Value Health Clinic website" loading="lazy" width="1600" height="1000"><span class="pill live mono"><i></i>In production</span></div>
-      <div class="cap"><h3>Production websites</h3><span class="yr mono">2026 – now</span></div>
-      <p>Sites for a clinic and an event business, plus concept builds for tourism businesses: hand-coded and running on Cloudflare.</p>
-      <span class="go">See the builds <span>→</span></span>
-    </a>
   </div>
-</div></section>
-
-<section id="experience" style="border-top:1px solid var(--rule)"><div class="wrap">
-  <div class="sh"><div><p class="mono kicker">Experience</p><h2>Work</h2></div></div>
-  <ul class="xp rv">
-    <li><span class="when mono">2026 – now</span><div><h3>Founder, web design &amp; development</h3><p class="org">Self-employed · <a href="https://mauricefrancis.com/">mauricefrancis.com</a></p><p>Design, build and host websites for small businesses in Grenada and the Caribbean. Three client sites in production, including a medical store catalogue of <b>150+ products</b> and a live "doctor is in" status.</p></div></li>
-    <li><span class="when mono">2021 – now</span><div><h3>Store manager · previously medical receptionist</h3><p class="org">Value Health Clinic, St. David, Grenada</p><p>Run the clinic's medical store: stock, pricing and its online catalogue. Before that, four and a half years at the front desk of a busy family practice.</p></div></li>
-    <li><span class="when mono">Contract</span><div><h3>Medical equipment procurement</h3><p class="org">On behalf of a Grenadian government body</p><p>Negotiated purchases of medical equipment, including ultrasound probes, and managed international shipping and customs clearance.</p></div></li>
-    <li><span class="when mono">2025</span><div><h3>Administrative assistant</h3><p class="org">WWW Intellectual Property &amp; Corporate Services Inc.</p><p>Administrative support for an intellectual property and corporate services firm.</p></div></li>
-  </ul>
 </div></section>
 
 <section id="about" style="border-top:1px solid var(--rule)"><div class="wrap">
   <div class="about">
     <div class="prose rv">
       <p class="mono kicker">About</p>
-      <p class="twist">One more thing: I'm not an engineering major. <em>I'm pre-med.</em></p>
-      <p>I'm finishing a BS in pre-medicine at St. George's University, headed for medical school and, after that, interventional cardiology or cardiac electrophysiology. I want to be the kind of physician who can also design and build the technology, not just use it.</p>
-      <p>So the engineering is deliberate. The ECG pipeline is the first piece of a research plan: testing whether an automated classifier can spot atrial fibrillation in Grenadian primary-care patients as well as clinicians can. Everything else (the hardware, the CAD, the web work) builds the skills to get there, and the websites pay for the parts.</p>
+      <p class="twist">I'm not actually an engineering major. <em>I do medicine.</em></p>
+      <p>I'm finishing a BS in pre-medicine at St. George's University and start its MD program in 2028. The goal after that is cardiac electrophysiology or interventional cardiology, as a physician who can also design and build the devices, not just use them.</p>
+      <p>So the engineering is on purpose. The ECG pipeline is meant to answer a thesis question in medical school: can an automated classifier spot atrial fibrillation in Grenadian primary-care patients as well as clinicians can? Caribbean patients barely appear in public ECG datasets, which is exactly why it's worth testing.</p>
+      <p><b>What's mine and what isn't.</b> I write the ECG pipeline's algorithms and evaluation code myself. I use Claude as a tutor and reviewer: it explains concepts and points out bugs, and I do the fixing. This website is the reverse: I directed the design, and Claude wrote most of its code. My SolidWorks is self-taught and somewhere between novice and intermediate. The flight stick is a plan so far, not a product.</p>
     </div>
     <div class="edu rv">
       <h4 class="mono">Education</h4>
       <dl>
-        <dt>St. George's University</dt><dd>BS, Pre-Medicine · 2026 – 2027</dd>
+        <dt>St. George's University</dt><dd>BS, Pre-Medicine · 2026 – 2027<br>Dean's List, Fall 2026</dd>
         <dt>T.A. Marryshow Community College</dt><dd>Associate's, Natural Sciences · 2023 – 2025<br>Robotics Club, STEM Society, competitive swimming</dd>
-        <dt>Presentation Brothers College</dt><dd>High school · 2018 – 2023 · Tech Club</dd>
       </dl>
+      <p style="margin:16px 0 0"><a class="btn" href="/resume/">Full resume →</a></p>
     </div>
   </div>
   <div class="skills rv">
-    <div><h4 class="mono">Languages</h4><p>Python, JavaScript, HTML/CSS, Arduino C++</p></div>
+    <div><h4 class="mono">Programming</h4><p>Python; learning Arduino C++</p></div>
     <div><h4 class="mono">Signal processing</h4><p>IIR filter design, QRS detection, HRV, fiducial-point location</p></div>
-    <div><h4 class="mono">ML &amp; data</h4><p>scikit-learn, NumPy, SciPy, grouped CV; PhysioNet databases</p></div>
-    <div><h4 class="mono">Hardware &amp; CAD</h4><p>SolidWorks, microcontrollers, USB HID, FDM printing</p></div>
-    <div><h4 class="mono">Tools</h4><p>Git, PyQt6, PyQtGraph, Cloudflare Workers</p></div>
-    <div><h4 class="mono">Also</h4><p>Toastmasters member; English, some Spanish</p></div>
+    <div><h4 class="mono">ML &amp; data</h4><p>scikit-learn, NumPy, SciPy; record-level splits and grouped cross-validation</p></div>
+    <div><h4 class="mono">Data sources</h4><p>MIT-BIH, INCART and QT Database (PhysioNet); PTB-XL and Chapman-Shaoxing on deck</p></div>
+    <div><h4 class="mono">CAD</h4><p>SolidWorks parts, drawings and basic simulation studies</p></div>
+    <div><h4 class="mono">Also</h4><p>Toastmasters; English, some Spanish</p></div>
   </div>
 </div></section>
 
 <section id="contact" class="grid-bg" style="border-top:1px solid var(--rule)"><div class="wrap contact">
   <p class="mono kicker">Contact</p>
   <h2>Let's talk about the work.</h2>
-  <div class="btns"><a class="btn solid" href="mailto:f.maurice.md@gmail.com">f.maurice.md@gmail.com</a><a class="btn" href="https://github.com/Gyungeose">GitHub ↗</a><a class="btn" href="https://mauricefrancis.com/">Web design studio ↗</a></div>
+  <div class="btns"><a class="btn solid" href="mailto:f.maurice.md@gmail.com">f.maurice.md@gmail.com</a><a class="btn" href="https://github.com/Gyungeose">GitHub ↗</a><a class="btn" href="/resume/">Resume</a></div>
 </div></section>
 </main>
 
-<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span><a href="https://mauricefrancis.com/">mauricefrancis.com</a> · <a href="https://github.com/Gyungeose">GitHub</a></span></div></footer>
+<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span>I also design websites: <a href="https://mauricefrancis.com/">mauricefrancis.com</a></span></div></footer>
 
 <script src="/assets/site.js?v=2"></script>
-<script>
-// live ECG on the device screen (synthetic: sum of Gaussians for P, Q, R, S, T)
-(() => {
-  const cv = document.getElementById("ecg"); if (!cv) return;
-  const ctx = cv.getContext("2d"), hrEl = document.getElementById("hr"), rrEl = document.getElementById("rr");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const W = [[-0.20, 0.025, 0.12], [-0.035, 0.010, -0.12], [0, 0.011, 1.0], [0.035, 0.012, -0.22], [0.25, 0.045, 0.28]];
-  let beats = [];
-  const addBeat = t => { const rr = 60 / (68 + Math.random() * 8); beats.push({ t, rr }); return t + rr; };
-  let next = addBeat(0.4);
-  const v = t => { let y = 0; for (const b of beats) { const x = t - b.t; if (x < -0.4 || x > 0.6) continue; const k = Math.sqrt(b.rr / 0.85); for (const [m, s, a] of W) { const mm = m * (m > 0 ? k : 1); y += a * Math.exp(-((x - mm) ** 2) / (2 * s * s)); } } return y; };
-  let w, h, last = null, xPrev = 0, tNow = 0; const pps = 160;
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h); };
-  size(); addEventListener("resize", size);
-  const Y = y => h * 0.64 - y * h * 0.52;
-  const pen = () => { ctx.strokeStyle = "#5fe08f"; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.shadowColor = "rgba(95,224,143,.6)"; ctx.shadowBlur = 6; };
-  if (calm) { const still = () => { size(); while (next < w / pps + 1) next = addBeat(next); pen(); ctx.beginPath(); for (let x = 0; x <= w; x++) { const y = Y(v(x / pps)); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }; still(); addEventListener("resize", still); return; }
-  const frame = ts => {
-    if (last === null) last = ts; const dt = Math.min((ts - last) / 1000, 0.05); last = ts;
-    const t0 = tNow; tNow += dt;
-    while (next < tNow + 1) next = addBeat(next);
-    beats = beats.filter(b => b.t > tNow - 2);
-    pen(); ctx.beginPath();
-    const n = Math.max(2, Math.ceil(dt * pps));
-    for (let i = 0; i <= n; i++) { const t = t0 + (dt * i) / n, x = (t * pps) % w, y = Y(v(t)); if (i === 0 || x < xPrev) ctx.moveTo(x, y); else ctx.lineTo(x, y); xPrev = x; }
-    ctx.stroke(); ctx.shadowBlur = 0; ctx.clearRect((xPrev + 2) % w, 0, 24, h);
-    const cur = beats.filter(b => b.t <= tNow).pop(); if (cur) { hrEl.textContent = Math.round(60 / cur.rr); rrEl.textContent = Math.round(cur.rr * 1000); }
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-})();
-</script>
 </body>
 </html>
