@@ -21,13 +21,10 @@ HEAD = """<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="/" aria-label="Maurice Francis, home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="5" fill="#16120e"/><path d="M3 14h5l2-5 3 10 3-8 2 3h5" fill="none" stroke="#f4f0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Maurice Francis</a>
-  <nav class="mono"><a href="/#projects" aria-current="page">Projects</a><a class="opt" href="/#about">About</a><a href="/resume/">Resume</a><a class="opt" href="/#contact">Contact</a></nav>
-</div></header>
+{header}
 <main>
 <div class="wrap">
   <p class="crumbs mono"><a href="/#projects">← All projects</a></p>
@@ -43,13 +40,45 @@ FOOT = """
   <nav class="next" aria-label="More projects">{prev}{nxt}</nav>
 </div>
 </main>
-<footer><div class="wrap mono"><span>© <span id="yr">2027</span> Maurice Francis</span><span>I also design websites: <a href="https://mauricefrancis.com/">mauricefrancis.com</a></span></div></footer>
-<script src="/assets/site.js?v=2"></script>
+{footer}
+<script src="/assets/site.js?v=3"></script>
 </body>
 </html>
 """
 
-ORDER = [("ecg", "ECG Signal Processor"), ("flight-stick", "Flight Stick Controller")]
+ORDER = [("ecg", "ECG Signal Processor"), ("flight-stick", "Flight Stick Controller"), ("cad", "SolidWorks parts & studies")]
+
+
+STAR = '<svg class="star" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16120e"/><path d="M32 6.4C33.54 26.88 37.12 30.46 57.6 32C37.12 33.54 33.54 37.12 32 57.6C30.46 37.12 26.88 33.54 6.4 32C26.88 30.46 30.46 26.88 32 6.4Z" fill="#f4f0e8"/></svg>'
+EMAIL = "f.maurice.md@gmail.com"
+LINKEDIN = ""  # set to the profile URL to show it in the footer
+
+
+def HEADER(active):
+    links = [("work", "/", "Work"), ("about", "/about/", "About"), ("resume", "/resume/", "Resume")]
+    cur = ' aria-current="page"'
+    nav = "".join(f'<a href="{h}"{cur if k == active else ""}>{t}</a>' for k, h, t in links)
+    return (f'<header><div class="wrap"><a class="brand" href="/" aria-label="Maurice Francis, home">{STAR}<span>Maurice Francis</span></a>'
+            f'<nav aria-label="Pages">{nav}</nav><a class="cta" href="mailto:{EMAIL}">Email me</a></div></header>')
+
+
+PILE = [("M", 5, 8, -12), ("A", 19, 0, 14), ("U", 31, 10, -8), ("R", 43, 2, 18), ("I", 55, 14, -16), ("C", 62, 0, 10), ("E", 75, 8, -14),
+        ("F", 11, 50, 10), ("R", 23, 58, -16), ("A", 35, 48, 22), ("N", 48, 56, -6), ("C", 61, 48, 16), ("I", 74, 56, -18), ("S", 81, 48, 8)]
+
+
+def FOOTER():
+    pile = "".join(f'<span style="left:{l}%;top:{t}%;transform:rotate({r}deg)">{c}</span>' for c, l, t, r in PILE)
+    contact = [f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>']
+    if LINKEDIN:
+        contact.append(f'<li><a href="{LINKEDIN}">LinkedIn</a></li>')
+    contact.append('<li><a href="https://github.com/Gyungeose">GitHub</a></li>')
+    return ('<footer class="big"><div class="wrap">'
+            f'<div class="pile" aria-hidden="true">{pile}</div>'
+            f'<div class="frow"><div><a class="brand" href="/">{STAR}<span>Maurice Francis</span></a></div>'
+            f'<div><h5>Contact</h5><ul>{"".join(contact)}</ul></div>'
+            '<div><h5>Pages</h5><ul><li><a href="/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/resume/">Resume</a></li></ul></div></div>'
+            '<div class="fbot"><span>© <span id="yr">2027</span> Maurice Francis</span><span>I also design websites: <a href="https://mauricefrancis.com/">mauricefrancis.com</a></span></div>'
+            '</div></footer>')
 
 
 def facts(pairs):
@@ -67,7 +96,7 @@ def nav(slug):
 
 def page(slug, title, desc, sub, status, pillc, fact_pairs, body, og="/media/og.jpg"):
     prev, nxt = nav(slug)
-    html = HEAD.format(title=title, desc=desc, slug=slug, og=og, sub=sub, status=status, pillc=pillc, facts=facts(fact_pairs)) + body + FOOT.format(prev=prev, nxt=nxt)
+    html = HEAD.format(header=HEADER("work"), title=title, desc=desc, slug=slug, og=og, sub=sub, status=status, pillc=pillc, facts=facts(fact_pairs)) + body + FOOT.format(footer=FOOTER(), prev=prev, nxt=nxt)
     os.makedirs(f"{ROOT}/projects/{slug}", exist_ok=True)
     open(f"{ROOT}/projects/{slug}/index.html", "w").write(html)
 
@@ -229,4 +258,222 @@ page("flight-stick", "Flight Stick Controller", "A DIY USB flight stick and thro
      "Planning", "plan",
      [("Year", "2026"), ("Role", "Solo"), ("Stack", "Arduino C++, USB HID, SolidWorks"), ("Fabrication", "FDM 3D printing")], fs)
 
+
+# ---------------- CAD ----------------
+def tile(img, title, cap, alt=None):
+    return (f'<figure><div class="tile"><img src="/media/{img}.png" alt="{alt or title}" loading="lazy" width="800" height="600"></div>'
+            f'<figcaption><b>{title}</b>{cap}</figcaption></figure>')
+
+cad = f"""
+  <figure class="figure rv" style="background:#fff"><img src="/media/cad-cover.jpg" alt="Six SolidWorks parts: a candlestick, a pressure plate, a spray nozzle, a sheet-metal bracket, a chess pawn and a motor housing" width="1280" height="800"></figure>
+  <p class="figcap">Renders taken from the SolidWorks files themselves: every image on this page is a part I modelled.</p>
+
+  <div class="block">
+    <p class="mono kicker">Overview</p>
+    <h2>Learning CAD by making things</h2>
+    <p>I taught myself SolidWorks in 2024, working up from revolved parts to sheet metal, engineering drawings and my first simulation studies. It's the tool I use for robot design for the FIRST Global Challenge, and the one the flight stick will be designed in.</p>
+    <div class="stats">
+      <div><b>15</b><span>parts and drawings on this page</span></div>
+      <div><b>3</b><span>fully dimensioned drawings</span></div>
+      <div><b>2</b><span>simulation studies: thermal and drop test</span></div>
+      <div><b>2024</b><span>self-taught, from scratch</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Revolved &amp; lofted parts</p>
+    <h2>Profiles, revolves and fillets</h2>
+    <div class="gallery">
+      {tile("cad-candlestick", "Candlestick", "Revolved body with a swept handle.")}
+      {tile("cad-pawn", "Chess pawn", "Part of a chess set project, with its own drawing below.")}
+      {tile("cad-rook", "Chess rook", "Revolve with cut battlements.")}
+      {tile("cad-nozzle", "Spray nozzle", "Trigger-style nozzle head: the most complex surfaces here.")}
+      {tile("cad-hammerhead", "Hammer head", "Claw hammer head from extrudes and cuts.")}
+      {tile("cad-egg", "Egg", "Modelled for a drop-test study.")}
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Sheet metal</p>
+    <h2>Bends, reliefs and flat patterns</h2>
+    <div class="gallery">
+      {tile("cad-bracket", "Sheet-metal bracket", "Multiple flanges with bend reliefs.")}
+      {tile("cad-enclosure", "Enclosure cover", "Folded cover with mounting holes.")}
+      {tile("cad-enclosure-flat", "Cover, flat pattern", "The same cover unfolded for cutting.")}
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Drawings</p>
+    <h2>Parts someone else could make</h2>
+    <div class="gallery">
+      {tile("cad-pawn-drawing", "Pawn drawing", "Dimensioned elevation for the chess set project.")}
+      {tile("cad-pressure-plate-drawing", "Pressure plate drawing", "Section and detail views.")}
+      {tile("cad-bracket-drawing", "Bracket drawing", "Flat pattern with bend notes.")}
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="mono kicker">Simulation &amp; housings</p>
+    <h2>First studies</h2>
+    <div class="gallery">
+      {tile("cad-motor-housing", "Motor housing", "Finned housing with a thermal study set up on it (22,542-node mesh).")}
+      {tile("cad-pressure-plate", "Pressure plate", "Circular plate with six bosses, drawn above.")}
+      {tile("cad-housing", "Housing", "Rounded box with a threaded boss.")}
+    </div>
+    <p class="figcap" style="margin-top:14px">Simulation here means setting up and meshing studies while learning the tools, not validated engineering analysis.</p>
+  </div>
+"""
+page("cad", "SolidWorks parts & studies", "Self-taught SolidWorks CAD by Maurice Francis: revolved parts, sheet metal, engineering drawings and first simulation studies.",
+     "Self-taught CAD from 2024: revolved parts, sheet metal, engineering drawings and my first simulation studies.",
+     "Gallery", "live",
+     [("Year", "2024"), ("Role", "Solo, self-taught"), ("Tool", "SolidWorks"), ("Output", "Parts, drawings, studies")], cad, og="/media/cad-cover.jpg")
+
+
+# ---------------- standalone pages ----------------
+def standalone(path, title, desc, active, body, canon):
+    head = HEAD[:HEAD.index("<main>")]
+    head = head.replace("{title} · Maurice Francis", title).replace("{desc}", desc).replace("/projects/{slug}/", canon).replace("{og}", "/media/og.jpg")
+    head = head.replace("{header}", HEADER(active))
+    tail = '\n' + FOOTER() + '\n<script src="/assets/site.js?v=3"></script>\n</body>\n</html>\n'
+    os.makedirs(os.path.dirname(f"{ROOT}/{path}") or ROOT, exist_ok=True)
+    open(f"{ROOT}/{path}", "w").write(head + body + tail)
+
+
+home = """<main>
+<section class="hero grid-bg"><div class="wrap">
+  <div>
+    <h1 class="name">Maurice<br>Francis</h1>
+    <p class="tagline">Med student combining engineering and medicine to serve a broader community and advance human wellbeing, whilst forging a new path.</p>
+    <div class="btns"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="/resume/">Resume</a><a class="btn" href="https://github.com/Gyungeose">GitHub ↗</a></div>
+    <div class="meta mono"><span>Python · DSP · ML</span><span>PhysioNet data</span><span>SolidWorks</span><span>Arduino (learning)</span></div>
+  </div>
+  <div class="log rv" aria-label="Where the work is">
+    <div class="bar mono"><span>Lab log</span><b>Jan 2027</b></div>
+    <ol>
+      <li class="done"><span class="mono">Done</span><div><b>Streaming ECG pipeline</b><span>Filters, Pan-Tompkins detection, fiducial points, a 7-class beat classifier.</span></div></li>
+      <li><span class="mono">Now</span><div><b>R-peak validation on all 48 MIT-BIH records</b><span>Beat-by-beat sensitivity and positive predictivity against the reference labels.</span></div></li>
+      <li><span class="mono">Next</span><div><b>Score atrial fibrillation detection</b><span>Episode-level sensitivity and PPV on annotated AF recordings.</span></div></li>
+      <li><span class="mono">2028</span><div><b>Medical school</b><span>MD at St. George's University, with this pipeline as the base for a thesis.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="focus"><div class="wrap">
+  <div class="sh"><div><p class="mono kicker">What I do</p><h2>Where I spend my build time</h2></div></div>
+  <div class="focus rv">
+    <div><span class="mono">01</span><h3>Biomedical signal processing</h3><p>Streaming ECG pipeline: separate filter paths for detection and display, Pan-Tompkins QRS detection, HRV and fiducial points.</p></div>
+    <div><span class="mono">02</span><h3>Machine learning &amp; validation</h3><p>A beat classifier trained on 279,461 beats, split by record rather than by beat, and reported with its weak spots.</p></div>
+    <div><span class="mono">03</span><h3>Embedded hardware</h3><p>A USB flight controller on an ATmega32U4, planned in phases. Next comes a battery-powered single-lead ECG front end.</p></div>
+    <div><span class="mono">04</span><h3>CAD &amp; simulation</h3><p>Self-taught SolidWorks: revolved parts, sheet metal, engineering drawings and first thermal and drop-test studies.</p></div>
+    <div><span class="mono">05</span><h3>The medical pathway</h3><p>Pre-med at SGU after four and a half years at a family practice front desk. MD from 2028, aiming for cardiac electrophysiology.</p></div>
+  </div>
+</div></section>
+
+<section id="projects" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <div class="sh"><div><p class="mono kicker">Projects</p><h2>Selected work</h2></div><span class="mono" style="color:var(--mute)">Click a project for the write-up</span></div>
+  <div class="pgrid">
+    <a class="pcard wide rv" href="/projects/ecg/">
+      <div class="img"><img src="/media/ecg-monitor.jpg" alt="Live ECG sweep display with detected R-peaks marked" loading="lazy" width="1280" height="680"><span class="pill act mono"><i></i>Active research</span></div>
+      <div class="cap"><h3>ECG Signal Processor</h3><span class="yr mono">2026 – now</span></div>
+      <p>Real-time filtering, beat detection, beat classification and atrial fibrillation flagging in Python: the first piece of a research plan that runs into medical school. Includes an interactive walkthrough of the detector.</p>
+      <span class="go">Read the write-up <span>→</span></span>
+    </a>
+    <a class="pcard rv" href="/projects/cad/">
+      <div class="img" style="background:#fff"><img src="/media/cad-cover.jpg" alt="SolidWorks renders: candlestick, pressure plate, spray nozzle, bracket, pawn, motor housing" loading="lazy" width="1280" height="800"><span class="pill live mono"><i></i>Gallery</span></div>
+      <div class="cap"><h3>SolidWorks parts &amp; studies</h3><span class="yr mono">2024</span></div>
+      <p>Self-taught CAD: revolved parts, sheet metal, dimensioned drawings and first simulation studies, straight from my own files.</p>
+      <span class="go">See the parts <span>→</span></span>
+    </a>
+    <a class="pcard rv" href="/projects/flight-stick/">
+      <div class="img"><img src="/media/flight-placeholder.svg" alt="Placeholder image: photos of the flight stick build are coming" loading="lazy" width="1280" height="800"><span class="pill plan mono"><i></i>Planning</span></div>
+      <div class="cap"><h3>Flight Stick Controller</h3><span class="yr mono">2026</span></div>
+      <p>A 3D-printed joystick and throttle with custom firmware that Windows sees as a native game controller, planned in five phases.</p>
+      <span class="go">Read the plan <span>→</span></span>
+    </a>
+  </div>
+</div></section>
+</main>
+"""
+standalone("index.html", "Maurice Francis · ECG signal processing, CAD & hardware",
+           "Projects by Maurice Francis: a real-time ECG signal-processing and arrhythmia-detection pipeline in Python, self-taught SolidWorks CAD, and a DIY USB flight controller in planning.",
+           "work", home, "/")
+
+about = """<main>
+<section class="hero grid-bg" style="padding-bottom:clamp(40px,5vw,70px)"><div class="wrap" style="display:block">
+  <p class="mono kicker">About</p>
+  <h1 style="max-width:15em">I'm not actually an engineering major. <em>I do medicine.</em></h1>
+</div></section>
+<section><div class="wrap">
+  <div class="about">
+    <div class="prose rv">
+      <p>I'm finishing my BS in Pre-Medicine at St. George's University and will matriculate into its MD program in 2028, aiming for cardiac electrophysiology or interventional cardiology.</p>
+      <p>I originally set out to study aerospace engineering, and I refuse to enter medicine merely as an end-user of its technology. Pairing a biology- and chemistry-heavy curriculum with hands-on engineering is my quiet revolt against convention: a way to bring together the face of medicine that saves lives in the hospital and the unseen engineering behind it.</p>
+    </div>
+    <div class="edu rv">
+      <h4 class="mono">Education</h4>
+      <dl>
+        <dt>St. George's University</dt><dd>BS, Pre-Medicine · 2026 – 2027<br>Dean's List, Fall 2026</dd>
+        <dt>T.A. Marryshow Community College</dt><dd>Associate's, Natural Sciences · 2023 – 2025<br>Robotics Club, STEM Society, competitive swimming</dd>
+      </dl>
+      <p style="margin:16px 0 0"><a class="btn" href="/resume/">Full resume →</a></p>
+    </div>
+  </div>
+  <div class="skills rv">
+    <div><h4 class="mono">Programming</h4><p>Python; learning Arduino C++</p></div>
+    <div><h4 class="mono">Signal processing</h4><p>IIR filter design, QRS detection, HRV, fiducial-point location</p></div>
+    <div><h4 class="mono">ML &amp; data</h4><p>scikit-learn, NumPy, SciPy; record-level splits and grouped cross-validation</p></div>
+    <div><h4 class="mono">Data sources</h4><p>MIT-BIH, INCART and QT Database (PhysioNet); PTB-XL and Chapman-Shaoxing on deck</p></div>
+    <div><h4 class="mono">CAD</h4><p>SolidWorks parts, sheet metal, drawings and basic simulation studies</p></div>
+    <div><h4 class="mono">Also</h4><p>Toastmasters; English, some Spanish</p></div>
+  </div>
+</div></section>
+</main>
+"""
+standalone("about/index.html", "About · Maurice Francis", "About Maurice Francis: pre-med at St. George's University, headed for cardiac electrophysiology, who builds the technology as well as using it.", "about", about, "/about/")
+
+
+def item(title, org, when, desc=""):
+    d = f'<span class="d">{desc}</span>' if desc else ""
+    return f'<li><div><b>{title}</b><span class="o">{org}</span>{d}</div><span class="w">{when}</span></li>'
+
+
+def sec(name, items):
+    return f'<section class="rsec"><h2>{name}</h2><ul>{"".join(items)}</ul></section>\n'
+
+
+resume = '<main><div class="wrap narrow resume">\n'
+resume += f'<h1>Maurice Francis</h1>\n<p class="contactline mono"><span>Grenada</span><a href="mailto:{EMAIL}">{EMAIL}</a>' + (f'<a href="{LINKEDIN}">LinkedIn</a>' if LINKEDIN else '') + '<a href="https://github.com/Gyungeose">github.com/Gyungeose</a><a href="https://portfolio.mauricefrancis.com/">portfolio.mauricefrancis.com</a></p>\n'
+resume += '<p style="margin:0 0 22px;max-width:40em;color:#3a332c">Pre-medical student building things for the future, and for fun.</p>\n'
+resume += '<div class="btns noprint" style="margin-bottom:26px"><button class="btn" onclick="print()">Save as PDF</button></div>\n'
+resume += sec("Education", [
+    item("St. George's University", "BS, Pre-Medicine · Dean's List, Fall 2026", "2026 – 2027", "Continuing to the MD program in 2028."),
+    item("T.A. Marryshow Community College", "Associate's degree, Natural Sciences", "2023 – 2025"),
+])
+resume += sec("Research &amp; Projects", [
+    item('<a href="/projects/ecg/">ECG Signal Processor</a>', "Independent research project", "2026 – now", "Real-time ECG pipeline in Python: filtering, Pan-Tompkins beat detection, fiducial points, a 7-class beat classifier trained on 279,461 beats with record-level splits, and rule-based atrial fibrillation flagging. Groundwork for a planned medical-school thesis on AF detection in Grenadian primary care."),
+    item('<a href="/projects/cad/">SolidWorks CAD</a>', "Self-taught", "2024", "Revolved parts, sheet metal, dimensioned drawings and first thermal and drop-test studies; robot design for the FIRST Global Challenge."),
+    item('<a href="/projects/flight-stick/">Flight Stick Controller</a>', "Personal hardware project, in planning", "2026", "USB HID joystick and throttle on an ATmega32U4, with SolidWorks CAD and 3D-printed parts, planned in five phases."),
+])
+resume += sec("Work Experience", [
+    item("Store Manager", "Value Health Clinic (Medical Clinic &amp; Store), Grenada", "Mar 2026 – now"),
+    item("Medical Receptionist", "Value Health Clinic, Grenada", "Oct 2021 – Mar 2026", "Four and a half years at the front desk of a family practice."),
+    item("Administrative Assistant", "WWW Intellectual Property &amp; Corporate Services Inc.", "Aug – Dec 2025"),
+])
+resume += sec("Leadership &amp; Volunteering", [
+    item("Toastmaster", "Toastmasters International", "Jul 2023 – now"),
+    item("Youth Advocacy Movement member", "Grenada Planned Parenthood Association", "Sep 2024 – now"),
+    item("Robotics Club &amp; STEM Society", "T.A. Marryshow Community College", "2023 – 2025", "Robot design in SolidWorks for the FIRST Global Challenge."),
+    item("Competitive swimmer", "Grenfin Swim Club", "Mar 2024 – May 2025"),
+    item("Interact Club member", "Rotary-sponsored service club", "Apr 2022 – Jul 2023"),
+])
+resume += sec("Honors &amp; Awards", [item("Dean's List", "St. George's University", "Fall 2026")])
+resume += sec("Skills &amp; Languages", [
+    item("Programming &amp; data", "Python (NumPy, SciPy, scikit-learn, PyQt6), Git; learning Arduino C++", ""),
+    item("Signal processing", "IIR filter design, QRS detection, HRV, fiducial-point location; PhysioNet databases", ""),
+    item("CAD", "SolidWorks parts, sheet metal, drawings and basic simulation studies", ""),
+    item("Languages", "English (native), Spanish (limited working proficiency)", ""),
+])
+resume += '</div></main>\n'
+standalone("resume/index.html", "Resume · Maurice Francis", "Resume of Maurice Francis: pre-medical student at St. George's University who builds ECG software, CAD parts and hardware.", "resume", resume, "/resume/")
 print("built")
