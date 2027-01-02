@@ -21,7 +21,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 </head>
 <body>
 {header}
@@ -41,7 +41,7 @@ FOOT = """
 </div>
 </main>
 {footer}
-<script src="/assets/site.js?v=3"></script>
+<script src="/assets/site.js?v=4"></script>
 </body>
 </html>
 """
@@ -55,15 +55,15 @@ LINKEDIN = ""  # set to the profile URL to show it in the footer
 
 
 def HEADER(active):
-    links = [("work", "/", "Work"), ("resume", "/resume/", "Resume"), ("about", "/about/", "About")]
+    links = [("work", "/", "Portfolio"), ("resume", "/resume/", "Resume"), ("about", "/about/", "About")]
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if k == active else ""}>{t}</a>' for k, h, t in links)
     return (f'<header><div class="wrap"><a class="brand" href="/" aria-label="Maurice Francis, home">{STAR}<span>Maurice Francis</span></a>'
             f'<nav aria-label="Pages">{nav}</nav><a class="cta" href="mailto:{EMAIL}">Email me</a></div></header>')
 
 
-PILE = [("F", 4, 46, -28), ("R", 10, 4, 38), ("A", 19, 34, -62), ("N", 27, 0, 14), ("C", 33, 48, 110), ("I", 42, 14, -44), ("S", 48, 44, 26),
-        ("M", 55, 2, -18), ("A", 63, 46, 52), ("U", 69, 10, -96), ("R", 76, 52, -12), ("I", 80, 4, 70), ("C", 86, 40, -34), ("E", 90, 6, 20)]
+PILE = [("S", 2, 40, -70), ("I", 12, 30, 24), ("C", 18, 0, -12), ("F", 27, 38, 100), ("U", 33, 6, 160), ("N", 44, 30, -30), ("A", 50, 46, 14),
+        ("R", 58, 4, -40), ("M", 63, 40, 8), ("E", 72, 10, 76), ("A", 76, 44, -22), ("R", 84, 8, 30), ("I", 88, 40, -80), ("C", 90, 2, 118)]
 
 
 def FOOTER():
@@ -76,7 +76,7 @@ def FOOTER():
             f'<div class="pile" aria-hidden="true">{pile}</div>'
             f'<div class="frow"><div><a class="brand" href="/">{STAR}<span>Maurice Francis</span></a></div>'
             f'<div><h5>Contact</h5><ul>{"".join(contact)}</ul></div>'
-            '<div><h5>Pages</h5><ul><li><a href="/">Work</a></li><li><a href="/resume/">Resume</a></li><li><a href="/about/">About</a></li></ul></div></div>'
+            '<div><h5>Pages</h5><ul><li><a href="/">Portfolio</a></li><li><a href="/resume/">Resume</a></li><li><a href="/about/">About</a></li></ul></div></div>'
             '<div class="fbot"><span>© <span id="yr">2027</span> Maurice Francis</span><span>I also design websites: <a href="https://mauricefrancis.com/">mauricefrancis.com</a></span></div>'
             '</div></footer>')
 
@@ -335,7 +335,7 @@ def standalone(path, title, desc, active, body, canon):
     head = HEAD[:HEAD.index("<main>")]
     head = head.replace("{title} · Maurice Francis", title).replace("{desc}", desc).replace("/projects/{slug}/", canon).replace("{og}", "/media/og.jpg")
     head = head.replace("{header}", HEADER(active))
-    tail = '\n' + FOOTER() + '\n<script src="/assets/site.js?v=3"></script>\n</body>\n</html>\n'
+    tail = '\n' + FOOTER() + '\n<script src="/assets/site.js?v=4"></script>\n</body>\n</html>\n'
     os.makedirs(os.path.dirname(f"{ROOT}/{path}") or ROOT, exist_ok=True)
     open(f"{ROOT}/{path}", "w").write(head + body + tail)
 
